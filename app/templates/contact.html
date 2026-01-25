@@ -1,0 +1,40 @@
+{% extends "base.html" %} 
+ 
+{% block title %}Contact - Smart Student System{% endblock %} 
+ 
+{% block content %} 
+<div class="card"> 
+    <h2>Contact Us</h2> 
+ 
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;"> 
+        <div> 
+            <h3>Get in Touch</h3> 
+            <p><strong>Email:</strong> support@studentsystem.com</p> 
+            <p><strong>Phone:</strong> +1 (555) 123-4567</p> 
+            <p><strong>Address:</strong> 123 Education St, Knowledge City</p> 
+        </div> 
+ 
+        <div> 
+            <h3>Send Message</h3> 
+            <form> 
+                <div style="margin-bottom: 15px;"> 
+                    <label for="name">Name</label> 
+                    <input type="text" id="name" style="width: 100%; padding: 8px; margin-top: 5px;"> 
+                </div> 
+ 
+                <div style="margin-bottom: 15px;"> 
+                    <label for="email">Email</label> 
+                    <input type="email" id="email" style="width: 100%; padding: 8px; margin-top: 5px;"> 
+                </div> 
+ 
+                <div style="margin-bottom: 15px;"> 
+                    <label for="message">Message</label> 
+                    <textarea id="message" rows="4" style="width: 100%; padding: 8px; margin-top: 5px;"></textarea> 
+                </div> 
+ 
+                <button type="submit" class="btn">Send Message</button> 
+            </form> 
+        </div> 
+    </div> 
+</div> 
+{% endblock %} 

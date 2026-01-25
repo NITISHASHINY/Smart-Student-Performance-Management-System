@@ -1,0 +1,36 @@
+{% extends "base.html" %} 
+ 
+{% block title %}{{ student.name }} - Student Profile{% endblock %} 
+ 
+{% block content %} 
+<div class="student-profile card"> 
+    <div style="display: flex; justify-content: space-between; align-items: center;"> 
+        <h2>{{ student.name }}</h2> 
+        <a href="{{ url_for('main.students_list') }}" class="btn">Back to Students</a> 
+    </div> 
+ 
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;"> 
+        <div> 
+            <h3>Basic Information</h3> 
+            <p><strong>Student ID:</strong> {{ student_id }}</p> 
+            <p><strong>Grade:</strong> {{ student.grade }}</p> 
+            <p><strong>Attendance:</strong> {{ student.attendance }}%</p> 
+            <p><strong>Email:</strong> {{ student.email }}</p> 
+        </div> 
+ 
+        <div> 
+            <h3>Subjects Enrolled</h3> 
+            <ul> 
+                {% for subject in student.subjects %} 
+                <li>{{ subject }}</li> 
+                {% endfor %} 
+            </ul> 
+        </div> 
+    </div> 
+ 
+    <div style="margin-top: 30px;"> 
+        <h3>Performance Summary</h3> 
+        <p>This student is performing {{ "above" if student.grade in ["A", "A-", "B+"] else "at" if student.grade == "B" else "below" }} average in their class.</p> 
+    </div> 
+</div> 
+{% endblock %} 
