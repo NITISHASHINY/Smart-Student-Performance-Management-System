@@ -418,3 +418,28 @@ footer {
 .alert-info i { 
     color: var(--info); 
 } 
+/* Flash Messages */ 
+.flash-messages { 
+    margin: 20px 0; 
+} 
+ 
+.flash-message { 
+    padding: 16px 20px; 
+    border-radius: var(--radius-sm); 
+    margin-bottom: 12px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    animation: slideIn 0.3s ease; 
+} 
+ 
+@keyframes slideIn { 
+    from { 
+        transform: translateY(-20px); 
+        opacity: 0; 
+    } 
+    to { 
+        transform: translateY(0); 
+        opacity: 1; 
+    } 
+} 

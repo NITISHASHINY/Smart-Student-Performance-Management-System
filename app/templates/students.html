@@ -1,20 +1,44 @@
 {% extends "base.html" %} 
  
-{% block title %}Students - Smart Student System{% endblock %} 
+{% block title %}Students - SmartStudent System{% endblock %} 
  
 {% block content %} 
-<div class="card"> 
-    <h2>Student Directory</h2> 
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;"> 
+    <h1><i class="fas fa-users" style="color: var(--primary);"></i> Student Directory</h1> 
+    <a href="{{ url_for('main.add_student_form') }}" class="btn"><i class="fas fa-user-plus"></i> Add New Student</a> 
+</div> 
  
-    <div class="student-list"> 
-        {% for student in students %} 
-        <div class="student-item card" style="margin-bottom: 10px;"> 
-            <h3><a href="{{ url_for('main.student_profile', student_id=student.id) }}">{{ student.name }}</a></h3> 
-            <p><strong>Grade:</strong> {{ student.grade }}</p> 
-            <p><strong>Email:</strong> {{ student.email }}</p> 
-            <a href="{{ url_for('main.student_profile', student_id=student.id) }}" class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View Profile</a> 
-        </div> 
-        {% endfor %} 
+<div class="card"> 
+ 
+    <div class="table-container"> 
+        <table> 
+            <thead> 
+                <tr> 
+                    <th>ID</th> 
+                    <th>Name</th> 
+                    <th>Email</th> 
+                    <th>Grade</th> 
+                    <th>Attendance</th> 
+                    <th>Department</th> 
+                    <th>Actions</th> 
+                </tr> 
+            </thead> 
+            <tbody> 
+                {% for student in students %} 
+                <tr> 
+                    <td>{{ student.id }}</td> 
+                    <td><a href="{{ url_for('main.student_profile', student_id=student.id) }}" style="color: var(--primary); text-decoration: none;">{{ student.name }}</a></td> 
+                    <td>{{ student.email }}</td> 
+                    <td><span style="background: rgba(139, 92, 246, 0.2); padding: 4px 8px; border-radius: 4px; color: var(--primary);">{{ student.grade }}</span></td> 
+                    <td>{{ student.attendance }}%%</td> 
+                    <td>{{ student.department }}</td> 
+                    <td> 
+                        <a href="{{ url_for('main.student_profile', student_id=student.id) }}" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.9rem;"><i class="fas fa-eye"></i> View</a> 
+                    </td> 
+                </tr> 
+                {% endfor %} 
+            </tbody> 
+        </table> 
     </div> 
 </div> 
 {% endblock %} 
