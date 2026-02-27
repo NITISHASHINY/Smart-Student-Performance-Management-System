@@ -2,6 +2,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from app import db
 from app.models import Student
 from sqlalchemy import or_, and_, func
+from datetime import datetime
 
 main = Blueprint('main', __name__)
 
@@ -124,21 +125,51 @@ def add_student_form():
 # Add Student Handler (POST)
 @main.route('/student/add', methods=['POST'])
 def add_student():
-    # Get form data
+    # Get all form data
     first_name = request.form.get('first_name')
+    middle_name = request.form.get('middle_name')
     last_name = request.form.get('last_name')
-    email = request.form.get('email')
     student_id = request.form.get('student_id')
+    
+    # Personal info
+    date_of_birth = request.form.get('date_of_birth')
+    gender = request.form.get('gender')
+    blood_group = request.form.get('blood_group')
+    nationality = request.form.get('nationality')
+    
+    # Contact info
+    email = request.form.get('email')
     phone = request.form.get('phone')
+    current_address = request.form.get('current_address')
+    permanent_address = request.form.get('permanent_address')
+    city = request.form.get('city')
+    state = request.form.get('state')
+    pincode = request.form.get('pincode')
+    emergency_contact_name = request.form.get('emergency_contact_name')
+    emergency_contact = request.form.get('emergency_contact')
+    
+    # Academic info
     grade = request.form.get('grade')
     attendance = request.form.get('attendance')
     department = request.form.get('department')
     enrollment_year = request.form.get('enrollment_year')
-    address = request.form.get('address')
+    previous_school = request.form.get('previous_school')
+    current_semester = request.form.get('current_semester')
+    cgpa = request.form.get('cgpa')
+    
+    # Parent info
+    father_name = request.form.get('father_name')
+    father_phone = request.form.get('father_phone')
+    mother_name = request.form.get('mother_name')
+    mother_phone = request.form.get('mother_phone')
+    
+    # Documents & status
+    has_documents = True if request.form.get('has_documents') else False
+    status = request.form.get('status', 'active')
     
     # Validation
-    if not first_name or not last_name or not email:
-        flash('Please fill in all required fields', 'error')
+    if not first_name or not last_name or not email or not grade:
+        flash('Please fill in all required fields (First Name, Last Name, Email, Grade)', 'error')
         return redirect(url_for('main.add_student_form'))
     
     # Check if email already exists
@@ -147,18 +178,58 @@ def add_student():
         flash('Email already registered. Please use a different email.', 'error')
         return redirect(url_for('main.add_student_form'))
     
-    # Create new student
+    # Parse date if provided
+    dob = None
+    if date_of_birth:
+        try:
+            dob = datetime.strptime(date_of_birth, '%Y-%m-%d').date()
+        except:
+            dob = None
+    
+    # Create new student with all fields
     new_student = Student(
+        # Basic Info
         student_id=student_id,
         first_name=first_name,
+        middle_name=middle_name,
         last_name=last_name,
+        
+        # Personal
+        date_of_birth=dob,
+        gender=gender,
+        blood_group=blood_group,
+        nationality=nationality,
+        
+        # Contact
         email=email,
         phone=phone,
+        current_address=current_address,
+        permanent_address=permanent_address,
+        city=city,
+        state=state,
+        pincode=pincode,
+        emergency_contact_name=emergency_contact_name,
+        emergency_contact=emergency_contact,
+        
+        # Academic
         grade=grade,
         attendance=int(attendance) if attendance else 100,
         department=department,
         enrollment_year=int(enrollment_year) if enrollment_year else None,
-        address=address
+        previous_school=previous_school,
+        current_semester=int(current_semester) if current_semester else 1,
+        cgpa=float(cgpa) if cgpa else 0.0,
+        
+        # Parent
+        father_name=father_name,
+        father_phone=father_phone,
+        mother_name=mother_name,
+        mother_phone=mother_phone,
+        
+        # Status
+        has_documents=has_documents,
+        status=status,
+        is_active=(status == 'active')
     )
     
     # Save to database
@@ -168,7 +239,8 @@ def add_student():
         flash('Student added successfully!')
     except Exception as e:
         db.session.rollback()
-        flash('Error adding student. Please try again.', 'error')
+        flash(f'Error adding student: {str(e)}', 'error')
+        print(f"Error: {e}")  # For debugging
     
     return redirect(url_for('main.students_list'))
 
@@ -177,6 +249,7 @@ def add_student():
 def student_profile(student_id):
     student = Student.query.get_or_404(student_id)
     return render_template('student_detail.html', student=student)
+
 
 # Edit Student Form
 @main.route('/student/<int:student_id>/edit', methods=['GET'])
@@ -273,3 +346,146 @@ def api_stats():
         stats['by_grade'][grade] = count
     
     return jsonify(stats)
+# Bulk Import Students
+@main.route('/students/import', methods=['GET', 'POST'])
+def import_students():
+    if request.method == 'POST':
+        if 'file' not in request.files:
+            flash('No file uploaded', 'error')
+            return redirect(request.url)
+        
+        file = request.files['file']
+        if file.filename == '':
+            flash('No file selected', 'error')
+            return redirect(request.url)
+        
+        if file and file.filename.endswith('.csv'):
+            import csv
+            import io
+            
+            stream = io.StringIO(file.stream.read().decode("UTF8"), newline=None)
+            csv_input = csv.reader(stream)
+            next(csv_input)  # Skip header row
+            
+            success_count = 0
+            error_count = 0
+            
+            for row in csv_input:
+                try:
+                    # Expected CSV format: first_name,last_name,email,grade,attendance,department
+                    if len(row) >= 6:
+                        student = Student(
+                            first_name=row[0],
+                            last_name=row[1],
+                            email=row[2],
+                            grade=row[3],
+                            attendance=int(row[4]) if row[4] else 100,
+                            department=row[5]
+                        )
+                        db.session.add(student)
+                        success_count += 1
+                    else:
+                        error_count += 1
+                except:
+                    error_count += 1
+                    continue
+            
+            db.session.commit()
+            flash(f'Successfully imported {success_count} students. {error_count} failed.')
+            return redirect(url_for('main.students_list'))
+    
+    return render_template('import_students.html')
+
+# Export Students
+@main.route('/students/export')
+def export_students():
+    import csv
+    from flask import make_response
+    import io
+    
+    students = Student.query.all()
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Write header
+    writer.writerow(['ID', 'First Name', 'Last Name', 'Email', 'Grade', 
+                    'Attendance', 'Department', 'Enrollment Year', 'Status'])
+    
+    # Write data
+    for student in students:
+        writer.writerow([
+            student.id,
+            student.first_name,
+            student.last_name,
+            student.email,
+            student.grade,
+            student.attendance,
+            student.department,
+            student.enrollment_year,
+            student.status if hasattr(student, 'status') else 'active'
+        ])
+    
+    response = make_response(output.getvalue())
+    response.headers['Content-Disposition'] = 'attachment; filename=students.csv'
+    response.headers['Content-type'] = 'text/csv'
+    
+    return response
+
+# Student Statistics
+@main.route('/students/stats')
+def student_stats():
+    total_students = Student.query.count()
+    active_students = Student.query.filter_by(is_active=True).count()
+    
+    # Grade distribution
+    grade_stats = db.session.query(
+        Student.grade, func.count(Student.id)
+    ).group_by(Student.grade).all()
+    
+    # Department distribution
+    dept_stats = db.session.query(
+        Student.department, func.count(Student.id)
+    ).group_by(Student.department).all()
+    
+    # Attendance statistics
+    avg_attendance = db.session.query(func.avg(Student.attendance)).scalar() or 0
+    
+    # At risk students (attendance < 75%)
+    at_risk = Student.query.filter(Student.attendance < 75).count()
+    
+    return render_template('student_stats.html',
+                         total=total_students,
+                         active=active_students,
+                         grade_stats=grade_stats,
+                         dept_stats=dept_stats,
+                         avg_attendance=round(avg_attendance, 1),
+                         at_risk=at_risk)
+
+# Toggle student status
+@main.route('/student/<int:student_id>/toggle-status')
+def toggle_student_status(student_id):
+    student = Student.query.get_or_404(student_id)
+    student.is_active = not student.is_active
+    student.status = 'active' if student.is_active else 'inactive'
+    db.session.commit()
+    flash(f'Student status updated to {"active" if student.is_active else "inactive"}')
+    return redirect(url_for('main.student_profile', student_id=student.id))
+
+# Quick edit via AJAX
+@main.route('/api/student/<int:student_id>/update-field', methods=['POST'])
+def update_student_field(student_id):
+    if not request.is_json:
+        return jsonify({'error': 'Invalid request'}), 400
+    
+    student = Student.query.get_or_404(student_id)
+    data = request.get_json()
+    field = data.get('field')
+    value = data.get('value')
+    
+    if hasattr(student, field):
+        setattr(student, field, value)
+        db.session.commit()
+        return jsonify({'success': True, 'message': f'{field} updated successfully'})
+    
+    return jsonify({'error': 'Invalid field'}), 400

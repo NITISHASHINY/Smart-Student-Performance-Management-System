@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Import Students - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-file-import"></i>
+        <h1>Import Students</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.students_list') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-upload"></i> Upload CSV File</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label class="form-label">Select CSV File</label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required>
+                        <small class="form-text text-muted">
+                            File should be CSV format with headers: first_name, last_name, email, grade, attendance, department
+                        </small>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Sample CSV format:</strong><br>
+                        first_name,last_name,email,grade,attendance,department<br>
+                        John,Doe,john.doe@example.com,A,95,Computer Science<br>
+                        Jane,Smith,jane.smith@example.com,B+,88,Engineering
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Import Students
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-download"></i> Download Template</h2>
+            </div>
+            <div class="card-body">
+                <p>Download a sample CSV template to fill in your student data.</p>
+                <a href="{{ url_for('static', filename='templates/student_import_template.csv') }}" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Download Template
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

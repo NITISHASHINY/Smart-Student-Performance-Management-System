@@ -1,0 +1,6 @@
+first_name,last_name,email,grade,attendance,department
+John,Doe,john.doe@example.com,A,95,Computer Science
+Jane,Smith,jane.smith@example.com,B+,88,Engineering
+Bob,Johnson,bob.johnson@example.com,A-,92,Mathematics
+Alice,Brown,alice.brown@example.com,B,85,Physics
+Charlie,Wilson,charlie.wilson@example.com,C+,78,Biology
