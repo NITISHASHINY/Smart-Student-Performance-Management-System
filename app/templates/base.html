@@ -1,96 +1,133 @@
-<!DOCTYPE html> 
-<html lang="en"> 
-<head> 
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>{% block title %}Smart Student Performance System{% endblock %}</title> 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}"> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
-    <link rel="icon" href="data:image/svg+xml,^<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22^>^<text y=%22.9em%22 font-size=%2290%22^>??^</text^>^</svg^>"> 
-</head> 
-<body> 
-    <header> 
-        <div class="container"> 
-            <div class="header-content"> 
-                <div class="logo"> 
-                    <svg class="icon" viewBox="0 0 24 24"> 
-                        <path d="M12 14l9-5-9-5-9 5 9 5z"/> 
-                        <path d="M12 14v6l9-5v-6l-9 5z"/> 
-                        <path d="M12 14l-9-5v6l9 5v-6z"/> 
-                    </svg> 
-                    <h1>SmartStudent</h1> 
-                </div> 
-                <nav> 
-                    <ul> 
-                        <li><a href="{{ url_for('main.home') }}" class="{% if request.endpoint == 'main.home' %}active{% endif %}"> 
-                            <i class="fas fa-home"></i> Home 
-                        </a></li> 
-                        <li><a href="{{ url_for('main.dashboard') }}" class="{% if request.endpoint == 'main.dashboard' %}active{% endif %}"> 
-                            <i class="fas fa-chart-line"></i> Dashboard 
-                        </a></li> 
-                        <li><a href="{{ url_for('main.students_list') }}" class="{% if request.endpoint == 'main.students_list' %}active{% endif %}"> 
-                            <i class="fas fa-users"></i> Students 
-                        </a></li> 
-                        <li><a href="{{ url_for('main.about') }}" class="{% if request.endpoint == 'main.about' %}active{% endif %}"> 
-                            <i class="fas fa-info-circle"></i> About 
-                        </a></li> 
-                        <li><a href="{{ url_for('main.contact') }}" class="{% if request.endpoint == 'main.contact' %}active{% endif %}"> 
-                            <i class="fas fa-envelope"></i> Contact 
-                        </a></li> 
-                    </ul> 
-                </nav> 
-            </div> 
-        </div> 
-    </header> 
- 
-    <main class="main-content"> 
-        <div class="container"> 
-            {% with messages = get_flashed_messages() %} 
-                {% if messages %} 
-                    {% for message in messages %} 
-                        <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ message }}</div> 
-                    {% endfor %} 
-                {% endif %} 
-            {% endwith %} 
- 
-            {% block content %} 
-            {# Page content will go here #} 
-            {% endblock %} 
-        </div> 
-    </main> 
- 
-    <footer> 
-        <div class="container"> 
-            <div class="footer-content"> 
-                <div class="footer-section"> 
-                    <h3><i class="fas fa-graduation-cap"></i> SmartStudent</h3> 
-                    <p>Premium student performance analytics with AI-driven insights for educational excellence.</p> 
-                </div> 
- 
-                <div class="footer-section"> 
-                    <h3>Quick Links</h3> 
-                    <ul style="list-style: none;"> 
-                        <li><a href="{{ url_for('main.home') }}">Home</a></li> 
-                        <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li> 
-                        <li><a href="{{ url_for('main.students_list') }}">Students</a></li> 
-                        <li><a href="{{ url_for('main.about') }}">About</a></li> 
-                    </ul> 
-                </div> 
- 
-                <div class="footer-section"> 
-                    <h3>Contact</h3> 
-                    <p><i class="fas fa-envelope"></i> support@smartstudent.edu</p> 
-                    <p><i class="fas fa-phone"></i> +1 (555) EDU-CATE</p> 
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Learning Lane</p> 
-                </div> 
-            </div> 
- 
-            <div class="footer-bottom"> 
-                <p>&copy; 2024 SmartStudent Performance System. Premium Dark Theme v1.0</p> 
-                <p>Designed for focus and productivity during long study sessions.</p> 
-            </div> 
-        </div> 
-    </footer> 
-</body> 
-</html> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduTrack Pro - Student Performance System{% endblock %}</title>
+    
+    <!-- Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Professional CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/professional.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">ET</div>
+                    <div class="logo-text">EduTrack<span>Pro</span></div>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li>
+                            <a href="{{ url_for('main.home') }}" class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('main.students_list') }}" class="nav-link {% if request.endpoint == 'main.students_list' %}active{% endif %}">
+                                <i class="fas fa-users"></i>
+                                <span>Students</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}">
+                                <i class="fas fa-info-circle"></i>
+                                <span>About</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('main.contact') }}" class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}">
+                                <i class="fas fa-envelope"></i>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="user-menu">
+                        <div class="user-info">
+                            <div class="user-name">Admin User</div>
+                            <div class="user-role">System Administrator</div>
+                        </div>
+                        <div class="user-avatar">AD</div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="toast-container" id="flashContainer">
+                        {% for category, message in messages %}
+                            <div class="toast {{ category if category != 'message' else 'success' }}">
+                                <div class="toast-icon">
+                                    <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'error' else 'info-circle' }}"></i>
+                                </div>
+                                <div class="toast-content">
+                                    <div class="toast-title">{{ category|title if category != 'message' else 'Success' }}</div>
+                                    <div class="toast-message">{{ message }}</div>
+                                </div>
+                                <button class="toast-close" onclick="this.parentElement.remove()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Page Content -->
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="{{ url_for('main.home') }}">Dashboard</a>
+                    <a href="{{ url_for('main.about') }}">About</a>
+                    <a href="{{ url_for('main.contact') }}">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2026 EduTrack Pro. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auto-close toasts -->
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.toast').forEach(function(toast) {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            });
+        }, 5000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

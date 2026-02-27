@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Student Directory - EduTrack Pro{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-users"></i>
+        <h1>Student Directory</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.add_student_form') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i>
+            Add New Student
+        </a>
+    </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('main.students_list') }}">
+        <div class="filter-grid">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">
+                    <i class="fas fa-search"></i> Search
+                </label>
+                <input type="text" name="q" class="form-control" placeholder="Name, email, or ID..." value="{{ search_query }}">
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">
+                    <i class="fas fa-building"></i> Department
+                </label>
+                <select name="department" class="form-control">
+                    <option value="">All Departments</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept }}" {% if department_filter == dept %}selected{% endif %}>{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">
+                    <i class="fas fa-star"></i> Grade
+                </label>
+                <select name="grade" class="form-control">
+                    <option value="">All Grades</option>
+                    {% for grade in grades %}
+                    <option value="{{ grade }}" {% if grade_filter == grade %}selected{% endif %}>{{ grade }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">
+                    <i class="fas fa-calendar"></i> Year
+                </label>
+                <select name="year" class="form-control">
+                    <option value="">All Years</option>
+                    {% for year in years %}
+                    <option value="{{ year }}" {% if year_filter == year|string %}selected{% endif %}>{{ year }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter"></i> Apply
+                </button>
+                <a href="{{ url_for('main.students_list') }}" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Clear
+                </a>
+            </div>
+        </div>
+        
+        <!-- Hidden sort fields -->
+        <input type="hidden" name="sort" value="{{ sort_by }}">
+        <input type="hidden" name="order" value="{{ sort_order }}">
+    </form>
+</div>
+
+<!-- Results Count -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+    <p style="color: var(--text-secondary);">
+        <i class="fas fa-database"></i>
+        Showing <strong>{{ students|length }}</strong> of <strong>{{ pagination.total }}</strong> students
+        {% if search_query or department_filter or grade_filter or year_filter %}
+            <span class="badge badge-primary">Filtered</span>
+        {% endif %}
+    </p>
+    
+    <!-- Bulk Actions -->
+    <div id="bulkActionsBar" style="display: none;">
+        <span style="font-weight: 500;"><span id="selectedCount">0</span> selected</span>
+        <button class="btn btn-sm btn-danger" onclick="bulkDelete()">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+        <button class="btn btn-sm btn-secondary" onclick="bulkExport()">
+            <i class="fas fa-download"></i> Export
+        </button>
+    </div>
+</div>
+
+<!-- Students Table -->
+<div class="table-wrapper">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 40px;">
+                        <input type="checkbox" id="selectAll" onchange="toggleAll(this)">
+                    </th>
+                    <th>
+                        <a href="{{ url_for('main.students_list', q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort='student_id', order='asc' if sort_by == 'student_id' and sort_order == 'desc' else 'desc') }}" style="color: inherit; text-decoration: none;">
+                            ID <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ url_for('main.students_list', q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort='last_name', order='asc' if sort_by == 'last_name' and sort_order == 'desc' else 'desc') }}" style="color: inherit; text-decoration: none;">
+                            Name <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>Email</th>
+                    <th>
+                        <a href="{{ url_for('main.students_list', q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort='grade', order='asc' if sort_by == 'grade' and sort_order == 'desc' else 'desc') }}" style="color: inherit; text-decoration: none;">
+                            Grade <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ url_for('main.students_list', q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort='attendance', order='asc' if sort_by == 'attendance' and sort_order == 'desc' else 'desc') }}" style="color: inherit; text-decoration: none;">
+                            Attendance <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>
+                        <a href="{{ url_for('main.students_list', q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort='department', order='asc' if sort_by == 'department' and sort_order == 'desc' else 'desc') }}" style="color: inherit; text-decoration: none;">
+                            Department <i class="fas fa-sort"></i>
+                        </a>
+                    </th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>
+                        <input type="checkbox" class="select-item" value="{{ student.id }}" onchange="updateSelected()">
+                    </td>
+                    <td>
+                        <span class="badge badge-primary">{{ student.student_id or 'N/A' }}</span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('main.student_profile', student_id=student.id) }}" style="font-weight: 500; color: var(--primary-900);">
+                            {{ student.full_name }}
+                        </a>
+                    </td>
+                    <td>{{ student.email }}</td>
+                    <td>
+                        <span class="badge badge-{{ 'success' if student.grade in ['A', 'A-'] else 'warning' if student.grade in ['B', 'B+'] else 'danger' }}">
+                            {{ student.grade or 'N/A' }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="attendance-container">
+                            <div class="attendance-bar">
+                                <div class="attendance-fill {{ 'high' if student.attendance >= 90 else 'medium' if student.attendance >= 75 else 'low' }}" 
+                                     style="width: {{ student.attendance }}%;"></div>
+                            </div>
+                            <span class="attendance-value">{{ student.attendance }}%</span>
+                        </div>
+                    </td>
+                    <td>{{ student.department or 'N/A' }}</td>
+                    <td>
+                        <a href="{{ url_for('main.student_profile', student_id=student.id) }}" class="btn btn-sm btn-outline" title="View">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ url_for('main.edit_student_form', student_id=student.id) }}" class="btn btn-sm btn-outline" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if pagination.pages > 1 %}
+<div class="pagination">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for('main.students_list', page=pagination.prev_num, q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort=sort_by, order=sort_order) }}" class="page-link">
+        <i class="fas fa-chevron-left"></i>
+    </a>
+    {% endif %}
+    
+    {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if page_num %}
+            <a href="{{ url_for('main.students_list', page=page_num, q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort=sort_by, order=sort_order) }}" 
+               class="page-link {% if page_num == page %}active{% endif %}">
+                {{ page_num }}
+            </a>
+        {% else %}
+            <span class="page-link">...</span>
+        {% endif %}
+    {% endfor %}
+    
+    {% if pagination.has_next %}
+    <a href="{{ url_for('main.students_list', page=pagination.next_num, q=search_query, department=department_filter, grade=grade_filter, year=year_filter, sort=sort_by, order=sort_order) }}" class="page-link">
+        <i class="fas fa-chevron-right"></i>
+    </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- Bulk Actions JavaScript -->
+<script>
+function toggleAll(checkbox) {
+    document.querySelectorAll('.select-item').forEach(cb => {
+        cb.checked = checkbox.checked;
+    });
+    updateSelected();
+}
+
+function updateSelected() {
+    const selected = document.querySelectorAll('.select-item:checked');
+    const count = selected.length;
+    const bulkBar = document.getElementById('bulkActionsBar');
+    
+    if (count > 0) {
+        bulkBar.style.display = 'flex';
+        bulkBar.style.gap = 'var(--space-2)';
+        document.getElementById('selectedCount').textContent = count;
+    } else {
+        bulkBar.style.display = 'none';
+    }
+}
+
+function bulkDelete() {
+    const selected = Array.from(document.querySelectorAll('.select-item:checked')).map(cb => cb.value);
+    if (selected.length === 0) return;
+    
+    if (confirm(`Are you sure you want to delete ${selected.length} student(s)?`)) {
+        window.location.href = `/students/bulk-delete?ids=${selected.join(',')}`;
+    }
+}
+
+function bulkExport() {
+    const selected = Array.from(document.querySelectorAll('.select-item:checked')).map(cb => cb.value);
+    if (selected.length === 0) return;
+    
+    window.location.href = `/students/export?ids=${selected.join(',')}`;
+}
+</script>
+{% endblock %}
