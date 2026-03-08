@@ -3,7 +3,9 @@ from app import db
 from app.models import Student
 from sqlalchemy import or_, and_, func
 from datetime import datetime
-
+import json
+from app.models import SearchHistory, SavedSearch
+from datetime import datetime, timedelta
 main = Blueprint('main', __name__)
 
 # Home Page
@@ -489,3 +491,197 @@ def update_student_field(student_id):
         return jsonify({'success': True, 'message': f'{field} updated successfully'})
     
     return jsonify({'error': 'Invalid field'}), 400
+
+# Advanced Search Page
+@main.route('/search/advanced', methods=['GET'])
+def advanced_search():
+    # Get filter options
+    departments = db.session.query(Student.department).distinct().order_by(Student.department).all()
+    grades = db.session.query(Student.grade).distinct().order_by(Student.grade).all()
+    
+    # Get search history
+    search_history = SearchHistory.query.order_by(SearchHistory.created_at.desc()).limit(10).all()
+    
+    # Get saved searches
+    saved_searches = SavedSearch.query.order_by(SavedSearch.created_at.desc()).all()
+    
+    # Build query based on filters
+    query = Student.query
+    filters_applied = False
+    
+    # Get all filter parameters
+    q = request.args.get('q', '')
+    first_name = request.args.get('first_name', '')
+    last_name = request.args.get('last_name', '')
+    email = request.args.get('email', '')
+    student_id = request.args.get('student_id', '')
+    department = request.args.get('department', '')
+    grade = request.args.get('grade', '')
+    status = request.args.get('status', '')
+    attendance_min = request.args.get('attendance_min', '')
+    attendance_max = request.args.get('attendance_max', '')
+    cgpa_min = request.args.get('cgpa_min', '')
+    cgpa_max = request.args.get('cgpa_max', '')
+    year_min = request.args.get('year_min', '')
+    year_max = request.args.get('year_max', '')
+    age_min = request.args.get('age_min', '')
+    age_max = request.args.get('age_max', '')
+    admission_from = request.args.get('admission_from', '')
+    admission_to = request.args.get('admission_to', '')
+    
+    # Apply filters
+    if q:
+        query = query.filter(
+            or_(
+                Student.first_name.ilike(f'%{q}%'),
+                Student.last_name.ilike(f'%{q}%'),
+                Student.email.ilike(f'%{q}%'),
+                Student.student_id.ilike(f'%{q}%')
+            )
+        )
+        filters_applied = True
+    
+    if first_name:
+        query = query.filter(Student.first_name.ilike(f'%{first_name}%'))
+        filters_applied = True
+    
+    if last_name:
+        query = query.filter(Student.last_name.ilike(f'%{last_name}%'))
+        filters_applied = True
+    
+    if email:
+        query = query.filter(Student.email.ilike(f'%{email}%'))
+        filters_applied = True
+    
+    if student_id:
+        query = query.filter(Student.student_id.ilike(f'%{student_id}%'))
+        filters_applied = True
+    
+    if department:
+        query = query.filter_by(department=department)
+        filters_applied = True
+    
+    if grade:
+        if grade == 'none':
+            query = query.filter(Student.grade.is_(None))
+        else:
+            query = query.filter_by(grade=grade)
+        filters_applied = True
+    
+    if status:
+        query = query.filter_by(status=status)
+        filters_applied = True
+    
+    if attendance_min:
+        query = query.filter(Student.attendance >= int(attendance_min))
+        filters_applied = True
+    
+    if attendance_max:
+        query = query.filter(Student.attendance <= int(attendance_max))
+        filters_applied = True
+    
+    if cgpa_min:
+        query = query.filter(Student.cgpa >= float(cgpa_min))
+        filters_applied = True
+    
+    if cgpa_max:
+        query = query.filter(Student.cgpa <= float(cgpa_max))
+        filters_applied = True
+    
+    if year_min:
+        query = query.filter(Student.enrollment_year >= int(year_min))
+        filters_applied = True
+    
+    if year_max:
+        query = query.filter(Student.enrollment_year <= int(year_max))
+        filters_applied = True
+    
+    # Age filter (calculated from date_of_birth)
+    if age_min or age_max:
+        today = date.today()
+        if age_min:
+            max_birth_date = today - timedelta(days=int(age_min)*365)
+            query = query.filter(Student.date_of_birth <= max_birth_date)
+        if age_max:
+            min_birth_date = today - timedelta(days=int(age_max)*365)
+            query = query.filter(Student.date_of_birth >= min_birth_date)
+        filters_applied = True
+    
+    if admission_from:
+        query = query.filter(Student.admission_date >= datetime.strptime(admission_from, '%Y-%m-%d'))
+        filters_applied = True
+    
+    if admission_to:
+        query = query.filter(Student.admission_date <= datetime.strptime(admission_to, '%Y-%m-%d') + timedelta(days=1))
+        filters_applied = True
+    
+    # Execute query
+    results = query.all() if filters_applied else []
+    
+    # Save to search history if filters were applied
+    if filters_applied and results:
+        # Create a summary of applied filters
+        filter_summary = []
+        for key, value in request.args.items():
+            if value and key not in ['page']:
+                filter_summary.append(f"{key}:{value}")
+        
+        search_entry = SearchHistory(
+            search_query=q or 'Advanced search',
+            filters=json.dumps(dict(request.args)),
+            result_count=len(results)
+        )
+        db.session.add(search_entry)
+        db.session.commit()
+    
+    return render_template('advanced_search.html',
+                         departments=[d[0] for d in departments if d[0]],
+                         grades=[g[0] for g in grades if g[0]],
+                         search_history=search_history,
+                         saved_searches=saved_searches,
+                         results=results if filters_applied else None)
+
+# Save search
+@main.route('/search/save', methods=['POST'])
+def save_search():
+    name = request.form.get('search_name')
+    description = request.form.get('search_description')
+    
+    # Get current filters from request.args (passed as hidden fields)
+    filters = {}
+    for key, value in request.args.items():
+        if value:
+            filters[key] = value
+    
+    saved_search = SavedSearch(
+        name=name,
+        description=description,
+        search_query=request.args.get('q', ''),
+        filters=json.dumps(filters) if filters else None
+    )
+    
+    db.session.add(saved_search)
+    db.session.commit()
+    
+    flash(f'Search "{name}" saved successfully!')
+    return redirect(url_for('main.advanced_search', **request.args))
+
+# Load saved search
+@main.route('/search/load/<int:search_id>')
+def load_saved_search(search_id):
+    saved = SavedSearch.query.get_or_404(search_id)
+    
+    if saved.filters:
+        filters = json.loads(saved.filters)
+        return redirect(url_for('main.advanced_search', **filters))
+    else:
+        return redirect(url_for('main.advanced_search', q=saved.search_query))
+
+# Delete saved search
+@main.route('/search/delete/<int:search_id>')
+def delete_saved_search(search_id):
+    saved = SavedSearch.query.get_or_404(search_id)
+    db.session.delete(saved)
+    db.session.commit()
+    flash('Saved search deleted')
+    return redirect(url_for('main.advanced_search'))

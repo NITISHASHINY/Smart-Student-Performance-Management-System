@@ -1,0 +1,365 @@
+{% extends "base.html" %}
+
+{% block title %}Advanced Search - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-search"></i>
+        <h1>Advanced Search</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.students_list') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+</div>
+
+<div class="row" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+    <!-- Search Form -->
+    <div>
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-sliders-h"></i> Search Criteria</h2>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('main.advanced_search') }}" id="searchForm">
+                    <!-- Basic Search -->
+                    <div class="form-group">
+                        <label class="form-label">Keyword Search</label>
+                        <input type="text" name="q" class="form-control" value="{{ request.args.get('q', '') }}" 
+                               placeholder="Search by name, email, ID...">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="first_name" class="form-control" value="{{ request.args.get('first_name', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="last_name" class="form-control" value="{{ request.args.get('last_name', '') }}">
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="text" name="email" class="form-control" value="{{ request.args.get('email', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Student ID</label>
+                            <input type="text" name="student_id" class="form-control" value="{{ request.args.get('student_id', '') }}">
+                        </div>
+                    </div>
+                    
+                    <!-- Academic Filters -->
+                    <h3 style="margin-top: var(--space-6); margin-bottom: var(--space-4);">Academic Filters</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">Department</label>
+                            <select name="department" class="form-control">
+                                <option value="">All Departments</option>
+                                {% for dept in departments %}
+                                <option value="{{ dept }}" {% if request.args.get('department') == dept %}selected{% endif %}>{{ dept }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Grade</label>
+                            <select name="grade" class="form-control">
+                                <option value="">All Grades</option>
+                                {% for grade in grades %}
+                                <option value="{{ grade }}" {% if request.args.get('grade') == grade %}selected{% endif %}>{{ grade }}</option>
+                                {% endfor %}
+                                <option value="none" {% if request.args.get('grade') == 'none' %}selected{% endif %}>No Grade</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-control">
+                                <option value="">All Status</option>
+                                <option value="active" {% if request.args.get('status') == 'active' %}selected{% endif %}>Active</option>
+                                <option value="inactive" {% if request.args.get('status') == 'inactive' %}selected{% endif %}>Inactive</option>
+                                <option value="graduated" {% if request.args.get('status') == 'graduated' %}selected{% endif %}>Graduated</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Range Filters -->
+                    <h3 style="margin-top: var(--space-6); margin-bottom: var(--space-4);">Range Filters</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">Attendance Range (%)</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                                <input type="number" name="attendance_min" class="form-control" 
+                                       placeholder="Min" value="{{ request.args.get('attendance_min', '') }}" min="0" max="100">
+                                <input type="number" name="attendance_max" class="form-control" 
+                                       placeholder="Max" value="{{ request.args.get('attendance_max', '') }}" min="0" max="100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CGPA Range</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                                <input type="number" name="cgpa_min" class="form-control" 
+                                       placeholder="Min" value="{{ request.args.get('cgpa_min', '') }}" step="0.1" min="0" max="10">
+                                <input type="number" name="cgpa_max" class="form-control" 
+                                       placeholder="Max" value="{{ request.args.get('cgpa_max', '') }}" step="0.1" min="0" max="10">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">Enrollment Year Range</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                                <input type="number" name="year_min" class="form-control" 
+                                       placeholder="From" value="{{ request.args.get('year_min', '') }}" min="2000" max="2030">
+                                <input type="number" name="year_max" class="form-control" 
+                                       placeholder="To" value="{{ request.args.get('year_max', '') }}" min="2000" max="2030">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Age Range</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                                <input type="number" name="age_min" class="form-control" 
+                                       placeholder="Min" value="{{ request.args.get('age_min', '') }}" min="0" max="100">
+                                <input type="number" name="age_max" class="form-control" 
+                                       placeholder="Max" value="{{ request.args.get('age_max', '') }}" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Date Filters -->
+                    <h3 style="margin-top: var(--space-6); margin-bottom: var(--space-4);">Date Filters</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                        <div class="form-group">
+                            <label class="form-label">Admission Date From</label>
+                            <input type="date" name="admission_from" class="form-control" value="{{ request.args.get('admission_from', '') }}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Admission Date To</label>
+                            <input type="date" name="admission_to" class="form-control" value="{{ request.args.get('admission_to', '') }}">
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Filters -->
+                    <h3 style="margin-top: var(--space-6); margin-bottom: var(--space-4);">Quick Filters</h3>
+                    
+                    <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" onclick="applyQuickFilter('at_risk')">
+                            <i class="fas fa-exclamation-triangle"></i> At Risk (Attendance < 75%)
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="applyQuickFilter('excellent')">
+                            <i class="fas fa-star"></i> Excellent (Attendance ≥ 90%)
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="applyQuickFilter('today')">
+                            <i class="fas fa-calendar-day"></i> Added Today
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="applyQuickFilter('this_week')">
+                            <i class="fas fa-calendar-week"></i> Added This Week
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="applyQuickFilter('no_grade')">
+                            <i class="fas fa-question-circle"></i> No Grade Assigned
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: var(--space-6); display: flex; gap: var(--space-2); justify-content: flex-end;">
+                        <a href="{{ url_for('main.advanced_search') }}" class="btn btn-outline">Clear All</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar: Saved Searches & History -->
+    <div>
+        <!-- Save Current Search -->
+        <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header">
+                <h2><i class="fas fa-save"></i> Save This Search</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.save_search') }}">
+                    {% for key, value in request.args.items() %}
+                        {% if value %}
+                        <input type="hidden" name="{{ key }}" value="{{ value }}">
+                        {% endif %}
+                    {% endfor %}
+                    <div class="form-group">
+                        <input type="text" name="search_name" class="form-control" placeholder="Search name (e.g., 'At Risk Students')" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="search_description" class="form-control" placeholder="Description (optional)" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-bookmark"></i> Save Current Filters
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Saved Searches -->
+        <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header">
+                <h2><i class="fas fa-bookmark"></i> Saved Searches</h2>
+            </div>
+            <div class="card-body">
+                {% if saved_searches %}
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        {% for search in saved_searches %}
+                        <div style="padding: var(--space-3); border-bottom: var(--border-light);">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong>{{ search.name }}</strong>
+                                    {% if search.description %}
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">{{ search.description }}</p>
+                                    {% endif %}
+                                </div>
+                                <div style="display: flex; gap: var(--space-1);">
+                                    <a href="{{ url_for('main.load_saved_search', search_id=search.id) }}" class="btn btn-sm btn-outline" title="Load">
+                                        <i class="fas fa-folder-open"></i>
+                                    </a>
+                                    <a href="{{ url_for('main.delete_saved_search', search_id=search.id) }}" class="btn btn-sm btn-outline" title="Delete" onclick="return confirm('Delete this saved search?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: var(--text-muted); text-align: center;">No saved searches yet</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Search History -->
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-history"></i> Recent Searches</h2>
+            </div>
+            <div class="card-body">
+                {% if search_history %}
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        {% for search in search_history %}
+                        <div style="padding: var(--space-2); border-bottom: var(--border-light);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <div>
+                                    <i class="fas fa-search" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                                    <span style="font-size: 0.9rem;">{{ search.search_query or 'Advanced search' }}</span>
+                                    <br>
+                                    <small style="color: var(--text-muted);">{{ search.result_count }} results</small>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: var(--text-muted); text-align: center;">No search history yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Section -->
+{% if results %}
+<div class="card" style="margin-top: var(--space-6);">
+    <div class="card-header">
+        <h2><i class="fas fa-list"></i> Search Results ({{ results|length }} found)</h2>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Grade</th>
+                        <th>Attendance</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in results %}
+                    <tr>
+                        <td><span class="badge badge-primary">{{ student.student_id or student.id }}</span></td>
+                        <td><a href="{{ url_for('main.student_profile', student_id=student.id) }}" style="font-weight: 500; color: var(--primary-900);">{{ student.full_name }}</a></td>
+                        <td>{{ student.email }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'success' if student.grade in ['A', 'A-'] else 'warning' if student.grade in ['B', 'B+'] else 'danger' }}">
+                                {{ student.grade or 'N/A' }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="attendance-container" style="width: 100px;">
+                                <div class="attendance-bar">
+                                    <div class="attendance-fill {{ 'high' if student.attendance >= 90 else 'medium' if student.attendance >= 75 else 'low' }}" 
+                                         style="width: {{ student.attendance }}%;"></div>
+                                </div>
+                                <span class="attendance-value">{{ student.attendance }}%</span>
+                            </div>
+                        </td>
+                        <td>{{ student.department or 'N/A' }}</td>
+                        <td><span class="badge badge-{{ 'success' if student.status == 'active' else 'warning' }}">{{ student.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
+function applyQuickFilter(type) {
+    const form = document.getElementById('searchForm');
+    
+    // Reset form first
+    form.reset();
+    
+    // Clear all input values
+    const inputs = form.querySelectorAll('input, select');
+    inputs.forEach(input => {
+        if (input.type !== 'submit' && input.type !== 'button') {
+            input.value = '';
+        }
+    });
+    
+    switch(type) {
+        case 'at_risk':
+            form.querySelector('[name="attendance_max"]').value = 74;
+            break;
+        case 'excellent':
+            form.querySelector('[name="attendance_min"]').value = 90;
+            break;
+        case 'today':
+            const today = new Date().toISOString().split('T')[0];
+            form.querySelector('[name="admission_from"]').value = today;
+            form.querySelector('[name="admission_to"]').value = today;
+            break;
+        case 'this_week':
+            const now = new Date();
+            const firstDay = new Date(now.setDate(now.getDate() - now.getDay()));
+            const lastDay = new Date(now.setDate(now.getDate() - now.getDay() + 6));
+            form.querySelector('[name="admission_from"]').value = firstDay.toISOString().split('T')[0];
+            form.querySelector('[name="admission_to"]').value = lastDay.toISOString().split('T')[0];
+            break;
+        case 'no_grade':
+            form.querySelector('[name="grade"]').value = 'none';
+            break;
+    }
+    
+    form.submit();
+}
+</script>
+{% endblock %}

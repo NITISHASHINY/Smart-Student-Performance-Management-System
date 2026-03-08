@@ -136,3 +136,31 @@ class Student(db.Model):
 
     def __repr__(self):
         return f'<Student {self.full_name} ({self.student_id})>'
+
+class SearchHistory(db.Model):
+    __tablename__ = 'search_history'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, default=1)  # For future multi-user support
+    search_query = db.Column(db.String(200))
+    filters = db.Column(db.Text)  # JSON string of filters
+    result_count = db.Column(db.Integer)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    def __repr__(self):
+        return f'<Search {self.search_query} ({self.result_count} results)>'
+
+class SavedSearch(db.Model):
+    __tablename__ = 'saved_searches'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(200))
+    search_query = db.Column(db.String(200))
+    filters = db.Column(db.Text)  # JSON string of filters
+    user_id = db.Column(db.Integer, default=1)
+    is_public = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    def __repr__(self):
+        return f'<SavedSearch {self.name}>'
