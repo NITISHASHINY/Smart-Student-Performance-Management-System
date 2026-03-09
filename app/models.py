@@ -251,6 +251,61 @@ class SavedSearch(db.Model):
     user_id = db.Column(db.Integer, default=1)
     is_public = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+from flask_login import UserMixin
+
+class User(UserMixin, db.Model):
+    __tablename__ = 'users'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(200), nullable=False)
+    first_name = db.Column(db.String(50))
+    last_name = db.Column(db.String(50))
+    
+    # Role: admin, teacher, staff
+    role = db.Column(db.String(20), default='staff')
+    
+    # Status
+    is_active = db.Column(db.Boolean, default=True)
+    last_login = db.Column(db.DateTime)
+    
+    # Timestamps
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    @property
+    def full_name(self):
+        if self.first_name and self.last_name:
+            return f"{self.first_name} {self.last_name}"
+        return self.username
+    
+    def has_role(self, role):
+        """Check if user has specific role"""
+        if self.role == 'admin':
+            return True  # Admin has all permissions
+        return self.role == role
+    
+    def can_access_student(self, student_id=None):
+        """Check if user can access student data"""
+        if self.role == 'admin':
+            return True
+        if self.role == 'teacher':
+            return True  # Teachers can view all students
+        # Staff can only view, not edit
+        return True
+    
+    def can_edit(self):
+        """Check if user can edit data"""
+        return self.role in ['admin', 'teacher']
+    
+    def can_delete(self):
+        """Check if user can delete data"""
+        return self.role == 'admin'
+    
+    def __repr__(self):
+        return f'<User {self.username} ({self.role})>'
     
     def __repr__(self):
         return f'<SavedSearch {self.name}>'

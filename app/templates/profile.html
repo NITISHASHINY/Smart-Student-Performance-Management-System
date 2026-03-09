@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-user-circle"></i>
+        <h1>My Profile</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.home') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6);">
+    <!-- Profile Card -->
+    <div class="card">
+        <div style="text-align: center; margin-bottom: var(--space-4);">
+            <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary-900), var(--secondary-500)); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                <span style="font-size: 3rem; color: white; font-weight: 700;">
+                    {{ user.first_name[0] if user.first_name else user.username[0] | upper }}
+                </span>
+            </div>
+            <h2 style="margin-top: var(--space-3);">{{ user.full_name }}</h2>
+            <p style="color: var(--text-secondary);">@{{ user.username }}</p>
+            <span class="badge badge-{{ 'primary' if user.role == 'admin' else 'secondary' if user.role == 'teacher' else 'info' }}">
+                {{ user.role | upper }}
+            </span>
+        </div>
+        
+        <hr style="margin: var(--space-4) 0;">
+        
+        <div>
+            <p><i class="fas fa-envelope" style="width: 24px; color: var(--primary-800);"></i> {{ user.email }}</p>
+            <p><i class="fas fa-calendar" style="width: 24px; color: var(--primary-800);"></i> Joined: {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}</p>
+            <p><i class="fas fa-clock" style="width: 24px; color: var(--primary-800);"></i> Last Login: {{ user.last_login.strftime('%B %d, %Y at %H:%M') if user.last_login else 'First login' }}</p>
+        </div>
+    </div>
+    
+    <!-- Account Settings -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-cog"></i> Account Settings</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('main.update_profile') }}">
+                <h3 style="margin-bottom: var(--space-3);">Personal Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="first_name" class="form-control" value="{{ user.first_name or '' }}">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="last_name" class="form-control" value="{{ user.last_name or '' }}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ user.email }}" readonly disabled>
+                    <small style="color: var(--text-muted);">Email cannot be changed</small>
+                </div>
+                
+                <hr style="margin: var(--space-4) 0;">
+                
+                <h3 style="margin-bottom: var(--space-3);">Change Password</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Current Password</label>
+                    <input type="password" name="current_password" class="form-control">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label class="form-label">New Password</label>
+                        <input type="password" name="new_password" class="form-control">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" name="confirm_password" class="form-control">
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4);">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -19,7 +19,8 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <!-- Header -->
+    <!-- Header - Hidden on login/register pages -->
+    {% if request.endpoint not in ['main.login', 'main.register'] %}
     <header class="app-header">
         <div class="container">
             <div class="header-content">
@@ -52,14 +53,13 @@
                             <a href="{{ url_for('main.bulk_operations') }}" class="nav-link {% if request.endpoint == 'main.bulk_operations' %}active{% endif %}">
                                 <i class="fas fa-tasks"></i>
                                 <span>Bulk Ops</span>
-
                             </a>
-                         <li>
+                        </li>
+                        <li>
                             <a href="{{ url_for('main.data_quality') }}" class="nav-link {% if request.endpoint == 'main.data_quality' %}active{% endif %}">
                                 <i class="fas fa-chart-line"></i>
                                 <span>Data Quality</span>
                             </a>
-                        </li>
                         </li>
                         <li>
                             <a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}">
@@ -76,16 +76,35 @@
                     </ul>
                     
                     <div class="user-menu">
+                        {% if current_user.is_authenticated %}
                         <div class="user-info">
-                            <div class="user-name">Admin User</div>
-                            <div class="user-role">System Administrator</div>
+                            <div class="user-name">{{ current_user.full_name }}</div>
+                            <div class="user-role">
+                                <span class="badge badge-{{ 'primary' if current_user.role == 'admin' else 'secondary' if current_user.role == 'teacher' else 'info' }}">
+                                    {{ current_user.role | upper }}
+                                </span>
+                            </div>
                         </div>
-                        <div class="user-avatar">AD</div>
+                        <div class="user-avatar" onclick="window.location.href='{{ url_for('main.profile') }}'" style="cursor: pointer;">
+                            {{ current_user.first_name[0] if current_user.first_name else current_user.username[0] | upper }}
+                        </div>
+                        <a href="{{ url_for('main.logout') }}" class="btn btn-sm btn-outline" style="margin-left: var(--space-2);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('main.login') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="{{ url_for('main.register') }}" class="btn btn-outline btn-sm">
+                            <i class="fas fa-user-plus"></i> Register
+                        </a>
+                        {% endif %}
                     </div>
                 </nav>
             </div>
         </div>
     </header>
+    {% endif %}
 
     <!-- Main Content -->
     <main class="main-content">
@@ -93,22 +112,12 @@
             <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
-                    <div class="toast-container" id="flashContainer">
-                        {% for category, message in messages %}
-                            <div class="toast {{ category if category != 'message' else 'success' }}">
-                                <div class="toast-icon">
-                                    <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'error' else 'info-circle' }}"></i>
-                                </div>
-                                <div class="toast-content">
-                                    <div class="toast-title">{{ category|title if category != 'message' else 'Success' }}</div>
-                                    <div class="toast-message">{{ message }}</div>
-                                </div>
-                                <button class="toast-close" onclick="this.parentElement.remove()">
-                                    <i class="fas fa-times"></i>
-                                </button>
-                            </div>
-                        {% endfor %}
-                    </div>
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'message' else 'success' }}">
+                            <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'error' else 'info-circle' }}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
                 {% endif %}
             {% endwith %}
 
@@ -117,7 +126,8 @@
         </div>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer - Hidden on login/register pages -->
+    {% if request.endpoint not in ['main.login', 'main.register'] %}
     <footer class="app-footer">
         <div class="container">
             <div class="footer-content">
@@ -134,18 +144,7 @@
             </div>
         </div>
     </footer>
-
-    <!-- Auto-close toasts -->
-    <script>
-        setTimeout(function() {
-            document.querySelectorAll('.toast').forEach(function(toast) {
-                toast.style.animation = 'slideOutRight 0.3s ease';
-                setTimeout(function() {
-                    toast.remove();
-                }, 300);
-            });
-        }, 5000);
-    </script>
+    {% endif %}
     
     {% block extra_js %}{% endblock %}
 </body>
