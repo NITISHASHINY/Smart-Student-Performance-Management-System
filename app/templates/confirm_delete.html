@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 50px auto;">
+        <div class="card-header">
+            <h2><i class="fas fa-exclamation-triangle" style="color: var(--danger-500);"></i> Confirm Bulk Delete</h2>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger" style="margin-bottom: var(--space-6);">
+                <i class="fas fa-exclamation-circle"></i>
+                <strong>Warning:</strong> This action cannot be undone!
+            </div>
+            
+            <p>Are you sure you want to delete <strong>{{ count }}</strong> student(s)?</p>
+            
+            <div style="background: var(--neutral-100); padding: var(--space-4); border-radius: var(--radius-md); margin: var(--space-4) 0;">
+                <h4 style="margin-bottom: var(--space-3);">Selection Criteria:</h4>
+                <table style="width: 100%;">
+                    {% if department %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Department:</td>
+                        <td style="padding: var(--space-2);">{{ department }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if grade %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Grade:</td>
+                        <td style="padding: var(--space-2);">{{ grade }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if status %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Status:</td>
+                        <td style="padding: var(--space-2);">{{ status }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if ids %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Student IDs:</td>
+                        <td style="padding: var(--space-2);">{{ ids }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+            
+            <p style="color: var(--danger-500); font-weight: bold; margin: var(--space-4) 0;">
+                <i class="fas fa-skull-crosswalk"></i>
+                This action is permanent and cannot be reversed!
+            </p>
+            
+            <div style="display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-6);">
+                <a href="{{ url_for('main.bulk_operations') }}" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+                <a href="{{ request.full_path }}&confirmed=1" class="btn btn-danger">
+                    <i class="fas fa-trash"></i> Delete {{ count }} Students
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

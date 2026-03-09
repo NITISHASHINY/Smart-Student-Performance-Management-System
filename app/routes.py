@@ -1,3 +1,6 @@
+import csv
+import json
+from flask import make_response
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from app import db
 from app.models import Student
@@ -685,3 +688,232 @@ def delete_saved_search(search_id):
     db.session.commit()
     flash('Saved search deleted')
     return redirect(url_for('main.advanced_search'))
+
+# Bulk Operations Page
+@main.route('/students/bulk', methods=['GET'])
+def bulk_operations():
+    # Get filter options
+    departments = db.session.query(Student.department).distinct().order_by(Student.department).all()
+    grades = db.session.query(Student.grade).distinct().order_by(Student.grade).all()
+    
+    return render_template('bulk_operations.html',
+                         departments=[d[0] for d in departments if d[0]],
+                         grades=[g[0] for g in grades if g[0]])
+
+# Bulk Delete
+@main.route('/students/bulk-delete', methods=['GET'])
+def bulk_delete():
+    # Get parameters
+    ids = request.args.get('ids', '')
+    department = request.args.get('department', '')
+    grade = request.args.get('grade', '')
+    status = request.args.get('status', '')
+    
+    query = Student.query
+    
+    if ids:
+        id_list = [int(id.strip()) for id in ids.split(',') if id.strip().isdigit()]
+        if id_list:
+            query = query.filter(Student.id.in_(id_list))
+    else:
+        if department:
+            query = query.filter_by(department=department)
+        if grade:
+            query = query.filter_by(grade=grade)
+        if status:
+            query = query.filter_by(status=status)
+    
+    count = query.count()
+    
+    if count == 0:
+        flash('No students found matching the criteria', 'warning')
+        return redirect(url_for('main.bulk_operations'))
+    
+    # Ask for confirmation
+    if not request.args.get('confirmed'):
+        return render_template('confirm_delete.html', 
+                             count=count, 
+                             department=department, 
+                             grade=grade, 
+                             status=status,
+                             ids=ids)
+    
+    # Perform delete
+    try:
+        query.delete(synchronize_session=False)
+        db.session.commit()
+        flash(f'Successfully deleted {count} students.', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error deleting students: {str(e)}', 'error')
+    
+    return redirect(url_for('main.students_list'))
+
+# Bulk Update
+@main.route('/students/bulk-update', methods=['GET', 'POST'])
+def bulk_update():
+    if request.method == 'GET':
+        # Get parameters
+        scope = request.args.get('scope', 'all')
+        field = request.args.get('field', '')
+        value = request.args.get('value', '')
+        department = request.args.get('department', '')
+        grade_filter = request.args.get('grade', '')
+        status_filter = request.args.get('status', '')
+        ids = request.args.get('ids', '')
+        
+        query = Student.query
+        
+        # Build query based on scope
+        if scope == 'all':
+            pass  # All students
+        elif scope == 'department' and department:
+            query = query.filter_by(department=department)
+        elif scope == 'grade' and grade_filter:
+            query = query.filter_by(grade=grade_filter)
+        elif scope == 'status' and status_filter:
+            query = query.filter_by(status=status_filter)
+        elif scope == 'ids' and ids:
+            id_list = [int(id.strip()) for id in ids.split(',') if id.strip().isdigit()]
+            if id_list:
+                query = query.filter(Student.id.in_(id_list))
+        
+        count = query.count()
+        
+        if count == 0:
+            flash('No students found matching the criteria', 'warning')
+            return redirect(url_for('main.bulk_operations'))
+        
+        # Ask for confirmation
+        if not request.args.get('confirmed'):
+            return render_template('confirm_update.html',
+                                 count=count,
+                                 field=field,
+                                 value=value,
+                                 scope=scope,
+                                 department=department,
+                                 grade=grade_filter,
+                                 status=status_filter,
+                                 ids=ids)
+        
+        # Perform update
+        try:
+            if field == 'grade':
+                query.update({Student.grade: value}, synchronize_session=False)
+            elif field == 'department':
+                query.update({Student.department: value}, synchronize_session=False)
+            elif field == 'status':
+                query.update({Student.status: value, Student.is_active: (value == 'active')}, synchronize_session=False)
+            elif field == 'attendance':
+                try:
+                    attendance_value = int(value)
+                    if 0 <= attendance_value <= 100:
+                        query.update({Student.attendance: attendance_value}, synchronize_session=False)
+                except ValueError:
+                    flash('Invalid attendance value', 'error')
+                    return redirect(url_for('main.bulk_operations'))
+            
+            db.session.commit()
+            flash(f'Successfully updated {count} students.', 'success')
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Error updating students: {str(e)}', 'error')
+        
+        return redirect(url_for('main.students_list'))
+    
+    return redirect(url_for('main.bulk_operations'))
+
+# Enhanced Export with format options
+@main.route('/students/export-enhanced', methods=['GET'])
+def export_enhanced():
+    scope = request.args.get('scope', 'all')
+    format_type = request.args.get('format', 'csv')
+    fields = request.args.get('fields', 'id,name,email,grade,attendance,department,cgpa,status')
+    department = request.args.get('department', '')
+    
+    # Build query
+    query = Student.query
+    
+    if scope == 'active':
+        query = query.filter_by(status='active', is_active=True)
+    elif scope == 'graduated':
+        query = query.filter_by(status='graduated')
+    elif scope == 'at_risk':
+        query = query.filter(Student.attendance < 75)
+    elif scope == 'department' and department:
+        query = query.filter_by(department=department)
+    
+    students = query.all()
+    field_list = fields.split(',')
+    
+    if format_type == 'csv':
+        # CSV export
+        output = io.StringIO()
+        writer = csv.writer(output)
+        
+        # Write header
+        writer.writerow(field_list)
+        
+        # Write data
+        for student in students:
+            row = []
+            for field in field_list:
+                if field == 'id':
+                    row.append(student.id)
+                elif field == 'name':
+                    row.append(student.full_name)
+                elif field == 'first_name':
+                    row.append(student.first_name)
+                elif field == 'last_name':
+                    row.append(student.last_name)
+                elif field == 'email':
+                    row.append(student.email)
+                elif field == 'grade':
+                    row.append(student.grade)
+                elif field == 'attendance':
+                    row.append(student.attendance)
+                elif field == 'department':
+                    row.append(student.department)
+                elif field == 'cgpa':
+                    row.append(student.cgpa)
+                elif field == 'status':
+                    row.append(student.status)
+            writer.writerow(row)
+        
+        response = make_response(output.getvalue())
+        response.headers['Content-Disposition'] = f'attachment; filename=students_{scope}.csv'
+        response.headers['Content-type'] = 'text/csv'
+        return response
+    
+    elif format_type == 'json':
+        # JSON export
+        data = []
+        for student in students:
+            student_data = {}
+            for field in field_list:
+                if field == 'id':
+                    student_data['id'] = student.id
+                elif field == 'name':
+                    student_data['name'] = student.full_name
+                elif field == 'email':
+                    student_data['email'] = student.email
+                elif field == 'grade':
+                    student_data['grade'] = student.grade
+                elif field == 'attendance':
+                    student_data['attendance'] = student.attendance
+                elif field == 'department':
+                    student_data['department'] = student.department
+                elif field == 'cgpa':
+                    student_data['cgpa'] = student.cgpa
+                elif field == 'status':
+                    student_data['status'] = student.status
+            data.append(student_data)
+        
+        response = make_response(json.dumps(data, indent=2))
+        response.headers['Content-Disposition'] = f'attachment; filename=students_{scope}.json'
+        response.headers['Content-type'] = 'application/json'
+        return response
+    
+    else:
+        flash('Export format not supported', 'error')
+        return redirect(url_for('main.bulk_operations'))

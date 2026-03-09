@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Update - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="max-width: 600px; margin: 50px auto;">
+        <div class="card-header">
+            <h2><i class="fas fa-edit" style="color: var(--primary-900);"></i> Confirm Bulk Update</h2>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning" style="margin-bottom: var(--space-6);">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Warning:</strong> This action will update multiple student records.
+            </div>
+            
+            <p>Are you sure you want to update <strong>{{ count }}</strong> student(s)?</p>
+            
+            <div style="background: var(--neutral-100); padding: var(--space-4); border-radius: var(--radius-md); margin: var(--space-4) 0;">
+                <h4 style="margin-bottom: var(--space-3);">Update Details:</h4>
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Field to Update:</td>
+                        <td style="padding: var(--space-2);">{{ field }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">New Value:</td>
+                        <td style="padding: var(--space-2);">
+                            <span class="badge badge-primary">{{ value }}</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div style="background: var(--neutral-100); padding: var(--space-4); border-radius: var(--radius-md); margin: var(--space-4) 0;">
+                <h4 style="margin-bottom: var(--space-3);">Selection Criteria:</h4>
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Scope:</td>
+                        <td style="padding: var(--space-2);">{{ scope }}</td>
+                    </tr>
+                    {% if department %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Department:</td>
+                        <td style="padding: var(--space-2);">{{ department }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if grade %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Grade:</td>
+                        <td style="padding: var(--space-2);">{{ grade }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if status %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Status:</td>
+                        <td style="padding: var(--space-2);">{{ status }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if ids %}
+                    <tr>
+                        <td style="padding: var(--space-2); font-weight: 600;">Student IDs:</td>
+                        <td style="padding: var(--space-2);">{{ ids }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+            
+            <p style="color: var(--text-secondary); margin: var(--space-4) 0;">
+                <i class="fas fa-info-circle"></i>
+                Please review the details above carefully before proceeding.
+            </p>
+            
+            <div style="display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-6);">
+                <a href="{{ url_for('main.bulk_operations') }}" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+                <a href="{{ request.full_path }}&confirmed=1" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Update {{ count }} Students
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

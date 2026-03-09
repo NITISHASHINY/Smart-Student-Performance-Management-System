@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Operations - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-tasks"></i>
+        <h1>Bulk Operations</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.students_list') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+    <!-- Bulk Delete -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-trash-alt" style="color: var(--danger-500);"></i> Bulk Delete</h2>
+        </div>
+        <div class="card-body">
+            <p>Select students to delete permanently. This action cannot be undone.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Select by Department</label>
+                <select id="deleteDept" class="form-control">
+                    <option value="">Choose Department</option>
+                    {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Select by Grade</label>
+                <select id="deleteGrade" class="form-control">
+                    <option value="">Choose Grade</option>
+                    {% for grade in grades %}
+                    <option value="{{ grade }}">{{ grade }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Select by Status</label>
+                <select id="deleteStatus" class="form-control">
+                    <option value="">Choose Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="graduated">Graduated</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Or enter Student IDs (comma separated)</label>
+                <textarea id="deleteIds" class="form-control" rows="3" placeholder="e.g., 1,2,3,4,5"></textarea>
+            </div>
+            
+            <button class="btn btn-danger" onclick="confirmBulkDelete()" style="width: 100%;">
+                <i class="fas fa-trash-alt"></i> Delete Selected Students
+            </button>
+        </div>
+    </div>
+    
+    <!-- Bulk Update -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-edit" style="color: var(--primary-900);"></i> Bulk Update</h2>
+        </div>
+        <div class="card-body">
+            <p>Update multiple students at once.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Select Students</label>
+                <select id="updateScope" class="form-control">
+                    <option value="all">All Students</option>
+                    <option value="department">By Department</option>
+                    <option value="grade">By Grade</option>
+                    <option value="status">By Status</option>
+                    <option value="ids">Specific IDs</option>
+                </select>
+            </div>
+            
+            <div id="updateScopeDetail" style="margin-top: var(--space-4);">
+                <!-- Dynamic content based on selection -->
+            </div>
+            
+            <div style="margin-top: var(--space-4);">
+                <label class="form-label">Field to Update</label>
+                <select id="updateField" class="form-control">
+                    <option value="grade">Grade</option>
+                    <option value="department">Department</option>
+                    <option value="status">Status</option>
+                    <option value="attendance">Attendance (%)</option>
+                </select>
+            </div>
+            
+            <div style="margin-top: var(--space-4);">
+                <label class="form-label">New Value</label>
+                <input type="text" id="updateValue" class="form-control" placeholder="Enter new value">
+            </div>
+            
+            <button class="btn btn-primary" onclick="confirmBulkUpdate()" style="width: 100%; margin-top: var(--space-4);">
+                <i class="fas fa-save"></i> Update Students
+            </button>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-6);">
+    <!-- Bulk Export -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-download" style="color: var(--secondary-500);"></i> Bulk Export</h2>
+        </div>
+        <div class="card-body">
+            <p>Export student data in various formats.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Export Scope</label>
+                <select id="exportScope" class="form-control">
+                    <option value="all">All Students</option>
+                    <option value="active">Active Students</option>
+                    <option value="graduated">Graduated Students</option>
+                    <option value="at_risk">At Risk Students</option>
+                    <option value="department">By Department</option>
+                </select>
+            </div>
+            
+            <div id="exportScopeDetail" style="margin-top: var(--space-4);"></div>
+            
+            <div class="form-group">
+                <label class="form-label">Format</label>
+                <select id="exportFormat" class="form-control">
+                    <option value="csv">CSV (Excel)</option>
+                    <option value="json">JSON</option>
+                    <option value="pdf">PDF (Report)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Fields to Include</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
+                    <label><input type="checkbox" value="id" checked disabled> ID</label>
+                    <label><input type="checkbox" value="name" checked> Full Name</label>
+                    <label><input type="checkbox" value="email" checked> Email</label>
+                    <label><input type="checkbox" value="grade" checked> Grade</label>
+                    <label><input type="checkbox" value="attendance" checked> Attendance</label>
+                    <label><input type="checkbox" value="department" checked> Department</label>
+                    <label><input type="checkbox" value="cgpa" checked> CGPA</label>
+                    <label><input type="checkbox" value="status" checked> Status</label>
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" onclick="exportData()" style="width: 100%;">
+                <i class="fas fa-download"></i> Export Data
+            </button>
+        </div>
+    </div>
+    
+    <!-- Batch Import -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-upload" style="color: var(--success-500);"></i> Batch Import</h2>
+        </div>
+        <div class="card-body">
+            <p>Import multiple students from CSV file.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Choose CSV File</label>
+                <input type="file" id="importFile" class="form-control" accept=".csv">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Import Options</label>
+                <select id="importOptions" class="form-control">
+                    <option value="new">Add as new students only</option>
+                    <option value="update">Update existing (by email)</option>
+                    <option value="both">Add new + update existing</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <input type="checkbox" id="skipFirstRow" checked> Skip first row (headers)
+                </label>
+            </div>
+            
+            <button class="btn btn-success" onclick="previewImport()" style="width: 100%; margin-bottom: var(--space-2);">
+                <i class="fas fa-eye"></i> Preview Import
+            </button>
+            <button class="btn btn-primary" onclick="confirmImport()" style="width: 100%;">
+                <i class="fas fa-upload"></i> Import Data
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Import Preview Modal -->
+<div id="importPreviewModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: var(--radius-lg); width: 80%; max-width: 800px; max-height: 80vh; overflow-y: auto; padding: var(--space-6);">
+        <h3>Import Preview</h3>
+        <div id="previewContent" style="margin-top: var(--space-4);"></div>
+        <div style="display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-4);">
+            <button class="btn btn-outline" onclick="closePreview()">Cancel</button>
+            <button class="btn btn-success" onclick="proceedImport()">Proceed with Import</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Dynamic scope details for update
+document.getElementById('updateScope').addEventListener('change', function() {
+    const scope = this.value;
+    const container = document.getElementById('updateScopeDetail');
+    
+    if (scope === 'department') {
+        container.innerHTML = `
+            <select id="scopeDept" class="form-control">
+                <option value="">Select Department</option>
+                {% for dept in departments %}
+                <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+        `;
+    } else if (scope === 'grade') {
+        container.innerHTML = `
+            <select id="scopeGrade" class="form-control">
+                <option value="">Select Grade</option>
+                {% for grade in grades %}
+                <option value="{{ grade }}">{{ grade }}</option>
+                {% endfor %}
+            </select>
+        `;
+    } else if (scope === 'status') {
+        container.innerHTML = `
+            <select id="scopeStatus" class="form-control">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="graduated">Graduated</option>
+            </select>
+        `;
+    } else if (scope === 'ids') {
+        container.innerHTML = `
+            <textarea id="scopeIds" class="form-control" rows="3" placeholder="Enter student IDs (comma separated)"></textarea>
+        `;
+    } else {
+        container.innerHTML = '';
+    }
+});
+
+// Export scope details
+document.getElementById('exportScope').addEventListener('change', function() {
+    const scope = this.value;
+    const container = document.getElementById('exportScopeDetail');
+    
+    if (scope === 'department') {
+        container.innerHTML = `
+            <select id="exportDept" class="form-control">
+                <option value="">Select Department</option>
+                {% for dept in departments %}
+                <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+        `;
+    } else {
+        container.innerHTML = '';
+    }
+});
+
+function confirmBulkDelete() {
+    const dept = document.getElementById('deleteDept').value;
+    const grade = document.getElementById('deleteGrade').value;
+    const status = document.getElementById('deleteStatus').value;
+    const ids = document.getElementById('deleteIds').value;
+    
+    let confirmMessage = 'Are you sure you want to delete ';
+    
+    if (ids) {
+        const count = ids.split(',').length;
+        confirmMessage += `${count} specific students?`;
+    } else if (dept || grade || status) {
+        let filters = [];
+        if (dept) filters.push(`Department: ${dept}`);
+        if (grade) filters.push(`Grade: ${grade}`);
+        if (status) filters.push(`Status: ${status}`);
+        confirmMessage += `students with ${filters.join(', ')}?`;
+    } else {
+        alert('Please select criteria or enter IDs');
+        return;
+    }
+    
+    confirmMessage += ' This action cannot be undone!';
+    
+    if (confirm(confirmMessage)) {
+        // Build URL with parameters
+        let url = '/students/bulk-delete?';
+        if (ids) url += `ids=${encodeURIComponent(ids)}`;
+        else {
+            if (dept) url += `department=${encodeURIComponent(dept)}&`;
+            if (grade) url += `grade=${encodeURIComponent(grade)}&`;
+            if (status) url += `status=${encodeURIComponent(status)}`;
+        }
+        window.location.href = url;
+    }
+}
+
+function confirmBulkUpdate() {
+    const scope = document.getElementById('updateScope').value;
+    const field = document.getElementById('updateField').value;
+    const value = document.getElementById('updateValue').value;
+    
+    if (!value) {
+        alert('Please enter a new value');
+        return;
+    }
+    
+    let params = `field=${field}&value=${encodeURIComponent(value)}`;
+    
+    if (scope === 'all') {
+        params += '&scope=all';
+    } else if (scope === 'department') {
+        const dept = document.getElementById('scopeDept').value;
+        if (!dept) {
+            alert('Please select a department');
+            return;
+        }
+        params += `&scope=department&department=${encodeURIComponent(dept)}`;
+    } else if (scope === 'grade') {
+        const grade = document.getElementById('scopeGrade').value;
+        if (!grade) {
+            alert('Please select a grade');
+            return;
+        }
+        params += `&scope=grade&grade=${encodeURIComponent(grade)}`;
+    } else if (scope === 'status') {
+        const status = document.getElementById('scopeStatus').value;
+        params += `&scope=status&status=${encodeURIComponent(status)}`;
+    } else if (scope === 'ids') {
+        const ids = document.getElementById('scopeIds').value;
+        if (!ids) {
+            alert('Please enter student IDs');
+            return;
+        }
+        params += `&scope=ids&ids=${encodeURIComponent(ids)}`;
+    }
+    
+    if (confirm(`Are you sure you want to update ${scope} students?`)) {
+        window.location.href = `/students/bulk-update?${params}`;
+    }
+}
+
+function exportData() {
+    const scope = document.getElementById('exportScope').value;
+    const format = document.getElementById('exportFormat').value;
+    
+    // Get selected fields
+    const fields = [];
+    document.querySelectorAll('#exportFormatModal input[type=checkbox]:checked').forEach(cb => {
+        fields.push(cb.value);
+    });
+    
+    let url = `/students/export?format=${format}&fields=${fields.join(',')}`;
+    
+    if (scope === 'department') {
+        const dept = document.getElementById('exportDept').value;
+        if (!dept) {
+            alert('Please select a department');
+            return;
+        }
+        url += `&scope=department&department=${encodeURIComponent(dept)}`;
+    } else {
+        url += `&scope=${scope}`;
+    }
+    
+    window.location.href = url;
+}
+
+function previewImport() {
+    const file = document.getElementById('importFile').files[0];
+    if (!file) {
+        alert('Please select a file');
+        return;
+    }
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const content = e.target.result;
+        const lines = content.split('\n').slice(0, 6); // First 5 rows
+        
+        let html = '<table class="data-table">';
+        lines.forEach(line => {
+            html += '<tr>';
+            line.split(',').forEach(cell => {
+                html += `<td>${cell}</td>`;
+            });
+            html += '</tr>';
+        });
+        html += '</table>';
+        html += `<p>Total rows: ${content.split('\n').length - (document.getElementById('skipFirstRow').checked ? 1 : 0)}</p>`;
+        
+        document.getElementById('previewContent').innerHTML = html;
+        document.getElementById('importPreviewModal').style.display = 'flex';
+    };
+    reader.readAsText(file);
+}
+
+function closePreview() {
+    document.getElementById('importPreviewModal').style.display = 'none';
+}
+
+function proceedImport() {
+    alert('Import functionality will be implemented with file upload');
+    closePreview();
+}
+</script>
+{% endblock %}
