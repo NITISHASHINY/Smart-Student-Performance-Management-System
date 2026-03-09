@@ -1,0 +1,1001 @@
+student_id,department,gender,background,hours_studied,attendance,previous_marks,sleep_hours,study_habit,performance_score,grade,passed
+STU0001,Engineering,Male,Rural,6.0,85.6,80.0,9.3,Good,71.0,C,1
+STU0002,Physics,Male,Rural,4.5,81.7,92.05000000000001,8.2,Average,65.0,D,1
+STU0003,Engineering,Female,Urban,4.1,88.60000000000001,64.80000000000001,6.3,Average,59.5,F,0
+STU0004,Physics,Male,Rural,5.5,66.9,35.050000000000004,6.2,Good,55.5,F,0
+STU0005,Physics,Female,Urban,3.0,84.1,55.949999999999996,4.9,Poor,55.5,F,0
+STU0006,Chemistry,Male,Urban,7.9,88.5,72.75,4.9,Good,70.7,C,1
+STU0007,Biology,Female,Urban,3.9,83.89999999999999,52.15,7.6,Average,54.9,F,0
+STU0008,Biology,Male,Urban,3.8,79.69999999999999,58.349999999999994,9.8,Average,58.9,F,0
+STU0009,Biology,Female,Rural,5.0,74.4,77.0,5.2,Average,58.0,F,0
+STU0010,Computer Science,Female,Rural,5.4,66.2,40.7,7.3,Good,56.7,F,0
+STU0011,Business,Male,Rural,6.5,89.7,70.65,6.5,Good,63.3,D,1
+STU0012,Biology,Male,Rural,2.0,71.8,56.5,8.6,Poor,49.3,F,0
+STU0013,Physics,Female,Urban,5.7,68.80000000000001,66.80000000000001,6.4,Good,65.4,D,1
+STU0014,Engineering,Female,Suburban,3.6,88.3,87.15,8.4,Average,69.5,D,1
+STU0015,Biology,Male,Suburban,3.3,78.5,71.75,8.5,Average,58.9,F,0
+STU0016,Chemistry,Male,Rural,4.0,81.1,51.449999999999996,5.2,Average,57.3,F,0
+STU0017,Physics,Male,Suburban,6.6,100.0,76.4,8.5,Good,73.2,C,1
+STU0018,Physics,Female,Urban,5.7,79.9,72.85000000000001,9.3,Good,65.6,D,1
+STU0019,Computer Science,Female,Suburban,4.9,99.8,38.099999999999994,8.2,Average,64.4,D,1
+STU0020,Physics,Female,Urban,5.2,82.4,70.10000000000001,4.0,Good,63.4,D,1
+STU0021,Business,Female,Urban,4.6,87.8,93.6,6.2,Average,63.3,D,1
+STU0022,Physics,Female,Rural,3.4,76.8,79.6,7.5,Average,63.5,D,1
+STU0023,Business,Female,Urban,3.9,87.89999999999999,72.94999999999999,8.5,Average,67.6,D,1
+STU0024,Mathematics,Female,Urban,3.6,78.9,61.05,4.8,Average,60.7,D,1
+STU0025,Engineering,Male,Rural,5.6,88.8,72.0,6.6,Good,65.5,D,1
+STU0026,Business,Male,Suburban,2.2,75.2,60.00000000000001,5.8,Poor,50.2,F,0
+STU0027,Economics,Female,Rural,4.7,88.4,100.0,7.3,Average,70.9,C,1
+STU0028,Computer Science,Male,Rural,5.5,85.3,41.35,7.0,Good,68.1,D,1
+STU0029,Chemistry,Female,Urban,5.1,100.0,74.6,7.5,Good,66.6,D,1
+STU0030,Mathematics,Female,Urban,4.9,73.1,81.14999999999999,8.1,Average,71.4,C,1
+STU0031,Chemistry,Male,Rural,6.6,79.10000000000001,88.05000000000001,4.9,Good,71.5,C,1
+STU0032,Chemistry,Male,Urban,6.2,100.0,62.6,6.2,Good,66.4,D,1
+STU0033,Mathematics,Male,Rural,5.2,80.4,44.400000000000006,7.1,Good,58.7,F,0
+STU0034,Computer Science,Male,Suburban,2.9,85.5,56.45,9.3,Poor,68.5,D,1
+STU0035,Chemistry,Male,Urban,3.4,78.6,79.0,5.2,Average,57.1,F,0
+STU0036,Engineering,Male,Rural,5.5,99.1,52.949999999999996,7.3,Good,67.4,D,1
+STU0037,Engineering,Male,Urban,5.5,93.8,55.8,5.0,Good,66.6,D,1
+STU0038,Mathematics,Female,Rural,6.0,90.0,76.3,7.5,Good,74.5,C,1
+STU0039,Business,Male,Rural,3.6,84.5,74.15,5.9,Average,61.7,D,1
+STU0040,Physics,Female,Suburban,8.7,97.1,58.15,8.0,Excellent,78.1,C,1
+STU0041,Biology,Female,Rural,3.1,89.10000000000001,89.45000000000002,5.8,Average,62.2,D,1
+STU0042,Physics,Male,Urban,6.9,92.89999999999999,86.25,9.8,Good,74.7,C,1
+STU0043,Physics,Male,Urban,4.5,76.5,52.45,5.8,Average,53.3,F,0
+STU0044,Computer Science,Male,Urban,4.8,88.0,75.7,8.2,Average,75.8,C,1
+STU0045,Biology,Male,Rural,5.0,99.5,73.25,10.0,Good,67.0,D,1
+STU0046,Economics,Male,Rural,6.3,79.0,50.9,7.7,Good,55.4,F,0
+STU0047,Economics,Male,Suburban,4.6,91.3,80.25,6.9,Average,66.4,D,1
+STU0048,Physics,Male,Urban,3.3,66.5,54.05,8.3,Average,57.8,F,0
+STU0049,Biology,Female,Suburban,5.4,73.3,66.75,7.6,Good,61.1,D,1
+STU0050,Computer Science,Male,Urban,3.2,82.9,69.85000000000001,5.3,Average,62.5,D,1
+STU0051,Biology,Male,Urban,5.7,92.0,89.7,8.6,Good,68.2,D,1
+STU0052,Economics,Male,Suburban,2.2,70.0,70.2,7.8,Poor,50.4,F,0
+STU0053,Economics,Male,Urban,6.0,100.0,86.1,8.7,Good,70.9,C,1
+STU0054,Engineering,Male,Rural,6.9,95.3,70.44999999999999,8.1,Good,78.9,C,1
+STU0055,Computer Science,Male,Urban,3.5,79.6,60.0,7.1,Average,59.8,F,0
+STU0056,Economics,Female,Urban,9.6,75.5,75.55,4.6,Excellent,70.3,C,1
+STU0057,Computer Science,Male,Suburban,4.1,94.10000000000001,75.55000000000001,5.4,Average,63.5,D,1
+STU0058,Business,Female,Suburban,3.6,89.0,61.0,7.3,Average,56.4,F,0
+STU0059,Economics,Male,Urban,5.1,78.7,96.85,8.0,Good,64.2,D,1
+STU0060,Computer Science,Male,Rural,0.9,78.7,56.95,8.3,Poor,56.9,F,0
+STU0061,Computer Science,Female,Rural,3.4,80.7,75.44999999999999,8.3,Average,71.7,C,1
+STU0062,Mathematics,Male,Rural,2.6,76.9,58.85,6.0,Poor,52.4,F,0
+STU0063,Mathematics,Male,Rural,8.5,96.0,56.6,8.4,Excellent,69.3,D,1
+STU0064,Physics,Female,Urban,9.2,100.0,54.7,6.3,Excellent,77.8,C,1
+STU0065,Physics,Male,Rural,7.5,82.9,75.65,8.2,Good,67.5,D,1
+STU0066,Biology,Female,Urban,3.1,80.60000000000001,30.0,5.5,Average,50.3,F,0
+STU0067,Biology,Male,Suburban,4.5,71.5,87.75,4.9,Average,59.7,F,0
+STU0068,Chemistry,Female,Suburban,4.1,84.5,91.35,4.8,Average,68.7,D,1
+STU0069,Engineering,Male,Suburban,7.3,89.69999999999999,57.64999999999999,7.7,Good,71.8,C,1
+STU0070,Engineering,Male,Rural,5.4,79.8,68.4,6.4,Good,63.0,D,1
+STU0071,Chemistry,Male,Suburban,5.2,92.0,97.3,5.1,Good,73.3,C,1
+STU0072,Physics,Female,Suburban,9.3,74.1,62.25,7.9,Excellent,66.8,D,1
+STU0073,Chemistry,Male,Rural,5.6,80.0,64.4,6.3,Good,65.3,D,1
+STU0074,Chemistry,Male,Urban,3.8,91.1,78.45,6.0,Average,61.3,D,1
+STU0075,Engineering,Male,Suburban,6.8,91.69999999999999,85.55,7.9,Good,73.6,C,1
+STU0076,Physics,Female,Urban,3.3,76.0,76.7,7.9,Average,64.2,D,1
+STU0077,Chemistry,Female,Suburban,5.0,86.2,89.80000000000001,6.1,Average,71.2,C,1
+STU0078,Computer Science,Male,Rural,6.1,85.2,66.80000000000001,8.6,Good,71.4,C,1
+STU0079,Chemistry,Male,Urban,6.7,96.5,95.35,7.0,Good,72.9,C,1
+STU0080,Mathematics,Female,Urban,6.4,84.7,74.75,6.8,Good,71.7,C,1
+STU0081,Business,Male,Urban,5.2,91.4,60.900000000000006,10.0,Good,60.6,D,1
+STU0082,Mathematics,Male,Suburban,3.0,68.9,79.35000000000001,8.2,Poor,62.8,D,1
+STU0083,Mathematics,Female,Urban,6.2,93.7,74.15,5.7,Good,65.0,D,1
+STU0084,Biology,Male,Suburban,5.2,78.60000000000001,81.4,6.8,Good,61.2,D,1
+STU0085,Physics,Male,Suburban,3.3,78.39999999999999,72.9,6.2,Average,63.1,D,1
+STU0086,Business,Male,Urban,3.4,84.2,73.30000000000001,6.2,Average,62.2,D,1
+STU0087,Mathematics,Female,Urban,4.1,85.5,48.55,4.9,Average,54.7,F,0
+STU0088,Biology,Female,Rural,3.6,80.10000000000001,72.25,9.2,Average,65.6,D,1
+STU0089,Physics,Female,Urban,6.7,86.80000000000001,70.60000000000001,5.5,Good,70.1,C,1
+STU0090,Engineering,Female,Urban,5.0,82.1,73.35,5.8,Average,69.4,D,1
+STU0091,Physics,Male,Suburban,6.0,100.0,75.9,7.6,Good,70.9,C,1
+STU0092,Physics,Male,Urban,6.4,83.8,72.80000000000001,7.0,Good,69.5,D,1
+STU0093,Business,Female,Suburban,5.2,77.7,66.75,7.7,Good,64.6,D,1
+STU0094,Chemistry,Female,Rural,7.9,100.0,100.0,5.8,Good,79.1,C,1
+STU0095,Biology,Male,Urban,6.7,90.2,100.0,5.8,Good,76.5,C,1
+STU0096,Chemistry,Male,Rural,3.3,75.6,33.4,6.2,Average,55.5,F,0
+STU0097,Chemistry,Male,Urban,3.5,83.5,74.35,9.8,Average,65.5,D,1
+STU0098,Biology,Female,Suburban,6.9,83.0,55.5,7.7,Good,65.1,D,1
+STU0099,Engineering,Female,Rural,2.4,94.8,92.6,6.3,Poor,64.6,D,1
+STU0100,Computer Science,Female,Urban,1.6,91.7,71.65,8.9,Poor,66.2,D,1
+STU0101,Physics,Female,Suburban,1.8,72.6,63.89999999999999,7.1,Poor,51.0,F,0
+STU0102,Biology,Female,Rural,4.1,89.4,56.2,6.8,Average,62.7,D,1
+STU0103,Chemistry,Female,Rural,5.2,90.5,83.45,5.3,Good,65.7,D,1
+STU0104,Business,Female,Rural,1.9,91.6,78.3,5.9,Poor,54.3,F,0
+STU0105,Business,Female,Rural,8.1,92.4,91.4,7.1,Excellent,76.2,C,1
+STU0106,Mathematics,Female,Suburban,9.1,100.0,73.8,8.5,Excellent,82.0,B,1
+STU0107,Computer Science,Female,Suburban,6.3,100.0,63.0,8.0,Good,71.6,C,1
+STU0108,Biology,Female,Suburban,7.1,71.60000000000001,45.6,4.0,Good,55.9,F,0
+STU0109,Physics,Female,Rural,4.5,91.2,95.6,7.1,Average,67.1,D,1
+STU0110,Engineering,Female,Rural,8.3,77.80000000000001,40.800000000000004,6.9,Excellent,67.4,D,1
+STU0111,Biology,Male,Urban,5.8,86.3,39.65,6.9,Good,60.2,D,1
+STU0112,Physics,Male,Urban,2.4,86.5,76.25,5.6,Poor,55.4,F,0
+STU0113,Physics,Female,Rural,4.0,72.4,62.8,8.4,Average,64.0,D,1
+STU0114,Engineering,Female,Suburban,3.0,86.0,62.5,5.8,Average,64.7,D,1
+STU0115,Physics,Female,Suburban,4.8,74.19999999999999,56.3,5.2,Average,56.9,F,0
+STU0116,Mathematics,Male,Urban,8.9,93.2,63.6,7.3,Excellent,76.9,C,1
+STU0117,Physics,Male,Rural,4.8,82.39999999999999,77.9,8.1,Average,66.9,D,1
+STU0118,Computer Science,Male,Urban,3.9,77.0,61.900000000000006,4.0,Average,60.4,D,1
+STU0119,Economics,Female,Suburban,2.0,92.7,98.55000000000001,6.6,Poor,63.2,D,1
+STU0120,Business,Female,Urban,6.2,90.5,100.0,8.7,Good,75.9,C,1
+STU0121,Economics,Female,Suburban,4.7,74.80000000000001,40.800000000000004,7.3,Average,55.5,F,0
+STU0122,Chemistry,Female,Rural,3.5,67.8,51.699999999999996,5.4,Average,49.8,F,0
+STU0123,Economics,Male,Rural,8.4,100.0,77.4,9.2,Excellent,72.1,C,1
+STU0124,Chemistry,Female,Suburban,5.2,76.80000000000001,88.7,7.8,Good,71.1,C,1
+STU0125,Engineering,Male,Urban,2.9,78.89999999999999,53.849999999999994,4.9,Poor,53.9,F,0
+STU0126,Mathematics,Male,Urban,6.9,100.0,56.5,7.8,Good,70.9,C,1
+STU0127,Biology,Female,Suburban,3.7,77.5,57.35,5.7,Average,50.8,F,0
+STU0128,Business,Female,Rural,5.1,76.9,70.05,6.9,Good,64.9,D,1
+STU0129,Computer Science,Female,Suburban,4.5,74.9,56.25,8.1,Average,59.5,F,0
+STU0130,Biology,Female,Suburban,6.0,77.2,67.6,8.1,Good,67.5,D,1
+STU0131,Business,Male,Suburban,1.7,83.80000000000001,59.50000000000001,7.9,Poor,51.3,F,0
+STU0132,Business,Female,Urban,3.5,64.0,35.1,7.1,Average,46.8,F,0
+STU0133,Business,Male,Suburban,5.5,77.0,75.6,4.5,Good,64.2,D,1
+STU0134,Computer Science,Female,Rural,4.9,72.7,54.050000000000004,7.1,Average,63.8,D,1
+STU0135,Computer Science,Male,Rural,3.3,77.8,81.5,6.1,Average,65.0,D,1
+STU0136,Economics,Male,Urban,6.7,77.10000000000001,73.95000000000002,9.2,Good,63.1,D,1
+STU0137,Biology,Male,Suburban,0.1,67.2,69.80000000000001,6.7,Poor,47.9,F,0
+STU0138,Business,Female,Suburban,5.7,80.4,69.0,6.8,Good,59.6,F,0
+STU0139,Engineering,Female,Urban,7.3,92.1,78.64999999999999,6.4,Good,76.5,C,1
+STU0140,Computer Science,Female,Urban,4.0,78.7,72.75,6.4,Average,67.3,D,1
+STU0141,Computer Science,Male,Urban,5.6,100.0,90.6,6.5,Good,74.1,C,1
+STU0142,Computer Science,Male,Urban,7.4,85.7,39.75,5.5,Good,62.4,D,1
+STU0143,Engineering,Male,Suburban,1.3,74.1,64.85,9.5,Poor,61.2,D,1
+STU0144,Biology,Male,Rural,5.7,84.2,82.0,4.0,Good,64.5,D,1
+STU0145,Engineering,Male,Suburban,5.5,93.7,52.15,8.7,Good,63.9,D,1
+STU0146,Computer Science,Female,Rural,5.7,82.2,78.1,10.0,Good,76.1,C,1
+STU0147,Business,Female,Rural,5.4,88.3,64.75,5.7,Good,58.0,F,0
+STU0148,Physics,Male,Rural,6.7,79.80000000000001,68.5,6.3,Good,68.8,D,1
+STU0149,Engineering,Male,Suburban,6.0,90.3,88.25,6.2,Good,73.1,C,1
+STU0150,Biology,Male,Rural,4.5,74.2,57.9,7.6,Average,59.4,F,0
+STU0151,Computer Science,Female,Suburban,6.5,78.8,79.9,9.0,Good,70.7,C,1
+STU0152,Biology,Female,Rural,5.8,100.0,65.9,5.1,Good,61.9,D,1
+STU0153,Mathematics,Female,Rural,1.4,92.8,83.69999999999999,6.9,Poor,66.6,D,1
+STU0154,Economics,Female,Suburban,5.6,74.9,94.95,7.2,Good,68.5,D,1
+STU0155,Chemistry,Female,Urban,5.2,92.7,81.05000000000001,7.3,Good,71.8,C,1
+STU0156,Engineering,Female,Suburban,3.4,86.5,98.95,9.0,Average,69.6,D,1
+STU0157,Economics,Female,Suburban,8.2,86.30000000000001,55.85000000000001,6.8,Excellent,59.6,F,0
+STU0158,Biology,Male,Suburban,5.1,96.10000000000001,50.150000000000006,9.3,Good,60.9,D,1
+STU0159,Chemistry,Female,Suburban,4.7,80.10000000000001,52.35,4.5,Average,60.2,D,1
+STU0160,Chemistry,Male,Rural,6.6,88.9,52.650000000000006,5.1,Good,67.0,D,1
+STU0161,Engineering,Male,Rural,4.3,98.6,72.89999999999999,4.7,Average,65.9,D,1
+STU0162,Physics,Female,Rural,4.5,81.3,30.0,6.9,Average,57.0,F,0
+STU0163,Economics,Male,Urban,4.5,91.0,100.0,8.7,Average,67.1,D,1
+STU0164,Business,Male,Suburban,4.5,72.9,93.95,7.1,Average,65.1,D,1
+STU0165,Biology,Female,Rural,5.0,84.8,72.9,6.8,Good,63.7,D,1
+STU0166,Business,Female,Suburban,3.9,77.3,65.65,6.2,Average,58.6,F,0
+STU0167,Chemistry,Female,Suburban,3.6,83.3,65.35,9.3,Average,59.6,F,0
+STU0168,Physics,Female,Urban,0.0,85.9,89.15,4.0,Poor,58.9,F,0
+STU0169,Mathematics,Male,Urban,4.3,79.89999999999999,46.349999999999994,5.8,Average,60.2,D,1
+STU0170,Chemistry,Female,Urban,2.8,95.6,89.3,8.9,Poor,71.0,C,1
+STU0171,Chemistry,Male,Suburban,6.4,76.5,57.85,7.7,Good,60.2,D,1
+STU0172,Computer Science,Male,Suburban,2.6,87.3,67.55000000000001,6.4,Poor,59.2,F,0
+STU0173,Computer Science,Female,Rural,6.4,92.2,68.19999999999999,8.7,Good,79.0,C,1
+STU0174,Economics,Male,Urban,2.8,86.8,79.80000000000001,6.5,Poor,59.5,F,0
+STU0175,Economics,Female,Suburban,5.7,73.9,78.35000000000001,6.7,Good,59.8,F,0
+STU0176,Computer Science,Female,Suburban,4.0,93.5,63.65,4.9,Average,61.4,D,1
+STU0177,Engineering,Female,Suburban,1.9,84.89999999999999,50.74999999999999,9.6,Poor,55.6,F,0
+STU0178,Computer Science,Male,Urban,0.8,91.6,76.5,6.9,Poor,66.7,D,1
+STU0179,Chemistry,Male,Urban,3.9,86.8,70.30000000000001,8.7,Average,60.2,D,1
+STU0180,Business,Male,Rural,5.2,86.9,65.45,6.9,Good,60.6,D,1
+STU0181,Economics,Female,Rural,5.6,69.10000000000001,41.85,8.1,Good,59.4,F,0
+STU0182,Chemistry,Male,Rural,5.3,83.8,69.69999999999999,7.5,Good,69.5,D,1
+STU0183,Engineering,Male,Rural,3.9,75.0,67.9,5.5,Average,58.2,F,0
+STU0184,Engineering,Male,Urban,5.8,69.6,77.7,7.7,Good,64.5,D,1
+STU0185,Engineering,Male,Urban,5.5,95.8,100.0,8.5,Good,76.8,C,1
+STU0186,Economics,Female,Urban,1.3,64.8,50.5,7.0,Poor,43.4,F,0
+STU0187,Chemistry,Female,Urban,6.0,79.7,70.15,5.9,Good,65.7,D,1
+STU0188,Chemistry,Male,Suburban,3.8,68.5,47.95,5.0,Average,48.1,F,0
+STU0189,Physics,Male,Suburban,3.0,91.5,59.05,10.0,Average,66.7,D,1
+STU0190,Engineering,Male,Urban,6.0,88.8,59.0,8.1,Good,71.4,C,1
+STU0191,Chemistry,Female,Urban,3.8,83.8,99.4,6.9,Average,67.0,D,1
+STU0192,Chemistry,Female,Suburban,7.3,82.6,68.3,9.7,Good,70.2,C,1
+STU0193,Economics,Female,Urban,3.7,97.4,86.8,6.2,Average,64.6,D,1
+STU0194,Business,Female,Rural,6.3,97.3,85.44999999999999,4.6,Good,65.1,D,1
+STU0195,Engineering,Male,Rural,3.5,79.5,66.15,7.9,Average,66.7,D,1
+STU0196,Computer Science,Female,Rural,5.4,72.39999999999999,69.4,7.9,Good,63.3,D,1
+STU0197,Mathematics,Female,Rural,6.1,98.0,89.0,7.7,Good,76.7,C,1
+STU0198,Chemistry,Male,Rural,4.9,68.2,68.0,7.3,Average,59.6,F,0
+STU0199,Economics,Male,Suburban,5.5,73.2,47.9,8.6,Good,55.3,F,0
+STU0200,Biology,Female,Rural,4.9,91.6,73.7,7.0,Average,61.0,D,1
+STU0201,Mathematics,Female,Suburban,6.9,83.6,70.7,6.3,Good,70.7,C,1
+STU0202,Chemistry,Female,Rural,4.1,80.10000000000001,70.85,6.3,Average,56.2,F,0
+STU0203,Engineering,Female,Suburban,7.5,81.1,65.25,6.3,Good,67.6,D,1
+STU0204,Business,Male,Rural,7.9,92.8,89.4,4.8,Good,74.4,C,1
+STU0205,Economics,Female,Urban,5.5,94.9,76.15,8.6,Good,63.7,D,1
+STU0206,Biology,Female,Rural,4.0,97.1,100.0,6.5,Average,69.5,D,1
+STU0207,Computer Science,Male,Suburban,4.1,97.7,100.0,6.2,Average,75.6,C,1
+STU0208,Chemistry,Female,Rural,4.2,80.60000000000001,47.6,5.6,Average,55.5,F,0
+STU0209,Computer Science,Male,Rural,3.0,73.3,63.65,7.4,Poor,58.5,F,0
+STU0210,Computer Science,Female,Urban,8.1,81.2,82.9,6.7,Excellent,73.6,C,1
+STU0211,Engineering,Female,Urban,4.9,91.5,56.45,7.6,Average,67.5,D,1
+STU0212,Mathematics,Female,Rural,5.3,90.5,77.05,10.0,Good,70.1,C,1
+STU0213,Chemistry,Female,Suburban,3.7,77.10000000000001,56.75000000000001,6.2,Average,61.3,D,1
+STU0214,Physics,Female,Rural,3.7,94.30000000000001,95.95,6.1,Average,65.2,D,1
+STU0215,Physics,Male,Urban,3.3,86.3,62.35,7.9,Average,59.3,F,0
+STU0216,Business,Female,Rural,5.4,70.6,86.0,9.7,Good,63.5,D,1
+STU0217,Computer Science,Female,Rural,3.8,78.69999999999999,71.14999999999999,7.5,Average,64.1,D,1
+STU0218,Economics,Male,Suburban,6.3,100.0,74.8,5.8,Good,67.5,D,1
+STU0219,Biology,Female,Rural,2.2,72.10000000000001,63.050000000000004,9.7,Poor,59.1,F,0
+STU0220,Business,Female,Suburban,4.0,85.2,69.9,8.8,Average,65.5,D,1
+STU0221,Physics,Female,Urban,10.1,89.9,65.15,8.6,Excellent,79.7,C,1
+STU0222,Business,Male,Suburban,6.4,100.0,86.3,6.5,Good,73.6,C,1
+STU0223,Business,Female,Rural,6.2,98.5,89.05,7.8,Good,74.4,C,1
+STU0224,Mathematics,Female,Urban,7.1,100.0,98.2,8.0,Good,76.2,C,1
+STU0225,Biology,Male,Suburban,4.7,85.9,88.55,5.8,Average,61.0,D,1
+STU0226,Economics,Male,Rural,5.7,82.5,69.15,8.9,Good,60.1,D,1
+STU0227,Mathematics,Male,Suburban,5.4,86.3,50.25,8.1,Good,66.9,D,1
+STU0228,Chemistry,Female,Rural,6.3,100.0,72.9,7.3,Good,73.1,C,1
+STU0229,Engineering,Female,Rural,5.5,100.0,76.1,7.4,Good,76.5,C,1
+STU0230,Business,Female,Rural,6.2,89.30000000000001,65.45,7.3,Good,66.7,D,1
+STU0231,Economics,Male,Rural,7.1,78.9,68.95,5.9,Good,58.3,F,0
+STU0232,Chemistry,Male,Rural,7.4,74.6,56.4,7.6,Good,60.2,D,1
+STU0233,Engineering,Male,Suburban,8.1,90.5,64.45,9.8,Excellent,72.5,C,1
+STU0234,Chemistry,Male,Urban,2.1,57.2,62.699999999999996,6.2,Poor,49.0,F,0
+STU0235,Computer Science,Female,Suburban,3.0,88.1,75.25,6.2,Poor,64.7,D,1
+STU0236,Mathematics,Male,Rural,2.4,88.5,81.55,6.9,Poor,63.1,D,1
+STU0237,Mathematics,Male,Urban,8.7,81.69999999999999,45.449999999999996,6.0,Excellent,62.2,D,1
+STU0238,Business,Male,Suburban,4.9,87.2,67.5,7.5,Average,66.4,D,1
+STU0239,Mathematics,Male,Suburban,2.5,94.4,73.5,8.7,Poor,66.9,D,1
+STU0240,Economics,Female,Rural,5.7,91.0,81.5,7.7,Good,61.6,D,1
+STU0241,Economics,Female,Rural,6.3,100.0,80.4,8.1,Good,70.3,C,1
+STU0242,Engineering,Female,Suburban,4.8,99.0,66.9,9.7,Average,76.4,C,1
+STU0243,Chemistry,Female,Rural,4.9,70.5,64.65,6.0,Average,56.4,F,0
+STU0244,Chemistry,Male,Suburban,6.7,81.9,61.75,4.2,Good,65.6,D,1
+STU0245,Engineering,Male,Suburban,4.1,59.0,33.2,8.1,Average,54.6,F,0
+STU0246,Chemistry,Female,Urban,6.6,92.5,59.25,6.9,Good,71.0,C,1
+STU0247,Business,Female,Urban,5.0,73.4,86.8,8.3,Average,65.0,D,1
+STU0248,Computer Science,Female,Suburban,4.6,84.5,72.85,4.0,Average,68.4,D,1
+STU0249,Physics,Female,Urban,4.5,77.2,51.1,6.6,Average,59.7,F,0
+STU0250,Chemistry,Male,Rural,8.6,98.60000000000001,68.2,7.9,Excellent,70.0,C,1
+STU0251,Computer Science,Female,Suburban,7.8,99.8,78.30000000000001,6.0,Good,73.3,C,1
+STU0252,Biology,Male,Urban,6.4,91.7,86.75,8.0,Good,75.4,C,1
+STU0253,Biology,Female,Urban,7.1,83.8,89.19999999999999,7.3,Good,67.9,D,1
+STU0254,Biology,Female,Urban,9.2,86.5,96.75,7.3,Excellent,74.4,C,1
+STU0255,Economics,Female,Rural,3.7,77.60000000000001,61.50000000000001,7.6,Average,59.7,F,0
+STU0256,Engineering,Female,Urban,6.0,81.3,67.75,10.0,Good,67.2,D,1
+STU0257,Physics,Female,Rural,8.5,96.4,76.3,7.2,Excellent,73.9,C,1
+STU0258,Business,Male,Suburban,6.2,77.2,62.199999999999996,4.5,Good,59.1,F,0
+STU0259,Economics,Female,Rural,5.8,93.1,66.85,9.4,Good,68.3,D,1
+STU0260,Chemistry,Female,Rural,2.5,65.4,63.60000000000001,8.6,Poor,60.1,D,1
+STU0261,Engineering,Male,Suburban,8.4,87.2,87.30000000000001,6.9,Excellent,72.5,C,1
+STU0262,Biology,Male,Rural,4.7,93.2,83.9,4.6,Average,60.0,D,1
+STU0263,Economics,Female,Rural,8.0,100.0,68.1,7.6,Good,70.3,C,1
+STU0264,Mathematics,Male,Urban,6.0,89.6,64.0,6.0,Good,64.6,D,1
+STU0265,Economics,Male,Urban,4.9,96.5,83.95,6.4,Average,62.8,D,1
+STU0266,Mathematics,Female,Suburban,6.5,59.5,74.45,4.4,Good,60.9,D,1
+STU0267,Business,Male,Suburban,4.3,72.39999999999999,44.3,8.7,Average,56.2,F,0
+STU0268,Economics,Female,Suburban,4.1,86.7,70.15,7.7,Average,55.6,F,0
+STU0269,Biology,Male,Suburban,5.2,72.60000000000001,78.70000000000002,6.3,Good,61.2,D,1
+STU0270,Physics,Female,Urban,1.9,74.5,87.25,8.3,Poor,66.5,D,1
+STU0271,Biology,Female,Urban,4.3,80.1,62.75,10.0,Average,61.2,D,1
+STU0272,Physics,Male,Suburban,5.8,90.89999999999999,88.44999999999999,7.4,Good,67.6,D,1
+STU0273,Physics,Male,Urban,4.5,82.0,67.4,6.9,Average,65.7,D,1
+STU0274,Physics,Male,Rural,6.5,88.5,82.75,6.9,Good,67.9,D,1
+STU0275,Physics,Male,Urban,5.2,65.4,73.9,7.5,Good,61.0,D,1
+STU0276,Mathematics,Male,Suburban,7.0,60.0,87.5,6.8,Good,71.7,C,1
+STU0277,Mathematics,Male,Rural,7.2,79.0,76.2,5.4,Good,66.2,D,1
+STU0278,Mathematics,Male,Rural,3.8,97.6,73.39999999999999,7.3,Average,70.8,C,1
+STU0279,Mathematics,Male,Suburban,6.7,93.4,76.5,7.5,Good,75.7,C,1
+STU0280,Physics,Female,Urban,9.8,94.0,77.5,8.6,Excellent,75.8,C,1
+STU0281,Computer Science,Male,Rural,7.2,100.0,87.1,5.3,Good,77.5,C,1
+STU0282,Engineering,Male,Suburban,8.3,80.1,72.05,5.9,Excellent,71.0,C,1
+STU0283,Biology,Male,Suburban,4.9,88.1,76.35,7.6,Average,65.3,D,1
+STU0284,Computer Science,Female,Suburban,8.2,95.9,71.75,8.4,Excellent,80.6,B,1
+STU0285,Computer Science,Male,Suburban,7.4,77.5,75.25,8.1,Good,77.6,C,1
+STU0286,Business,Male,Suburban,4.4,97.6,74.0,7.2,Average,66.5,D,1
+STU0287,Economics,Male,Urban,4.7,84.60000000000001,53.400000000000006,4.8,Average,53.0,F,0
+STU0288,Mathematics,Male,Urban,8.2,82.9,54.050000000000004,4.0,Excellent,63.2,D,1
+STU0289,Biology,Female,Rural,3.7,69.2,86.69999999999999,8.5,Average,62.6,D,1
+STU0290,Economics,Female,Urban,3.6,97.2,90.80000000000001,6.5,Average,67.4,D,1
+STU0291,Engineering,Male,Suburban,0.0,90.0,51.7,4.5,Poor,51.9,F,0
+STU0292,Physics,Female,Suburban,7.0,100.0,98.3,7.8,Good,82.9,B,1
+STU0293,Business,Female,Rural,6.2,95.9,86.85000000000001,7.4,Good,66.2,D,1
+STU0294,Business,Female,Rural,5.2,84.80000000000001,58.60000000000001,6.6,Good,57.2,F,0
+STU0295,Mathematics,Female,Urban,1.6,77.2,51.300000000000004,5.3,Poor,48.5,F,0
+STU0296,Engineering,Male,Suburban,5.4,99.7,91.15,4.6,Good,68.4,D,1
+STU0297,Biology,Male,Rural,3.0,90.4,58.0,6.7,Average,53.2,F,0
+STU0298,Biology,Male,Suburban,6.1,77.5,67.85,5.0,Good,59.7,F,0
+STU0299,Business,Male,Suburban,3.8,85.8,46.5,7.7,Average,56.8,F,0
+STU0300,Biology,Male,Rural,5.0,90.5,76.15,9.0,Average,67.4,D,1
+STU0301,Mathematics,Female,Urban,5.3,81.3,69.94999999999999,7.8,Good,70.0,D,1
+STU0302,Biology,Female,Urban,5.1,85.60000000000001,59.800000000000004,6.0,Good,62.9,D,1
+STU0303,Physics,Female,Rural,2.2,94.4,56.0,6.0,Poor,62.5,D,1
+STU0304,Computer Science,Female,Urban,3.6,91.10000000000001,68.65,8.9,Average,65.9,D,1
+STU0305,Chemistry,Female,Suburban,3.7,85.2,57.6,10.0,Average,57.0,F,0
+STU0306,Mathematics,Female,Urban,2.6,83.3,78.65,7.6,Poor,59.9,F,0
+STU0307,Computer Science,Male,Rural,4.6,82.9,69.65,6.8,Average,67.9,D,1
+STU0308,Business,Female,Suburban,6.9,100.0,69.1,4.9,Good,66.0,D,1
+STU0309,Biology,Female,Rural,4.8,99.6,65.19999999999999,9.5,Average,65.4,D,1
+STU0310,Engineering,Male,Urban,8.4,86.3,79.15,9.4,Excellent,74.5,C,1
+STU0311,Computer Science,Male,Suburban,4.2,81.4,59.5,5.5,Average,62.7,D,1
+STU0312,Business,Female,Rural,3.7,70.2,63.1,5.8,Average,53.4,F,0
+STU0313,Chemistry,Male,Rural,5.5,70.4,67.7,8.3,Good,58.9,F,0
+STU0314,Business,Male,Suburban,1.0,80.7,86.25,5.2,Poor,56.8,F,0
+STU0315,Economics,Female,Urban,8.3,95.80000000000001,64.80000000000001,6.9,Excellent,65.6,D,1
+STU0316,Computer Science,Male,Urban,6.1,88.0,79.6,5.6,Good,70.3,C,1
+STU0317,Physics,Male,Suburban,5.3,71.5,61.55,5.6,Good,57.8,F,0
+STU0318,Engineering,Male,Suburban,3.5,94.4,91.10000000000001,7.9,Average,73.7,C,1
+STU0319,Mathematics,Male,Suburban,2.8,77.39999999999999,84.4,7.2,Poor,63.8,D,1
+STU0320,Physics,Female,Urban,9.6,98.10000000000001,79.45000000000002,6.5,Excellent,76.9,C,1
+STU0321,Computer Science,Female,Urban,5.3,84.1,80.14999999999999,8.4,Good,72.4,C,1
+STU0322,Engineering,Female,Rural,3.4,68.5,34.25,7.8,Average,53.6,F,0
+STU0323,Business,Female,Suburban,2.8,59.1,62.849999999999994,10.0,Poor,50.3,F,0
+STU0324,Computer Science,Female,Urban,5.0,93.4,75.4,6.9,Average,74.6,C,1
+STU0325,Economics,Female,Urban,6.8,85.69999999999999,74.35,7.5,Good,65.4,D,1
+STU0326,Engineering,Male,Suburban,3.7,92.30000000000001,71.05000000000001,5.9,Average,65.9,D,1
+STU0327,Engineering,Female,Suburban,6.1,78.2,67.0,7.0,Good,69.5,D,1
+STU0328,Physics,Female,Urban,7.2,94.10000000000001,74.15,8.2,Good,68.8,D,1
+STU0329,Engineering,Male,Suburban,7.8,96.19999999999999,75.8,5.0,Good,72.2,C,1
+STU0330,Mathematics,Male,Urban,2.9,77.7,57.25,6.7,Poor,54.1,F,0
+STU0331,Physics,Male,Rural,5.1,90.5,71.65,7.7,Good,63.9,D,1
+STU0332,Engineering,Male,Rural,5.1,65.4,46.1,6.8,Good,58.3,F,0
+STU0333,Economics,Female,Rural,2.6,86.2,93.6,8.8,Poor,61.3,D,1
+STU0334,Economics,Male,Suburban,4.6,99.10000000000001,79.25,6.5,Average,63.8,D,1
+STU0335,Chemistry,Female,Rural,3.8,79.6,61.5,7.3,Average,54.7,F,0
+STU0336,Engineering,Female,Suburban,5.3,85.6,76.89999999999999,8.8,Good,70.4,C,1
+STU0337,Computer Science,Female,Suburban,6.9,74.0,30.0,8.4,Good,58.8,F,0
+STU0338,Engineering,Female,Suburban,2.3,77.39999999999999,48.599999999999994,4.3,Poor,54.1,F,0
+STU0339,Computer Science,Female,Rural,6.1,94.8,66.3,4.0,Good,70.8,C,1
+STU0340,Biology,Female,Rural,3.9,86.7,48.65,7.3,Average,53.8,F,0
+STU0341,Computer Science,Female,Urban,5.0,90.8,74.69999999999999,5.5,Average,72.7,C,1
+STU0342,Biology,Male,Rural,7.4,88.2,71.19999999999999,5.6,Good,68.5,D,1
+STU0343,Computer Science,Male,Rural,4.1,74.4,62.10000000000001,9.6,Average,65.6,D,1
+STU0344,Economics,Male,Suburban,2.3,63.50000000000001,81.35,6.7,Poor,52.1,F,0
+STU0345,Chemistry,Female,Suburban,3.7,92.80000000000001,64.80000000000001,9.7,Average,67.4,D,1
+STU0346,Computer Science,Female,Urban,6.4,82.89999999999999,98.94999999999999,6.1,Good,74.3,C,1
+STU0347,Business,Female,Suburban,6.5,91.0,92.5,9.3,Good,75.1,C,1
+STU0348,Mathematics,Female,Urban,5.1,77.7,73.25,6.0,Good,65.1,D,1
+STU0349,Mathematics,Female,Suburban,9.0,94.4,69.2,7.3,Excellent,80.3,B,1
+STU0350,Business,Male,Rural,2.3,69.89999999999999,80.44999999999999,6.0,Poor,57.1,F,0
+STU0351,Engineering,Female,Rural,2.9,86.2,88.4,8.1,Poor,66.8,D,1
+STU0352,Biology,Male,Rural,7.0,81.4,46.900000000000006,9.3,Good,65.7,D,1
+STU0353,Engineering,Female,Rural,4.4,81.3,88.05000000000001,7.8,Average,68.1,D,1
+STU0354,Biology,Female,Urban,5.9,100.0,67.8,8.4,Good,73.8,C,1
+STU0355,Biology,Female,Urban,5.1,87.9,94.35000000000001,7.8,Good,66.7,D,1
+STU0356,Mathematics,Male,Urban,6.1,97.9,70.95,5.7,Good,67.5,D,1
+STU0357,Engineering,Male,Rural,2.9,61.099999999999994,88.05,5.3,Poor,58.6,F,0
+STU0358,Mathematics,Female,Urban,4.6,81.4,72.8,8.2,Average,62.8,D,1
+STU0359,Mathematics,Female,Urban,6.7,82.60000000000001,66.30000000000001,7.4,Good,67.6,D,1
+STU0360,Physics,Female,Rural,4.5,99.0,84.4,8.1,Average,68.7,D,1
+STU0361,Economics,Male,Rural,6.3,99.3,79.85,5.1,Good,63.8,D,1
+STU0362,Economics,Male,Suburban,5.8,80.1,59.65,7.9,Good,62.1,D,1
+STU0363,Economics,Female,Suburban,7.5,90.2,77.19999999999999,9.6,Good,73.5,C,1
+STU0364,Business,Male,Urban,5.5,100.0,86.0,4.4,Good,69.8,D,1
+STU0365,Mathematics,Female,Urban,6.5,91.8,92.69999999999999,8.0,Good,77.2,C,1
+STU0366,Biology,Male,Rural,4.7,72.2,60.50000000000001,5.7,Average,60.2,D,1
+STU0367,Engineering,Female,Urban,3.8,88.5,96.75,7.6,Average,74.1,C,1
+STU0368,Chemistry,Female,Rural,2.6,84.60000000000001,87.70000000000002,6.1,Poor,58.5,F,0
+STU0369,Business,Male,Urban,4.7,84.5,57.95,8.0,Average,63.2,D,1
+STU0370,Biology,Male,Suburban,4.8,88.8,58.6,6.3,Average,55.9,F,0
+STU0371,Biology,Male,Suburban,6.4,84.1,95.45,6.4,Good,75.0,C,1
+STU0372,Biology,Male,Urban,5.4,95.1,53.75,4.4,Good,58.2,F,0
+STU0373,Engineering,Female,Urban,1.9,91.39999999999999,64.9,10.0,Poor,60.9,D,1
+STU0374,Chemistry,Female,Rural,3.9,84.6,92.89999999999999,10.0,Average,72.7,C,1
+STU0375,Economics,Female,Rural,9.1,100.0,92.9,7.9,Excellent,73.9,C,1
+STU0376,Engineering,Male,Suburban,6.6,82.7,56.550000000000004,7.0,Good,63.9,D,1
+STU0377,Mathematics,Female,Urban,4.7,79.9,77.85000000000001,8.4,Average,70.1,C,1
+STU0378,Physics,Female,Urban,5.2,100.0,60.4,6.7,Good,61.6,D,1
+STU0379,Business,Female,Urban,3.6,63.5,58.05,6.8,Average,48.5,F,0
+STU0380,Economics,Male,Rural,8.0,97.3,60.75,9.8,Excellent,70.3,C,1
+STU0381,Physics,Male,Suburban,7.4,95.6,71.89999999999999,5.6,Good,70.0,C,1
+STU0382,Biology,Male,Rural,4.3,94.5,100.0,9.3,Average,71.5,C,1
+STU0383,Engineering,Female,Urban,4.0,71.8,65.5,4.3,Average,63.5,D,1
+STU0384,Computer Science,Female,Suburban,5.6,84.7,62.85,4.6,Good,61.8,D,1
+STU0385,Business,Female,Suburban,6.0,81.7,50.85,4.0,Good,58.9,F,0
+STU0386,Biology,Male,Suburban,4.9,99.8,100.0,6.3,Average,69.1,D,1
+STU0387,Engineering,Female,Urban,3.8,87.3,56.15,7.5,Average,58.3,F,0
+STU0388,Biology,Male,Rural,6.5,100.0,76.0,6.7,Good,69.6,D,1
+STU0389,Economics,Male,Urban,3.2,73.10000000000001,60.65,7.6,Average,49.6,F,0
+STU0390,Economics,Male,Suburban,6.8,80.6,90.2,6.6,Good,64.2,D,1
+STU0391,Physics,Male,Suburban,5.0,77.5,30.0,8.3,Average,61.0,D,1
+STU0392,Business,Female,Suburban,6.5,85.2,71.1,7.8,Good,61.2,D,1
+STU0393,Physics,Female,Suburban,1.9,73.5,76.15,5.1,Poor,59.7,F,0
+STU0394,Computer Science,Female,Suburban,5.6,72.60000000000001,70.80000000000001,6.9,Good,64.0,D,1
+STU0395,Biology,Female,Suburban,1.8,90.19999999999999,61.599999999999994,5.8,Poor,57.4,F,0
+STU0396,Business,Female,Urban,5.4,97.3,60.949999999999996,7.1,Good,63.5,D,1
+STU0397,Economics,Female,Rural,5.9,93.7,76.94999999999999,6.4,Good,62.9,D,1
+STU0398,Engineering,Female,Urban,3.3,82.5,52.65,4.0,Average,56.2,F,0
+STU0399,Mathematics,Female,Suburban,5.9,95.8,40.0,5.5,Good,58.3,F,0
+STU0400,Biology,Female,Suburban,6.2,100.0,77.8,5.9,Good,69.0,D,1
+STU0401,Business,Male,Rural,4.6,97.9,66.75,5.8,Average,61.5,D,1
+STU0402,Economics,Male,Rural,4.0,73.5,66.05,9.4,Average,62.2,D,1
+STU0403,Biology,Female,Suburban,5.6,83.7,64.94999999999999,4.7,Good,62.0,D,1
+STU0404,Computer Science,Male,Rural,6.8,87.8,68.69999999999999,10.0,Good,77.0,C,1
+STU0405,Biology,Male,Urban,5.6,78.7,60.45,8.7,Good,59.1,F,0
+STU0406,Economics,Male,Urban,5.2,71.0,76.8,6.0,Good,54.7,F,0
+STU0407,Biology,Female,Suburban,8.7,100.0,70.8,8.9,Excellent,80.7,B,1
+STU0408,Computer Science,Male,Rural,5.1,93.7,81.65,5.7,Good,71.6,C,1
+STU0409,Biology,Female,Suburban,3.7,92.7,68.85,6.4,Average,63.9,D,1
+STU0410,Mathematics,Female,Suburban,3.1,85.4,100.0,5.4,Average,65.0,D,1
+STU0411,Chemistry,Male,Urban,5.0,99.1,75.85,7.7,Good,64.1,D,1
+STU0412,Mathematics,Female,Rural,2.9,85.1,67.25,8.5,Poor,61.8,D,1
+STU0413,Engineering,Female,Suburban,7.4,100.0,86.2,7.5,Good,81.7,B,1
+STU0414,Physics,Female,Rural,5.4,82.3,73.75,6.6,Good,69.6,D,1
+STU0415,Economics,Male,Urban,5.3,98.8,61.8,8.7,Good,60.8,D,1
+STU0416,Engineering,Female,Urban,7.6,89.0,40.2,6.1,Good,69.9,D,1
+STU0417,Economics,Male,Rural,7.6,90.0,57.5,6.2,Good,68.3,D,1
+STU0418,Biology,Female,Rural,6.7,93.9,70.85000000000001,6.4,Good,63.2,D,1
+STU0419,Chemistry,Female,Urban,4.2,74.2,88.80000000000001,6.5,Average,65.8,D,1
+STU0420,Mathematics,Female,Rural,7.4,100.0,92.5,6.4,Good,76.2,C,1
+STU0421,Physics,Male,Urban,5.8,86.39999999999999,57.099999999999994,7.5,Good,67.6,D,1
+STU0422,Computer Science,Female,Rural,2.6,92.10000000000001,66.55000000000001,7.3,Poor,66.3,D,1
+STU0423,Economics,Male,Rural,5.6,83.60000000000001,78.1,6.3,Good,66.5,D,1
+STU0424,Engineering,Female,Suburban,6.7,74.9,66.85000000000001,9.9,Good,75.6,C,1
+STU0425,Economics,Female,Suburban,3.0,74.2,72.30000000000001,7.3,Poor,59.0,F,0
+STU0426,Engineering,Male,Suburban,5.7,91.30000000000001,82.65,8.7,Good,75.2,C,1
+STU0427,Economics,Female,Rural,5.8,84.19999999999999,79.69999999999999,9.8,Good,67.4,D,1
+STU0428,Mathematics,Male,Urban,4.7,74.7,81.44999999999999,6.8,Average,64.9,D,1
+STU0429,Computer Science,Male,Rural,0.7,84.9,61.95,6.9,Poor,55.5,F,0
+STU0430,Mathematics,Male,Suburban,5.7,88.30000000000001,82.25,6.3,Good,74.1,C,1
+STU0431,Physics,Female,Rural,6.0,84.4,80.8,7.9,Good,73.9,C,1
+STU0432,Engineering,Female,Urban,3.1,92.10000000000001,65.55000000000001,8.2,Average,66.5,D,1
+STU0433,Chemistry,Male,Rural,5.7,100.0,74.1,6.5,Good,67.2,D,1
+STU0434,Engineering,Male,Rural,5.0,82.0,80.5,4.6,Average,70.4,C,1
+STU0435,Mathematics,Male,Rural,2.9,70.1,76.85,9.6,Poor,64.2,D,1
+STU0436,Biology,Male,Urban,4.8,82.89999999999999,70.04999999999998,8.7,Average,59.7,F,0
+STU0437,Chemistry,Male,Rural,3.1,83.60000000000001,83.9,7.8,Average,62.9,D,1
+STU0438,Computer Science,Female,Rural,5.4,95.8,35.4,8.0,Good,66.4,D,1
+STU0439,Chemistry,Female,Urban,3.7,64.10000000000001,67.25,9.1,Average,61.9,D,1
+STU0440,Business,Female,Suburban,4.7,93.9,98.65,9.0,Average,66.7,D,1
+STU0441,Computer Science,Male,Suburban,8.3,99.0,78.1,4.6,Excellent,76.4,C,1
+STU0442,Economics,Male,Suburban,4.5,75.6,95.3,6.7,Average,64.0,D,1
+STU0443,Biology,Female,Rural,5.2,90.9,73.65,9.5,Good,72.8,C,1
+STU0444,Biology,Female,Urban,3.8,84.5,58.65,5.0,Average,58.9,F,0
+STU0445,Engineering,Female,Urban,3.8,82.19999999999999,62.199999999999996,6.0,Average,61.2,D,1
+STU0446,Chemistry,Female,Urban,2.2,78.60000000000001,44.2,8.1,Poor,49.8,F,0
+STU0447,Computer Science,Female,Suburban,5.2,70.80000000000001,58.30000000000001,5.9,Good,66.6,D,1
+STU0448,Business,Male,Urban,5.6,99.60000000000001,49.2,7.2,Good,65.3,D,1
+STU0449,Biology,Male,Urban,4.7,91.10000000000001,76.25,5.9,Average,63.7,D,1
+STU0450,Economics,Female,Suburban,4.4,75.8,81.5,7.0,Average,60.3,D,1
+STU0451,Engineering,Female,Rural,8.8,92.0,62.9,4.7,Excellent,71.5,C,1
+STU0452,Physics,Male,Rural,1.4,62.0,62.5,7.8,Poor,51.3,F,0
+STU0453,Computer Science,Female,Suburban,1.8,87.6,64.1,7.2,Poor,63.5,D,1
+STU0454,Economics,Female,Rural,8.2,100.0,73.5,5.7,Excellent,64.7,D,1
+STU0455,Engineering,Female,Urban,0.7,69.2,58.9,5.5,Poor,55.8,F,0
+STU0456,Biology,Female,Suburban,4.7,85.2,66.69999999999999,6.0,Average,56.4,F,0
+STU0457,Computer Science,Male,Suburban,5.3,90.0,56.1,9.1,Good,70.5,C,1
+STU0458,Engineering,Female,Rural,4.8,84.8,80.5,7.3,Average,68.5,D,1
+STU0459,Chemistry,Male,Urban,6.9,91.7,64.15,7.5,Good,73.1,C,1
+STU0460,Business,Female,Suburban,2.7,81.5,67.75,6.7,Poor,56.8,F,0
+STU0461,Biology,Male,Urban,4.7,65.60000000000001,52.1,7.1,Average,56.2,F,0
+STU0462,Business,Male,Urban,5.3,75.3,84.15,5.7,Good,57.6,F,0
+STU0463,Biology,Female,Rural,6.9,93.1,64.35,9.7,Good,69.4,D,1
+STU0464,Mathematics,Female,Rural,2.6,89.4,87.2,6.0,Poor,63.0,D,1
+STU0465,Business,Female,Rural,7.8,88.1,75.85,7.4,Good,67.8,D,1
+STU0466,Economics,Female,Suburban,4.7,92.5,85.65,4.4,Average,65.7,D,1
+STU0467,Biology,Female,Rural,7.6,73.60000000000001,79.80000000000001,8.7,Good,65.4,D,1
+STU0468,Business,Female,Rural,2.8,76.5,49.15,6.7,Poor,55.4,F,0
+STU0469,Computer Science,Female,Suburban,4.4,91.6,93.0,9.1,Average,80.5,B,1
+STU0470,Physics,Male,Rural,3.9,80.7,42.550000000000004,5.8,Average,55.1,F,0
+STU0471,Business,Male,Rural,6.9,100.0,59.0,6.1,Good,64.2,D,1
+STU0472,Engineering,Male,Urban,4.9,87.6,59.199999999999996,7.6,Average,65.3,D,1
+STU0473,Business,Male,Suburban,4.1,83.10000000000001,77.25,7.0,Average,63.1,D,1
+STU0474,Business,Female,Rural,4.1,82.10000000000001,67.25,6.4,Average,60.9,D,1
+STU0475,Mathematics,Male,Rural,4.5,99.0,85.4,6.6,Average,68.7,D,1
+STU0476,Economics,Female,Suburban,6.4,84.5,87.35,7.6,Good,72.1,C,1
+STU0477,Economics,Female,Rural,4.8,89.1,48.449999999999996,5.3,Average,53.9,F,0
+STU0478,Chemistry,Female,Urban,2.6,81.60000000000001,94.30000000000001,10.0,Poor,71.2,C,1
+STU0479,Chemistry,Female,Urban,6.3,92.6,46.8,6.2,Good,66.9,D,1
+STU0480,Chemistry,Female,Rural,3.4,75.6,62.8,6.3,Average,54.1,F,0
+STU0481,Economics,Female,Suburban,1.0,84.5,53.65,7.4,Poor,49.0,F,0
+STU0482,Chemistry,Female,Urban,9.1,84.0,31.5,6.6,Excellent,64.3,D,1
+STU0483,Business,Female,Suburban,7.2,100.0,59.1,7.7,Good,73.6,C,1
+STU0484,Mathematics,Female,Urban,4.1,82.10000000000001,98.55000000000001,4.7,Average,65.0,D,1
+STU0485,Engineering,Female,Suburban,5.5,90.7,89.15,7.1,Good,74.6,C,1
+STU0486,Economics,Male,Urban,5.6,82.3,72.65,6.5,Good,64.9,D,1
+STU0487,Chemistry,Female,Urban,6.2,83.7,75.05000000000001,7.0,Good,63.2,D,1
+STU0488,Physics,Male,Urban,7.3,89.1,45.449999999999996,8.9,Good,68.7,D,1
+STU0489,Physics,Male,Urban,3.2,74.9,56.050000000000004,9.1,Average,54.8,F,0
+STU0490,Biology,Female,Urban,0.7,91.4,89.0,7.3,Poor,62.1,D,1
+STU0491,Mathematics,Male,Rural,4.9,87.7,79.15,8.0,Average,73.9,C,1
+STU0492,Mathematics,Female,Rural,6.1,88.10000000000001,68.55000000000001,6.8,Good,72.6,C,1
+STU0493,Economics,Female,Rural,4.6,95.5,84.15,4.0,Average,59.2,F,0
+STU0494,Chemistry,Female,Suburban,6.3,89.5,71.95,6.4,Good,68.7,D,1
+STU0495,Engineering,Male,Rural,7.2,98.9,65.35,7.6,Good,76.1,C,1
+STU0496,Computer Science,Male,Suburban,3.1,67.4,51.800000000000004,8.3,Average,63.2,D,1
+STU0497,Mathematics,Male,Suburban,6.9,93.89999999999999,85.35,7.8,Good,78.1,C,1
+STU0498,Mathematics,Female,Urban,3.7,86.7,82.85,8.1,Average,62.7,D,1
+STU0499,Engineering,Female,Suburban,7.4,96.89999999999999,81.25,8.6,Good,77.3,C,1
+STU0500,Economics,Male,Rural,4.9,76.0,63.099999999999994,5.9,Average,56.3,F,0
+STU0501,Physics,Male,Suburban,3.6,80.8,56.0,6.5,Average,55.0,F,0
+STU0502,Economics,Female,Rural,1.2,79.5,67.25,5.8,Poor,47.8,F,0
+STU0503,Biology,Female,Rural,6.3,97.0,51.9,5.9,Good,64.9,D,1
+STU0504,Physics,Male,Rural,3.5,72.6,76.2,6.7,Average,64.1,D,1
+STU0505,Business,Female,Rural,4.5,64.0,69.0,5.1,Average,53.0,F,0
+STU0506,Business,Male,Urban,5.1,88.0,91.9,5.0,Good,70.1,C,1
+STU0507,Economics,Female,Urban,0.0,76.8,92.9,8.9,Poor,51.4,F,0
+STU0508,Business,Male,Suburban,5.4,80.89999999999999,80.04999999999998,5.5,Good,65.1,D,1
+STU0509,Biology,Female,Rural,6.0,92.1,89.45,10.0,Good,75.3,C,1
+STU0510,Computer Science,Female,Rural,5.8,81.5,67.85,4.3,Good,65.3,D,1
+STU0511,Physics,Male,Rural,3.6,78.10000000000001,58.650000000000006,7.2,Average,55.1,F,0
+STU0512,Chemistry,Male,Suburban,3.4,93.0,74.0,7.0,Average,65.1,D,1
+STU0513,Chemistry,Male,Rural,4.3,85.19999999999999,82.5,5.7,Average,68.2,D,1
+STU0514,Chemistry,Female,Rural,3.7,79.4,47.0,5.8,Average,51.7,F,0
+STU0515,Mathematics,Female,Urban,4.0,91.7,77.25,7.3,Average,66.9,D,1
+STU0516,Biology,Female,Rural,6.7,87.0,76.9,6.8,Good,68.4,D,1
+STU0517,Economics,Male,Urban,5.5,80.2,31.0,6.8,Good,54.9,F,0
+STU0518,Engineering,Female,Rural,7.8,99.89999999999999,91.94999999999999,8.9,Good,83.7,B,1
+STU0519,Engineering,Male,Urban,5.2,87.4,61.900000000000006,6.5,Good,69.0,D,1
+STU0520,Physics,Male,Urban,6.2,99.4,75.10000000000001,6.3,Good,68.9,D,1
+STU0521,Economics,Male,Rural,5.0,91.0,51.3,4.0,Good,52.5,F,0
+STU0522,Economics,Male,Rural,3.9,70.6,55.199999999999996,6.8,Average,52.3,F,0
+STU0523,Computer Science,Female,Urban,4.1,97.7,81.25,7.5,Average,72.7,C,1
+STU0524,Economics,Male,Rural,6.2,76.0,81.1,6.9,Good,63.3,D,1
+STU0525,Chemistry,Male,Suburban,6.3,76.89999999999999,42.65,8.2,Good,58.2,F,0
+STU0526,Computer Science,Male,Rural,5.8,77.6,53.3,8.7,Good,63.0,D,1
+STU0527,Business,Female,Rural,2.6,95.2,61.6,8.0,Poor,54.4,F,0
+STU0528,Computer Science,Male,Suburban,4.3,89.6,64.1,6.8,Average,62.6,D,1
+STU0529,Business,Male,Urban,5.1,75.2,76.19999999999999,6.2,Good,63.3,D,1
+STU0530,Business,Female,Suburban,4.5,74.1,30.0,6.7,Average,49.4,F,0
+STU0531,Business,Female,Urban,9.8,100.0,77.2,6.6,Excellent,77.8,C,1
+STU0532,Mathematics,Female,Urban,5.0,90.5,55.05,8.7,Good,62.7,D,1
+STU0533,Business,Male,Rural,6.4,95.0,81.6,7.0,Good,73.9,C,1
+STU0534,Computer Science,Male,Suburban,6.3,93.5,68.95,6.1,Good,71.8,C,1
+STU0535,Business,Female,Urban,5.2,100.0,58.9,4.8,Good,58.6,F,0
+STU0536,Biology,Male,Suburban,5.3,86.1,73.14999999999999,7.4,Good,61.7,D,1
+STU0537,Engineering,Male,Rural,4.6,99.10000000000001,53.050000000000004,5.8,Average,63.5,D,1
+STU0538,Computer Science,Male,Urban,4.8,68.19999999999999,59.0,9.5,Average,61.2,D,1
+STU0539,Computer Science,Female,Rural,5.0,87.3,52.25,6.1,Good,66.8,D,1
+STU0540,Computer Science,Male,Rural,4.2,80.2,86.80000000000001,7.8,Average,66.3,D,1
+STU0541,Economics,Male,Rural,2.8,83.1,76.55,8.7,Poor,56.6,F,0
+STU0542,Computer Science,Male,Rural,8.2,81.19999999999999,55.89999999999999,5.1,Excellent,74.5,C,1
+STU0543,Physics,Female,Rural,4.5,88.7,86.65,6.9,Average,69.1,D,1
+STU0544,Biology,Male,Suburban,4.4,85.3,57.65,10.0,Average,66.1,D,1
+STU0545,Physics,Female,Suburban,1.8,80.39999999999999,97.69999999999999,7.0,Poor,61.3,D,1
+STU0546,Mathematics,Female,Rural,4.6,80.60000000000001,65.1,9.1,Average,65.5,D,1
+STU0547,Biology,Female,Rural,0.6,91.2,51.7,6.6,Poor,50.0,F,0
+STU0548,Business,Female,Urban,4.1,89.10000000000001,48.050000000000004,7.7,Average,55.5,F,0
+STU0549,Mathematics,Female,Urban,9.0,79.4,70.0,6.0,Excellent,75.1,C,1
+STU0550,Chemistry,Male,Suburban,5.9,87.0,61.4,7.7,Good,69.1,D,1
+STU0551,Business,Female,Rural,8.6,90.3,83.44999999999999,5.1,Excellent,71.0,C,1
+STU0552,Business,Male,Suburban,3.1,85.9,92.75,7.5,Average,60.7,D,1
+STU0553,Engineering,Female,Suburban,4.4,83.8,50.6,7.9,Average,58.5,F,0
+STU0554,Physics,Male,Suburban,6.8,84.1,62.449999999999996,7.4,Good,65.8,D,1
+STU0555,Computer Science,Male,Urban,4.1,82.5,98.75,6.6,Average,75.3,C,1
+STU0556,Physics,Female,Urban,4.3,77.1,77.25,6.7,Average,66.9,D,1
+STU0557,Biology,Female,Urban,3.7,95.60000000000001,96.6,6.1,Average,64.2,D,1
+STU0558,Physics,Male,Rural,1.3,87.69999999999999,61.05,8.2,Poor,62.8,D,1
+STU0559,Economics,Male,Rural,1.1,86.10000000000001,52.35,8.1,Poor,52.3,F,0
+STU0560,Physics,Female,Urban,5.0,75.5,59.15,8.0,Good,62.5,D,1
+STU0561,Chemistry,Female,Suburban,5.2,91.2,100.0,4.7,Good,70.2,C,1
+STU0562,Biology,Female,Suburban,8.2,92.4,60.2,5.0,Excellent,65.3,D,1
+STU0563,Economics,Female,Urban,4.6,93.4,72.3,9.3,Average,67.7,D,1
+STU0564,Economics,Female,Urban,2.1,79.10000000000001,48.25000000000001,7.5,Poor,49.2,F,0
+STU0565,Business,Male,Rural,6.8,84.39999999999999,30.599999999999994,7.3,Good,61.3,D,1
+STU0566,Mathematics,Male,Suburban,5.9,90.8,91.4,5.4,Good,72.0,C,1
+STU0567,Business,Female,Urban,6.4,99.7,50.65,7.5,Good,61.1,D,1
+STU0568,Physics,Female,Rural,4.0,82.2,73.80000000000001,6.3,Average,65.9,D,1
+STU0569,Economics,Female,Suburban,3.6,82.5,52.45,5.4,Average,55.5,F,0
+STU0570,Economics,Female,Suburban,6.4,76.3,75.65,7.7,Good,60.3,D,1
+STU0571,Biology,Male,Urban,1.5,71.2,81.0,5.5,Poor,56.7,F,0
+STU0572,Economics,Male,Rural,4.1,87.8,83.19999999999999,6.6,Average,66.9,D,1
+STU0573,Computer Science,Male,Urban,3.8,96.8,100.0,8.5,Average,81.4,B,1
+STU0574,Computer Science,Male,Suburban,5.2,77.30000000000001,53.650000000000006,7.8,Good,61.7,D,1
+STU0575,Physics,Male,Rural,5.8,100.0,87.3,4.7,Good,67.5,D,1
+STU0576,Physics,Female,Suburban,7.1,79.2,61.300000000000004,7.4,Good,62.1,D,1
+STU0577,Economics,Female,Urban,9.0,100.0,86.6,6.7,Excellent,72.1,C,1
+STU0578,Business,Male,Urban,6.1,96.10000000000001,70.75,9.7,Good,69.4,D,1
+STU0579,Chemistry,Female,Urban,5.5,91.0,83.0,7.6,Good,69.3,D,1
+STU0580,Business,Male,Urban,6.7,82.2,60.2,5.3,Good,65.2,D,1
+STU0581,Mathematics,Male,Urban,5.9,94.6,81.7,9.5,Good,75.6,C,1
+STU0582,Chemistry,Female,Suburban,5.0,91.7,56.95,6.4,Average,65.1,D,1
+STU0583,Engineering,Female,Suburban,6.4,96.3,71.25,6.9,Good,71.6,C,1
+STU0584,Physics,Male,Suburban,2.0,75.4,78.60000000000001,7.9,Poor,61.7,D,1
+STU0585,Engineering,Male,Urban,6.0,87.5,71.35,6.0,Good,67.7,D,1
+STU0586,Business,Female,Urban,6.4,92.0,80.9,6.2,Good,68.8,D,1
+STU0587,Mathematics,Male,Suburban,0.7,87.4,64.0,5.7,Poor,59.2,F,0
+STU0588,Biology,Male,Rural,6.4,83.89999999999999,85.35,7.9,Good,73.6,C,1
+STU0589,Physics,Male,Rural,6.4,74.1,82.75,7.4,Good,72.2,C,1
+STU0590,Economics,Female,Urban,4.3,85.0,43.4,7.6,Average,59.1,F,0
+STU0591,Chemistry,Male,Urban,2.9,67.3,38.35,8.7,Poor,56.2,F,0
+STU0592,Biology,Male,Urban,3.7,97.4,68.2,4.4,Average,61.1,D,1
+STU0593,Business,Male,Suburban,2.8,93.0,71.7,6.2,Poor,55.5,F,0
+STU0594,Physics,Female,Rural,5.3,90.6,89.6,9.2,Good,76.8,C,1
+STU0595,Biology,Female,Rural,4.3,70.3,56.449999999999996,7.4,Average,52.8,F,0
+STU0596,Engineering,Female,Urban,3.1,71.60000000000001,68.5,6.9,Average,56.2,F,0
+STU0597,Physics,Male,Suburban,5.1,77.60000000000001,62.800000000000004,5.6,Good,61.9,D,1
+STU0598,Business,Female,Urban,6.8,99.0,49.3,5.6,Good,64.0,D,1
+STU0599,Economics,Female,Urban,2.0,72.5,62.45,4.8,Poor,47.7,F,0
+STU0600,Business,Female,Urban,3.2,71.4,66.3,7.1,Average,56.9,F,0
+STU0601,Business,Male,Rural,3.6,84.0,61.3,6.6,Average,54.8,F,0
+STU0602,Physics,Male,Urban,8.3,100.0,58.0,8.2,Excellent,72.4,C,1
+STU0603,Business,Male,Rural,6.6,76.7,78.15,9.3,Good,66.3,D,1
+STU0604,Biology,Male,Urban,2.8,71.39999999999999,78.5,7.4,Poor,53.1,F,0
+STU0605,Chemistry,Female,Suburban,6.1,90.60000000000001,78.70000000000002,5.0,Good,69.6,D,1
+STU0606,Engineering,Male,Urban,7.1,100.0,74.1,6.9,Good,71.9,C,1
+STU0607,Economics,Female,Urban,1.9,83.89999999999999,78.04999999999998,6.9,Poor,51.8,F,0
+STU0608,Biology,Male,Rural,7.2,86.10000000000001,79.05000000000001,5.5,Good,68.8,D,1
+STU0609,Biology,Female,Urban,5.0,83.3,72.55000000000001,6.4,Average,60.4,D,1
+STU0610,Business,Male,Rural,4.7,92.7,67.25,4.6,Average,64.1,D,1
+STU0611,Physics,Male,Rural,8.5,100.0,58.1,8.0,Excellent,73.9,C,1
+STU0612,Mathematics,Female,Suburban,4.0,85.6,74.7,6.6,Average,62.5,D,1
+STU0613,Mathematics,Male,Urban,3.4,74.89999999999999,51.24999999999999,5.8,Average,55.4,F,0
+STU0614,Business,Female,Suburban,4.9,77.6,76.5,9.2,Average,66.6,D,1
+STU0615,Biology,Female,Urban,3.8,85.0,77.5,7.7,Average,65.2,D,1
+STU0616,Economics,Male,Suburban,5.2,92.80000000000001,81.10000000000001,5.1,Good,59.3,F,0
+STU0617,Chemistry,Male,Suburban,6.7,97.30000000000001,64.75,7.1,Good,67.1,D,1
+STU0618,Business,Female,Suburban,6.4,85.7,86.44999999999999,10.0,Good,69.4,D,1
+STU0619,Mathematics,Female,Suburban,3.4,68.0,66.1,8.1,Average,61.0,D,1
+STU0620,Physics,Female,Suburban,4.5,98.5,56.65,8.0,Average,62.0,D,1
+STU0621,Business,Female,Suburban,3.8,97.6,100.0,5.9,Average,70.6,C,1
+STU0622,Economics,Male,Suburban,3.9,91.39999999999999,67.4,6.9,Average,58.4,F,0
+STU0623,Business,Female,Urban,5.1,66.0,60.3,6.0,Good,59.6,F,0
+STU0624,Physics,Male,Rural,4.0,97.4,57.400000000000006,8.2,Average,67.0,D,1
+STU0625,Computer Science,Female,Rural,4.4,81.0,79.9,7.5,Average,66.7,D,1
+STU0626,Chemistry,Male,Suburban,6.1,96.9,70.95,6.1,Good,69.6,D,1
+STU0627,Mathematics,Female,Urban,2.8,72.3,93.65,8.9,Poor,63.5,D,1
+STU0628,Mathematics,Female,Suburban,2.3,66.39999999999999,67.9,7.8,Poor,53.3,F,0
+STU0629,Economics,Female,Rural,6.1,84.7,67.94999999999999,7.5,Good,63.2,D,1
+STU0630,Business,Male,Suburban,5.2,63.199999999999996,55.69999999999999,5.7,Good,55.8,F,0
+STU0631,Engineering,Male,Urban,5.4,100.0,83.0,6.5,Good,74.6,C,1
+STU0632,Biology,Male,Rural,6.8,93.39999999999999,80.5,7.9,Good,72.4,C,1
+STU0633,Business,Female,Suburban,9.1,81.9,75.55,5.6,Excellent,65.0,D,1
+STU0634,Engineering,Female,Urban,6.1,78.0,60.2,6.6,Good,65.4,D,1
+STU0635,Physics,Female,Suburban,7.0,98.2,57.9,7.1,Good,67.9,D,1
+STU0636,Mathematics,Female,Urban,3.6,69.60000000000001,59.00000000000001,6.5,Average,57.4,F,0
+STU0637,Chemistry,Female,Urban,9.9,99.1,56.349999999999994,6.2,Excellent,68.6,D,1
+STU0638,Mathematics,Female,Suburban,7.0,100.0,53.7,4.2,Good,66.5,D,1
+STU0639,Physics,Female,Suburban,8.7,96.30000000000001,62.650000000000006,7.8,Excellent,73.5,C,1
+STU0640,Economics,Female,Suburban,0.0,75.0,69.9,8.4,Poor,46.6,F,0
+STU0641,Computer Science,Male,Urban,3.0,81.9,54.550000000000004,7.4,Poor,65.3,D,1
+STU0642,Engineering,Male,Rural,3.2,77.30000000000001,51.25000000000001,8.0,Average,56.7,F,0
+STU0643,Mathematics,Male,Suburban,6.7,86.10000000000001,71.15,4.8,Good,68.1,D,1
+STU0644,Economics,Male,Suburban,4.4,83.3,99.15,5.3,Average,65.0,D,1
+STU0645,Mathematics,Female,Suburban,7.9,100.0,81.7,9.6,Good,75.1,C,1
+STU0646,Physics,Female,Rural,5.7,90.30000000000001,71.85000000000001,8.8,Good,69.0,D,1
+STU0647,Computer Science,Male,Urban,7.2,83.10000000000001,49.25000000000001,6.7,Good,66.1,D,1
+STU0648,Engineering,Male,Rural,3.4,81.2,86.69999999999999,6.3,Average,62.7,D,1
+STU0649,Biology,Male,Suburban,4.9,85.39999999999999,82.9,4.0,Average,58.6,F,0
+STU0650,Economics,Female,Rural,3.8,84.69999999999999,87.85,6.3,Average,60.3,D,1
+STU0651,Business,Male,Suburban,1.2,83.60000000000001,59.800000000000004,5.2,Poor,49.3,F,0
+STU0652,Economics,Male,Rural,3.8,80.8,58.8,4.0,Average,54.6,F,0
+STU0653,Chemistry,Male,Rural,6.8,100.0,87.3,5.3,Good,68.9,D,1
+STU0654,Engineering,Male,Suburban,4.6,84.10000000000001,78.55000000000001,8.0,Average,64.9,D,1
+STU0655,Biology,Male,Rural,3.5,82.8,75.80000000000001,9.2,Average,62.0,D,1
+STU0656,Mathematics,Female,Suburban,6.4,95.7,76.65,9.1,Good,71.1,C,1
+STU0657,Mathematics,Male,Suburban,5.8,78.0,87.6,8.0,Good,68.6,D,1
+STU0658,Mathematics,Female,Suburban,4.1,78.4,71.10000000000001,7.7,Average,65.1,D,1
+STU0659,Biology,Male,Suburban,5.4,88.89999999999999,97.44999999999999,8.6,Good,68.0,D,1
+STU0660,Business,Female,Suburban,5.4,95.2,59.6,7.6,Good,65.1,D,1
+STU0661,Business,Female,Suburban,8.6,90.0,59.8,6.0,Excellent,63.5,D,1
+STU0662,Computer Science,Male,Suburban,2.8,72.8,58.300000000000004,4.9,Poor,53.3,F,0
+STU0663,Physics,Female,Urban,5.0,94.0,60.9,9.3,Good,70.1,C,1
+STU0664,Economics,Male,Rural,6.0,97.3,66.25,8.3,Good,62.1,D,1
+STU0665,Biology,Male,Rural,2.8,89.5,74.85,7.8,Poor,61.0,D,1
+STU0666,Physics,Female,Urban,2.6,71.2,72.1,5.6,Poor,59.2,F,0
+STU0667,Physics,Female,Urban,5.9,73.1,76.75,5.2,Good,63.4,D,1
+STU0668,Biology,Male,Suburban,6.1,93.5,63.75,7.9,Good,70.1,C,1
+STU0669,Engineering,Male,Urban,5.5,80.6,52.699999999999996,4.1,Good,63.8,D,1
+STU0670,Biology,Female,Urban,5.7,70.80000000000001,64.30000000000001,6.6,Good,61.1,D,1
+STU0671,Physics,Male,Urban,6.4,84.8,65.0,8.1,Good,68.3,D,1
+STU0672,Chemistry,Male,Suburban,5.7,89.60000000000001,79.30000000000001,4.7,Good,70.5,C,1
+STU0673,Chemistry,Female,Rural,6.5,94.1,59.25,6.6,Good,63.9,D,1
+STU0674,Engineering,Male,Suburban,4.9,83.5,74.25,9.1,Average,73.7,C,1
+STU0675,Chemistry,Male,Rural,7.2,76.30000000000001,74.95,9.0,Good,73.0,C,1
+STU0676,Physics,Male,Rural,5.8,97.5,100.0,8.5,Good,76.0,C,1
+STU0677,Physics,Female,Suburban,5.5,96.5,77.95,7.0,Good,66.3,D,1
+STU0678,Chemistry,Female,Suburban,4.3,98.6,64.5,9.3,Average,66.1,D,1
+STU0679,Engineering,Female,Rural,6.0,73.0,69.5,4.0,Good,65.9,D,1
+STU0680,Biology,Female,Suburban,6.3,96.5,66.85,7.2,Good,65.5,D,1
+STU0681,Computer Science,Male,Rural,8.9,87.7,55.45,9.2,Excellent,81.0,B,1
+STU0682,Biology,Male,Rural,8.9,92.8,89.1,9.0,Excellent,76.8,C,1
+STU0683,Business,Male,Suburban,3.5,77.1,84.55,9.5,Average,60.7,D,1
+STU0684,Chemistry,Female,Rural,6.1,78.4,96.5,6.2,Good,70.1,C,1
+STU0685,Economics,Female,Rural,4.3,87.0,94.3,8.3,Average,68.9,D,1
+STU0686,Computer Science,Male,Rural,5.8,91.19999999999999,73.8,7.8,Good,76.3,C,1
+STU0687,Economics,Male,Urban,0.0,72.0,67.1,5.3,Poor,50.9,F,0
+STU0688,Mathematics,Female,Suburban,5.8,84.6,96.1,9.4,Good,70.0,D,1
+STU0689,Business,Male,Rural,4.1,81.7,67.25,6.3,Average,62.4,D,1
+STU0690,Chemistry,Male,Suburban,5.4,78.2,49.6,7.9,Good,56.2,F,0
+STU0691,Biology,Female,Urban,6.3,79.6,80.7,6.1,Good,64.2,D,1
+STU0692,Mathematics,Male,Suburban,5.5,94.2,74.1,7.7,Good,71.6,C,1
+STU0693,Physics,Female,Rural,4.0,81.0,64.9,5.9,Average,56.0,F,0
+STU0694,Engineering,Male,Urban,4.6,68.7,54.45,6.6,Average,59.3,F,0
+STU0695,Mathematics,Male,Rural,4.5,81.6,67.39999999999999,7.7,Average,66.3,D,1
+STU0696,Computer Science,Male,Rural,6.7,81.9,50.45,5.4,Good,64.7,D,1
+STU0697,Engineering,Female,Rural,4.0,79.5,55.75,5.1,Average,55.6,F,0
+STU0698,Engineering,Male,Suburban,4.1,85.0,78.9,6.2,Average,62.1,D,1
+STU0699,Engineering,Male,Suburban,4.2,74.10000000000001,64.05000000000001,5.7,Average,59.5,F,0
+STU0700,Chemistry,Male,Suburban,6.1,69.3,56.74999999999999,7.5,Good,63.6,D,1
+STU0701,Mathematics,Male,Urban,5.4,100.0,82.7,5.5,Good,71.3,C,1
+STU0702,Computer Science,Male,Suburban,4.8,66.8,59.699999999999996,5.8,Average,60.2,D,1
+STU0703,Physics,Male,Suburban,6.8,83.1,67.25,6.0,Good,67.8,D,1
+STU0704,Economics,Male,Urban,8.5,88.8,99.4,8.2,Excellent,79.4,C,1
+STU0705,Mathematics,Male,Rural,6.0,90.7,78.75,4.1,Good,70.1,C,1
+STU0706,Biology,Female,Suburban,4.4,92.3,72.94999999999999,4.9,Average,64.8,D,1
+STU0707,Physics,Female,Rural,4.9,99.8,96.1,6.9,Average,68.7,D,1
+STU0708,Chemistry,Male,Rural,6.9,85.1,44.449999999999996,5.6,Good,64.9,D,1
+STU0709,Physics,Male,Rural,8.1,88.5,68.05,6.6,Excellent,69.7,D,1
+STU0710,Computer Science,Male,Suburban,8.8,100.0,100.0,6.8,Excellent,87.6,B,1
+STU0711,Physics,Female,Rural,5.6,71.0,85.2,5.2,Good,65.5,D,1
+STU0712,Computer Science,Female,Suburban,5.4,74.8,56.1,5.7,Good,60.1,D,1
+STU0713,Business,Female,Rural,3.8,77.19999999999999,57.89999999999999,8.3,Average,58.8,F,0
+STU0714,Economics,Male,Urban,2.8,82.8,87.19999999999999,6.2,Poor,59.9,F,0
+STU0715,Computer Science,Female,Urban,3.6,79.9,85.15,7.3,Average,63.9,D,1
+STU0716,Computer Science,Female,Rural,3.9,87.6,54.8,8.0,Average,63.4,D,1
+STU0717,Business,Female,Rural,5.8,83.5,56.65,5.7,Good,58.3,F,0
+STU0718,Mathematics,Female,Urban,6.1,99.5,67.65,7.7,Good,69.2,D,1
+STU0719,Physics,Male,Rural,0.8,70.8,62.4,5.6,Poor,49.6,F,0
+STU0720,Engineering,Female,Rural,3.1,74.5,69.15,6.7,Average,60.3,D,1
+STU0721,Physics,Male,Urban,0.5,54.8,45.8,7.7,Poor,42.2,F,0
+STU0722,Business,Male,Suburban,0.0,70.0,54.6,9.1,Poor,49.6,F,0
+STU0723,Computer Science,Female,Rural,4.2,87.2,73.19999999999999,4.0,Average,68.1,D,1
+STU0724,Mathematics,Male,Urban,6.5,90.2,80.19999999999999,10.0,Good,77.1,C,1
+STU0725,Computer Science,Male,Suburban,0.8,91.6,69.0,7.4,Poor,67.2,D,1
+STU0726,Chemistry,Male,Suburban,4.9,80.6,59.3,7.5,Average,57.6,F,0
+STU0727,Chemistry,Male,Urban,2.0,86.5,64.55,5.3,Poor,54.1,F,0
+STU0728,Business,Female,Rural,4.1,95.8,67.4,7.5,Average,58.1,F,0
+STU0729,Engineering,Female,Suburban,3.5,89.6,82.6,9.8,Average,70.6,C,1
+STU0730,Computer Science,Female,Rural,4.6,90.9,74.45,8.9,Average,69.0,D,1
+STU0731,Mathematics,Female,Urban,3.6,89.7,69.44999999999999,6.9,Average,67.9,D,1
+STU0732,Engineering,Male,Rural,5.2,87.9,69.75,7.3,Good,68.3,D,1
+STU0733,Computer Science,Male,Urban,8.2,100.0,90.5,6.3,Excellent,77.2,C,1
+STU0734,Biology,Female,Urban,3.2,91.0,86.1,9.2,Average,63.0,D,1
+STU0735,Computer Science,Female,Urban,3.8,80.3,43.05,6.4,Average,58.0,F,0
+STU0736,Business,Female,Suburban,7.0,84.3,79.25,6.7,Good,70.5,C,1
+STU0737,Biology,Male,Rural,5.6,74.7,66.15,4.0,Good,60.2,D,1
+STU0738,Computer Science,Male,Urban,4.6,67.9,79.55,8.2,Average,71.0,C,1
+STU0739,Computer Science,Female,Urban,5.9,100.0,63.3,9.6,Good,79.4,C,1
+STU0740,Chemistry,Female,Suburban,6.9,86.39999999999999,87.69999999999999,5.3,Good,65.6,D,1
+STU0741,Economics,Male,Suburban,3.4,75.7,57.45,5.4,Average,48.9,F,0
+STU0742,Chemistry,Male,Suburban,7.4,87.2,76.4,6.1,Good,68.2,D,1
+STU0743,Economics,Male,Rural,1.4,80.5,39.05,6.9,Poor,50.9,F,0
+STU0744,Physics,Male,Urban,2.3,94.6,88.5,7.2,Poor,69.9,D,1
+STU0745,Computer Science,Male,Rural,7.5,81.5,76.45,7.3,Good,73.2,C,1
+STU0746,Computer Science,Female,Urban,5.5,98.7,87.85,7.4,Good,79.4,C,1
+STU0747,Business,Female,Urban,1.7,68.80000000000001,60.10000000000001,7.1,Poor,47.7,F,0
+STU0748,Physics,Female,Suburban,2.7,95.4,97.9,7.9,Poor,73.9,C,1
+STU0749,Mathematics,Female,Urban,5.1,83.10000000000001,54.75000000000001,7.1,Good,58.4,F,0
+STU0750,Physics,Female,Rural,5.5,73.6,69.3,6.8,Good,67.3,D,1
+STU0751,Economics,Male,Rural,1.2,68.80000000000001,55.7,9.8,Poor,46.4,F,0
+STU0752,Mathematics,Female,Urban,6.1,73.8,71.69999999999999,4.7,Good,64.8,D,1
+STU0753,Computer Science,Female,Rural,7.2,84.7,68.44999999999999,9.0,Good,79.4,C,1
+STU0754,Physics,Female,Suburban,2.4,65.8,51.6,8.6,Poor,57.7,F,0
+STU0755,Business,Female,Suburban,2.0,50.7,46.050000000000004,7.8,Poor,44.9,F,0
+STU0756,Physics,Male,Urban,7.4,85.2,63.9,8.7,Good,66.5,D,1
+STU0757,Engineering,Male,Urban,1.3,73.69999999999999,67.25,7.7,Poor,54.4,F,0
+STU0758,Economics,Female,Suburban,4.0,83.3,31.85,6.0,Average,46.3,F,0
+STU0759,Biology,Male,Suburban,5.9,77.0,66.9,7.7,Good,61.3,D,1
+STU0760,Chemistry,Male,Urban,4.3,85.3,55.75,6.7,Average,56.2,F,0
+STU0761,Chemistry,Male,Urban,6.2,89.0,63.2,7.3,Good,69.5,D,1
+STU0762,Biology,Male,Urban,6.4,67.3,78.55000000000001,6.5,Good,65.5,D,1
+STU0763,Biology,Female,Rural,5.9,98.8,56.3,5.9,Good,59.0,F,0
+STU0764,Chemistry,Female,Urban,4.4,76.0,91.5,5.7,Average,59.4,F,0
+STU0765,Business,Female,Rural,3.9,84.8,51.9,6.4,Average,58.1,F,0
+STU0766,Physics,Male,Suburban,5.6,82.9,67.55,6.2,Good,60.5,D,1
+STU0767,Mathematics,Male,Urban,2.0,82.2,94.9,7.0,Poor,60.3,D,1
+STU0768,Physics,Male,Urban,5.5,92.9,54.95,9.6,Good,70.2,C,1
+STU0769,Biology,Male,Rural,5.4,100.0,66.5,9.7,Good,69.9,D,1
+STU0770,Engineering,Male,Urban,6.6,93.7,77.85,6.6,Good,69.8,D,1
+STU0771,Economics,Male,Urban,7.4,91.2,43.6,5.3,Good,63.9,D,1
+STU0772,Biology,Male,Urban,4.6,87.3,70.35,8.8,Average,69.1,D,1
+STU0773,Computer Science,Male,Rural,1.1,78.60000000000001,39.50000000000001,8.1,Poor,54.7,F,0
+STU0774,Business,Female,Urban,4.8,88.8,58.9,8.9,Average,60.9,D,1
+STU0775,Business,Male,Suburban,7.1,95.0,73.1,7.9,Good,66.6,D,1
+STU0776,Mathematics,Female,Suburban,3.6,90.8,97.6,8.6,Average,71.0,C,1
+STU0777,Mathematics,Male,Rural,3.5,85.6,50.9,7.9,Average,61.6,D,1
+STU0778,Physics,Female,Suburban,5.9,68.1,44.15,6.6,Good,56.9,F,0
+STU0779,Economics,Male,Urban,4.4,71.7,69.15,7.4,Average,55.2,F,0
+STU0780,Mathematics,Female,Urban,4.6,76.60000000000001,81.5,9.5,Average,69.8,D,1
+STU0781,Physics,Male,Suburban,4.0,76.9,73.35000000000001,6.5,Average,64.5,D,1
+STU0782,Biology,Female,Rural,4.7,91.80000000000001,44.800000000000004,9.0,Average,63.6,D,1
+STU0783,Biology,Female,Suburban,5.1,81.10000000000001,66.75,6.9,Good,59.5,F,0
+STU0784,Computer Science,Female,Rural,1.5,92.9,74.55,7.7,Poor,62.8,D,1
+STU0785,Chemistry,Male,Suburban,6.9,78.6,73.89999999999999,6.6,Good,67.0,D,1
+STU0786,Physics,Male,Urban,6.7,67.10000000000001,59.550000000000004,6.1,Good,59.1,F,0
+STU0787,Physics,Female,Rural,5.9,91.5,62.65,5.9,Good,68.5,D,1
+STU0788,Computer Science,Male,Rural,4.8,75.6,77.89999999999999,6.4,Average,71.2,C,1
+STU0789,Business,Female,Urban,0.0,71.3,47.55,4.6,Poor,39.6,F,0
+STU0790,Biology,Female,Rural,2.5,81.1,87.95,7.5,Poor,56.9,F,0
+STU0791,Biology,Male,Rural,3.8,87.19999999999999,64.19999999999999,6.0,Average,63.4,D,1
+STU0792,Economics,Female,Urban,2.7,62.9,53.150000000000006,7.2,Poor,48.9,F,0
+STU0793,Engineering,Male,Urban,4.8,80.39999999999999,53.49999999999999,7.9,Average,64.4,D,1
+STU0794,Computer Science,Female,Urban,2.4,87.6,56.3,5.9,Poor,58.9,F,0
+STU0795,Physics,Male,Suburban,2.1,74.2,79.19999999999999,7.8,Poor,62.0,D,1
+STU0796,Biology,Male,Urban,7.0,94.2,58.0,6.5,Good,62.1,D,1
+STU0797,Mathematics,Male,Rural,3.4,95.1,57.05,8.3,Average,67.4,D,1
+STU0798,Engineering,Female,Rural,6.8,100.0,71.4,8.1,Good,80.2,B,1
+STU0799,Business,Male,Suburban,9.6,88.0,48.5,4.2,Excellent,62.1,D,1
+STU0800,Mathematics,Male,Rural,6.4,69.0,56.400000000000006,7.7,Good,67.9,D,1
+STU0801,Economics,Female,Urban,5.4,90.1,75.85,8.9,Good,67.9,D,1
+STU0802,Biology,Male,Rural,3.1,74.4,53.1,8.2,Average,56.0,F,0
+STU0803,Mathematics,Female,Suburban,6.8,93.1,91.85,5.2,Good,76.0,C,1
+STU0804,Chemistry,Male,Urban,8.3,100.0,88.5,9.7,Excellent,84.0,B,1
+STU0805,Business,Male,Urban,1.7,73.2,53.1,8.1,Poor,52.0,F,0
+STU0806,Physics,Male,Suburban,2.9,88.39999999999999,92.29999999999998,8.0,Poor,63.6,D,1
+STU0807,Engineering,Male,Suburban,5.6,76.3,52.949999999999996,8.9,Good,69.6,D,1
+STU0808,Mathematics,Male,Rural,6.6,87.8,65.1,4.0,Good,67.2,D,1
+STU0809,Biology,Female,Urban,2.9,95.8,56.199999999999996,7.3,Poor,56.2,F,0
+STU0810,Physics,Male,Suburban,7.0,76.5,68.55,8.4,Good,65.8,D,1
+STU0811,Engineering,Male,Urban,5.0,100.0,52.5,8.6,Good,67.0,D,1
+STU0812,Business,Male,Suburban,4.7,92.10000000000001,80.15,5.9,Average,63.6,D,1
+STU0813,Business,Female,Rural,5.5,67.4,70.2,7.4,Good,58.6,F,0
+STU0814,Economics,Male,Urban,6.3,98.19999999999999,82.1,7.2,Good,68.2,D,1
+STU0815,Computer Science,Female,Urban,3.2,74.30000000000001,82.45,9.2,Average,66.4,D,1
+STU0816,Engineering,Male,Suburban,4.5,84.5,56.15,8.8,Average,61.7,D,1
+STU0817,Business,Male,Rural,6.3,100.0,64.3,6.4,Good,62.4,D,1
+STU0818,Engineering,Female,Rural,5.5,92.5,70.55,5.7,Good,73.0,C,1
+STU0819,Economics,Male,Suburban,6.8,95.8,61.699999999999996,9.0,Good,71.3,C,1
+STU0820,Mathematics,Female,Urban,7.3,90.89999999999999,74.15,7.8,Good,68.9,D,1
+STU0821,Biology,Male,Urban,3.3,81.89999999999999,36.15,8.3,Average,52.7,F,0
+STU0822,Chemistry,Female,Suburban,1.9,93.8,69.4,6.7,Poor,56.8,F,0
+STU0823,Computer Science,Female,Rural,3.7,79.5,88.55,4.0,Average,66.7,D,1
+STU0824,Economics,Male,Urban,7.6,93.60000000000001,56.2,5.4,Good,61.8,D,1
+STU0825,Business,Male,Suburban,8.4,82.3,51.35,8.7,Excellent,69.0,D,1
+STU0826,Economics,Male,Urban,5.7,77.0,69.2,5.5,Good,54.2,F,0
+STU0827,Mathematics,Female,Urban,7.2,100.0,85.5,7.5,Good,76.6,C,1
+STU0828,Engineering,Female,Suburban,8.5,92.0,55.8,7.7,Excellent,72.6,C,1
+STU0829,Chemistry,Male,Rural,9.2,83.30000000000001,63.75,7.6,Excellent,71.4,C,1
+STU0830,Mathematics,Female,Suburban,4.9,75.0,81.8,10.0,Average,67.8,D,1
+STU0831,Economics,Male,Suburban,5.4,76.8,42.699999999999996,7.4,Good,54.4,F,0
+STU0832,Chemistry,Male,Suburban,7.2,94.2,74.6,6.1,Good,70.7,C,1
+STU0833,Mathematics,Male,Urban,2.8,88.89999999999999,85.65,4.7,Poor,65.1,D,1
+STU0834,Business,Male,Rural,8.2,97.1,97.05,5.0,Excellent,69.5,D,1
+STU0835,Business,Female,Rural,2.3,78.1,74.05,9.7,Poor,60.8,D,1
+STU0836,Economics,Male,Suburban,6.4,85.39999999999999,54.8,8.8,Good,60.6,D,1
+STU0837,Business,Male,Rural,3.1,96.2,71.30000000000001,9.4,Average,63.9,D,1
+STU0838,Mathematics,Male,Suburban,6.4,86.39999999999999,62.9,6.5,Good,63.6,D,1
+STU0839,Mathematics,Male,Urban,5.9,87.6,62.4,6.8,Good,62.6,D,1
+STU0840,Business,Male,Rural,5.2,64.10000000000001,66.45000000000002,5.5,Good,55.3,F,0
+STU0841,Mathematics,Female,Suburban,2.7,63.49999999999999,32.349999999999994,5.0,Poor,51.9,F,0
+STU0842,Engineering,Male,Suburban,3.6,97.2,68.2,7.3,Average,67.2,D,1
+STU0843,Biology,Female,Rural,5.8,87.89999999999999,70.25,5.2,Good,63.0,D,1
+STU0844,Computer Science,Female,Urban,7.9,100.0,52.3,5.5,Good,73.3,C,1
+STU0845,Mathematics,Male,Urban,4.4,74.2,72.19999999999999,5.9,Average,62.8,D,1
+STU0846,Engineering,Female,Rural,9.3,100.0,80.7,8.5,Excellent,87.4,B,1
+STU0847,Business,Female,Suburban,7.2,83.80000000000001,57.2,7.1,Good,65.1,D,1
+STU0848,Economics,Male,Urban,6.7,89.80000000000001,48.7,5.8,Good,57.5,F,0
+STU0849,Mathematics,Female,Urban,4.9,84.0,99.1,4.9,Average,68.2,D,1
+STU0850,Biology,Male,Urban,6.0,100.0,100.0,6.4,Good,77.8,C,1
+STU0851,Chemistry,Female,Urban,6.0,92.7,76.75,6.9,Good,67.0,D,1
+STU0852,Chemistry,Female,Suburban,5.9,61.5,68.45,7.2,Good,64.2,D,1
+STU0853,Engineering,Male,Urban,4.6,99.2,67.0,6.4,Average,65.8,D,1
+STU0854,Economics,Female,Suburban,9.0,84.7,61.550000000000004,6.8,Excellent,68.9,D,1
+STU0855,Engineering,Male,Suburban,6.7,90.5,53.35,6.2,Good,64.3,D,1
+STU0856,Business,Female,Rural,3.8,81.8,74.80000000000001,7.6,Average,64.3,D,1
+STU0857,Computer Science,Male,Urban,1.4,88.39999999999999,75.5,9.1,Poor,64.3,D,1
+STU0858,Business,Male,Rural,5.9,97.8,83.4,9.0,Good,74.7,C,1
+STU0859,Computer Science,Male,Urban,6.0,86.0,100.0,8.3,Good,82.4,B,1
+STU0860,Physics,Male,Urban,6.1,74.4,45.400000000000006,7.4,Good,55.9,F,0
+STU0861,Computer Science,Female,Rural,5.3,79.5,69.35,9.4,Good,67.7,D,1
+STU0862,Biology,Female,Rural,6.4,76.39999999999999,63.99999999999999,5.8,Good,60.5,D,1
+STU0863,Engineering,Male,Urban,4.2,79.30000000000001,59.95,5.1,Average,59.2,F,0
+STU0864,Economics,Male,Suburban,4.7,78.80000000000001,30.0,10.0,Average,54.5,F,0
+STU0865,Biology,Female,Urban,7.2,85.60000000000001,70.6,5.2,Good,69.0,D,1
+STU0866,Chemistry,Male,Suburban,8.4,100.0,79.9,8.5,Excellent,74.3,C,1
+STU0867,Computer Science,Male,Rural,5.4,72.39999999999999,57.49999999999999,7.2,Good,67.6,D,1
+STU0868,Physics,Male,Rural,4.1,81.0,66.6,6.9,Average,58.9,F,0
+STU0869,Physics,Female,Rural,5.1,74.60000000000001,54.00000000000001,5.1,Good,57.1,F,0
+STU0870,Computer Science,Male,Suburban,7.0,67.9,78.75,9.1,Good,77.2,C,1
+STU0871,Mathematics,Male,Urban,4.4,57.8,50.99999999999999,6.9,Average,53.0,F,0
+STU0872,Chemistry,Female,Suburban,3.0,75.8,88.4,8.0,Poor,66.9,D,1
+STU0873,Biology,Female,Suburban,3.2,65.4,55.3,6.7,Average,49.5,F,0
+STU0874,Chemistry,Female,Rural,6.0,81.6,76.0,9.9,Good,65.3,D,1
+STU0875,Biology,Female,Suburban,6.6,87.7,68.65,6.5,Good,67.7,D,1
+STU0876,Economics,Male,Suburban,7.4,83.5,69.95,7.1,Good,70.1,C,1
+STU0877,Biology,Female,Suburban,4.0,69.3,66.94999999999999,6.9,Average,58.8,F,0
+STU0878,Chemistry,Male,Urban,6.0,81.7,86.65,5.7,Good,67.4,D,1
+STU0879,Physics,Male,Rural,8.4,74.3,71.15,7.7,Excellent,69.4,D,1
+STU0880,Biology,Male,Rural,3.4,86.0,89.7,4.0,Average,56.4,F,0
+STU0881,Economics,Female,Suburban,6.0,62.1,44.05,9.4,Good,59.6,F,0
+STU0882,Business,Female,Rural,3.8,70.89999999999999,59.949999999999996,10.0,Average,53.3,F,0
+STU0883,Physics,Female,Rural,1.3,67.1,83.55,9.8,Poor,62.1,D,1
+STU0884,Economics,Female,Rural,4.8,72.19999999999999,93.6,9.4,Average,63.2,D,1
+STU0885,Mathematics,Male,Suburban,6.4,79.7,66.65,6.8,Good,62.5,D,1
+STU0886,Mathematics,Female,Rural,5.7,100.0,90.7,5.4,Good,76.1,C,1
+STU0887,Mathematics,Female,Rural,7.8,93.69999999999999,84.64999999999999,9.2,Good,74.0,C,1
+STU0888,Biology,Male,Rural,2.8,80.19999999999999,59.599999999999994,4.6,Poor,57.1,F,0
+STU0889,Business,Female,Suburban,5.7,100.0,49.9,7.0,Good,60.3,D,1
+STU0890,Chemistry,Female,Urban,6.3,88.8,70.19999999999999,5.1,Good,65.0,D,1
+STU0891,Engineering,Female,Urban,5.5,78.4,33.900000000000006,8.8,Good,61.1,D,1
+STU0892,Business,Female,Suburban,6.9,89.3,75.55000000000001,8.6,Good,64.8,D,1
+STU0893,Mathematics,Male,Urban,5.4,94.8,70.4,9.0,Good,69.3,D,1
+STU0894,Economics,Male,Suburban,5.6,88.10000000000001,52.45,7.4,Good,63.4,D,1
+STU0895,Mathematics,Male,Suburban,3.3,75.19999999999999,52.89999999999999,5.4,Average,54.2,F,0
+STU0896,Mathematics,Female,Rural,9.2,100.0,100.0,5.2,Excellent,80.1,B,1
+STU0897,Economics,Female,Urban,5.1,72.3,53.25,5.6,Good,56.6,F,0
+STU0898,Mathematics,Male,Suburban,7.5,86.0,86.5,7.9,Good,78.0,C,1
+STU0899,Engineering,Male,Rural,9.6,79.4,86.10000000000001,8.7,Excellent,78.9,C,1
+STU0900,Business,Female,Suburban,3.1,91.3,78.15,6.7,Average,65.5,D,1
+STU0901,Business,Male,Urban,3.4,74.6,94.8,7.0,Average,62.1,D,1
+STU0902,Biology,Male,Suburban,6.6,80.3,55.949999999999996,8.6,Good,66.4,D,1
+STU0903,Physics,Male,Rural,2.3,75.39999999999999,65.69999999999999,7.2,Poor,52.3,F,0
+STU0904,Physics,Male,Rural,4.6,88.2,82.0,8.1,Average,72.2,C,1
+STU0905,Chemistry,Male,Urban,3.0,78.2,84.5,8.3,Average,62.0,D,1
+STU0906,Chemistry,Male,Urban,2.3,83.1,39.349999999999994,7.1,Poor,55.6,F,0
+STU0907,Chemistry,Female,Suburban,8.8,83.1,56.55,8.1,Excellent,71.6,C,1
+STU0908,Biology,Female,Rural,1.9,72.5,72.65,6.0,Poor,59.2,F,0
+STU0909,Biology,Female,Suburban,4.5,91.4,79.5,7.4,Average,68.2,D,1
+STU0910,Mathematics,Female,Urban,4.3,87.3,69.25,7.7,Average,63.0,D,1
+STU0911,Mathematics,Male,Rural,4.0,81.2,53.300000000000004,6.9,Average,55.2,F,0
+STU0912,Mathematics,Male,Suburban,3.4,70.7,66.75,7.3,Average,61.8,D,1
+STU0913,Computer Science,Female,Rural,6.6,83.9,75.55,7.8,Good,71.2,C,1
+STU0914,Computer Science,Male,Rural,5.9,78.5,68.95,7.5,Good,65.8,D,1
+STU0915,Computer Science,Male,Rural,5.0,64.1,61.95,10.0,Good,62.4,D,1
+STU0916,Economics,Female,Urban,4.3,76.3,71.25,7.5,Average,59.1,F,0
+STU0917,Economics,Male,Urban,7.4,77.2,77.1,7.9,Good,68.2,D,1
+STU0918,Computer Science,Female,Suburban,4.7,87.80000000000001,86.80000000000001,8.3,Average,75.3,C,1
+STU0919,Chemistry,Male,Suburban,2.7,88.60000000000001,70.80000000000001,7.1,Poor,64.0,D,1
+STU0920,Engineering,Male,Suburban,5.1,83.7,87.25,6.9,Good,66.5,D,1
+STU0921,Engineering,Female,Urban,2.8,76.69999999999999,68.55,8.8,Poor,63.7,D,1
+STU0922,Chemistry,Male,Suburban,6.2,78.9,96.95,7.4,Good,72.9,C,1
+STU0923,Chemistry,Male,Urban,7.6,88.7,79.85,8.3,Good,73.3,C,1
+STU0924,Physics,Female,Suburban,7.4,100.0,90.6,6.5,Good,73.8,C,1
+STU0925,Computer Science,Male,Urban,3.9,86.1,84.55,6.7,Average,73.0,C,1
+STU0926,Economics,Male,Urban,7.1,100.0,63.8,5.7,Good,69.5,D,1
+STU0927,Engineering,Male,Suburban,4.7,87.5,63.35,9.0,Average,69.1,D,1
+STU0928,Economics,Female,Suburban,5.8,87.0,49.5,5.0,Good,56.6,F,0
+STU0929,Engineering,Male,Urban,5.6,64.9,75.15,6.8,Good,68.3,D,1
+STU0930,Biology,Female,Suburban,11.5,100.0,74.8,6.8,Excellent,85.4,B,1
+STU0931,Engineering,Male,Urban,7.0,100.0,52.9,4.3,Good,72.4,C,1
+STU0932,Mathematics,Female,Suburban,3.8,88.39999999999999,79.19999999999999,8.6,Average,71.7,C,1
+STU0933,Chemistry,Male,Suburban,2.6,57.0,68.9,5.8,Poor,55.5,F,0
+STU0934,Mathematics,Male,Suburban,1.0,78.5,78.65,6.8,Poor,57.5,F,0
+STU0935,Economics,Female,Suburban,4.1,81.60000000000001,62.70000000000001,5.0,Average,57.0,F,0
+STU0936,Economics,Female,Rural,3.6,87.4,76.0,7.3,Average,64.1,D,1
+STU0937,Mathematics,Male,Urban,3.0,79.2,34.4,7.3,Average,56.2,F,0
+STU0938,Computer Science,Male,Urban,7.9,76.1,56.75,7.5,Good,69.6,D,1
+STU0939,Economics,Female,Urban,7.5,85.5,59.85,4.0,Good,62.0,D,1
+STU0940,Biology,Male,Rural,5.2,100.0,81.7,7.0,Good,72.6,C,1
+STU0941,Mathematics,Female,Suburban,5.6,86.10000000000001,58.35,8.2,Good,62.5,D,1
+STU0942,Business,Female,Urban,5.5,86.2,56.0,9.0,Good,57.8,F,0
+STU0943,Biology,Male,Rural,6.3,82.1,83.55,6.3,Good,70.6,C,1
+STU0944,Physics,Female,Rural,3.4,74.2,38.0,7.7,Average,54.4,F,0
+STU0945,Engineering,Female,Rural,1.3,65.3,30.0,6.9,Poor,50.1,F,0
+STU0946,Economics,Female,Rural,4.7,81.10000000000001,52.45,5.2,Average,56.1,F,0
+STU0947,Business,Male,Rural,5.9,81.3,72.85,5.7,Good,66.2,D,1
+STU0948,Computer Science,Male,Rural,5.4,98.8,85.69999999999999,6.4,Good,79.3,C,1
+STU0949,Economics,Female,Urban,5.5,83.6,69.39999999999999,6.5,Good,56.8,F,0
+STU0950,Economics,Female,Urban,4.7,86.5,55.85,5.5,Average,54.6,F,0
+STU0951,Chemistry,Male,Rural,2.2,63.4,40.900000000000006,7.2,Poor,46.1,F,0
+STU0952,Business,Female,Urban,3.2,86.5,71.25,4.0,Average,52.0,F,0
+STU0953,Economics,Female,Urban,6.3,95.69999999999999,60.449999999999996,7.6,Good,67.9,D,1
+STU0954,Economics,Female,Urban,3.3,82.6,49.8,4.3,Average,55.3,F,0
+STU0955,Computer Science,Male,Suburban,4.2,82.2,62.6,5.2,Average,62.9,D,1
+STU0956,Computer Science,Male,Rural,4.2,86.10000000000001,69.85,7.3,Average,72.6,C,1
+STU0957,Chemistry,Male,Rural,3.7,94.10000000000001,56.95,7.7,Average,63.1,D,1
+STU0958,Biology,Female,Urban,7.4,94.6,71.8,6.2,Good,72.1,C,1
+STU0959,Economics,Female,Rural,7.1,75.0,50.4,6.4,Good,61.1,D,1
+STU0960,Economics,Female,Rural,7.5,93.8,59.9,6.5,Good,64.5,D,1
+STU0961,Engineering,Male,Urban,3.8,75.5,79.95,4.9,Average,61.1,D,1
+STU0962,Chemistry,Female,Rural,8.2,99.69999999999999,93.75,6.3,Excellent,73.2,C,1
+STU0963,Mathematics,Female,Urban,4.7,70.10000000000001,54.650000000000006,7.7,Average,63.3,D,1
+STU0964,Business,Male,Suburban,7.6,79.10000000000001,61.550000000000004,6.8,Good,64.9,D,1
+STU0965,Physics,Male,Suburban,2.2,85.30000000000001,59.25000000000001,6.7,Poor,54.5,F,0
+STU0966,Physics,Female,Urban,4.1,75.3,65.05000000000001,6.7,Average,62.6,D,1
+STU0967,Computer Science,Male,Suburban,4.3,76.3,70.44999999999999,9.5,Average,68.0,D,1
+STU0968,Mathematics,Female,Urban,5.3,95.6,54.4,7.2,Good,66.1,D,1
+STU0969,Computer Science,Female,Rural,2.8,65.8,49.3,8.8,Poor,58.5,F,0
+STU0970,Mathematics,Male,Rural,6.9,91.2,50.1,6.7,Good,69.7,D,1
+STU0971,Engineering,Female,Rural,5.6,88.0,43.8,5.7,Good,63.2,D,1
+STU0972,Biology,Female,Suburban,4.9,90.2,39.7,6.8,Average,62.3,D,1
+STU0973,Physics,Female,Suburban,5.3,94.1,84.95,7.9,Good,75.9,C,1
+STU0974,Chemistry,Female,Urban,3.4,62.7,52.949999999999996,8.5,Average,51.0,F,0
+STU0975,Chemistry,Female,Rural,7.8,97.69999999999999,82.75,7.6,Good,77.3,C,1
+STU0976,Physics,Male,Urban,3.9,81.5,93.25,5.6,Average,66.7,D,1
+STU0977,Chemistry,Female,Rural,8.2,88.19999999999999,91.5,4.9,Excellent,69.3,D,1
+STU0978,Mathematics,Female,Rural,6.2,80.0,46.3,7.3,Good,59.0,F,0
+STU0979,Biology,Female,Rural,7.0,80.6,45.3,6.9,Good,61.6,D,1
+STU0980,Business,Female,Suburban,4.8,90.1,86.75,6.9,Average,69.1,D,1
+STU0981,Engineering,Male,Suburban,8.7,94.6,69.6,4.6,Excellent,69.9,D,1
+STU0982,Computer Science,Male,Suburban,4.5,80.6,82.2,7.7,Average,72.8,C,1
+STU0983,Mathematics,Female,Rural,2.6,81.9,78.55,9.3,Poor,62.4,D,1
+STU0984,Computer Science,Female,Urban,6.8,96.19999999999999,76.5,7.6,Good,79.0,C,1
+STU0985,Computer Science,Female,Suburban,7.5,76.7,60.65,5.8,Good,65.1,D,1
+STU0986,Physics,Female,Urban,5.8,98.89999999999999,67.94999999999999,4.0,Good,65.9,D,1
+STU0987,Chemistry,Male,Suburban,4.2,92.5,81.85,7.6,Average,65.8,D,1
+STU0988,Biology,Male,Urban,4.4,71.0,70.7,5.7,Average,60.5,D,1
+STU0989,Physics,Female,Urban,9.4,99.5,68.55,6.1,Excellent,79.1,C,1
+STU0990,Biology,Male,Rural,4.8,82.19999999999999,85.39999999999999,7.3,Average,70.1,C,1
+STU0991,Chemistry,Female,Urban,3.5,97.0,76.7,8.2,Average,71.0,C,1
+STU0992,Engineering,Male,Urban,3.8,86.19999999999999,75.3,4.2,Average,65.5,D,1
+STU0993,Engineering,Female,Urban,9.0,100.0,71.5,5.3,Excellent,77.4,C,1
+STU0994,Chemistry,Male,Urban,5.7,87.30000000000001,76.45,7.3,Good,68.2,D,1
+STU0995,Chemistry,Male,Suburban,6.0,100.0,86.0,5.4,Good,70.7,C,1
+STU0996,Mathematics,Male,Urban,7.7,100.0,100.0,5.3,Good,85.9,B,1
+STU0997,Computer Science,Female,Suburban,5.5,65.2,68.4,6.2,Good,67.7,D,1
+STU0998,Biology,Male,Rural,8.8,84.9,44.650000000000006,6.3,Excellent,62.7,D,1
+STU0999,Physics,Male,Rural,1.0,84.5,38.75,7.0,Poor,46.9,F,0
+STU1000,Mathematics,Female,Rural,0.8,73.39999999999999,88.9,7.5,Poor,60.5,D,1
