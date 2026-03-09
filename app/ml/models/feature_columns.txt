@@ -1,0 +1,9 @@
+passed
+hours_studied
+attendance
+previous_marks
+sleep_hours
+department_encoded
+gender_encoded
+background_encoded
+study_habit_encoded
