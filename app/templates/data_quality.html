@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}Data Quality - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-chart-line"></i>
+        <h1>Data Quality Dashboard</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.students_list') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+</div>
+
+<!-- Summary Stats -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <i class="fas fa-database"></i>
+        </div>
+        <div class="stat-card-label">Total Records</div>
+        <div class="stat-card-value">{{ total_students }}</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <i class="fas fa-check-circle" style="color: var(--success-500);"></i>
+        </div>
+        <div class="stat-card-label">Complete Records</div>
+        <div class="stat-card-value">{{ complete_records }}</div>
+        <div class="stat-card-trend">{{ "%.1f"|format(complete_percent) }}% of total</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <i class="fas fa-exclamation-triangle" style="color: var(--warning-500);"></i>
+        </div>
+        <div class="stat-card-label">Issues Found</div>
+        <div class="stat-card-value">{{ total_issues }}</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-card-icon">
+            <i class="fas fa-copy" style="color: var(--info-500);"></i>
+        </div>
+        <div class="stat-card-label">Potential Duplicates</div>
+        <div class="stat-card-value">{{ duplicate_count }}</div>
+    </div>
+</div>
+
+<!-- Quality Score Gauge -->
+<div class="card" style="margin-bottom: var(--space-6);">
+    <div class="card-header">
+        <h2><i class="fas fa-chart-pie"></i> Overall Data Quality Score</h2>
+    </div>
+    <div class="card-body">
+        <div style="text-align: center; padding: var(--space-4);">
+            <div style="width: 200px; height: 200px; margin: 0 auto; position: relative;">
+                <svg viewBox="0 0 100 100" style="transform: rotate(-90deg); width: 100%; height: 100%;">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neutral-200)" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="45" fill="none" 
+                            stroke="{% if quality_score >= 80 %}var(--success-500){% elif quality_score >= 60 %}var(--warning-500){% else %}var(--danger-500){% endif %}" 
+                            stroke-width="10" 
+                            stroke-dasharray="{{ 2 * 3.14159 * 45 }}" 
+                            stroke-dashoffset="{{ 2 * 3.14159 * 45 * (1 - quality_score/100) }}"
+                            stroke-linecap="round"/>
+                </svg>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 700;">{{ quality_score }}</div>
+                    <div style="color: var(--text-muted);">out of 100</div>
+                </div>
+            </div>
+            <p style="margin-top: var(--space-4); color: var(--text-secondary);">
+                Overall data quality score based on completeness, validity, and uniqueness
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+    <!-- Data Issues -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-exclamation-circle"></i> Data Issues</h2>
+            <span class="badge badge-danger">{{ issues|length }} issues</span>
+        </div>
+        <div class="card-body">
+            {% if issues %}
+            <div style="max-height: 400px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Field</th>
+                            <th>Issue</th>
+                            <th>Severity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for issue in issues %}
+                        <tr>
+                            <td>
+                                <a href="{{ url_for('main.student_profile', student_id=issue.student.id) }}">
+                                    {{ issue.student.full_name }}
+                                </a>
+                            </td>
+                            <td>{{ issue.field }}</td>
+                            <td>{{ issue.issue }}</td>
+                            <td>
+                                <span class="badge badge-{{ 'danger' if issue.severity == 'error' else 'warning' }}">
+                                    {{ issue.severity }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('main.edit_student_form', student_id=issue.student.id) }}" class="btn btn-sm btn-outline">
+                                    Fix
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="text-align: center; color: var(--success-500); padding: var(--space-8);">
+                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: var(--space-4);"></i><br>
+                No data issues found! All records are valid.
+            </p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Potential Duplicates -->
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-copy"></i> Potential Duplicates</h2>
+            <span class="badge badge-warning">{{ duplicates|length }} groups</span>
+        </div>
+        <div class="card-body">
+            {% if duplicates %}
+            <div style="max-height: 400px; overflow-y: auto;">
+                {% for group in duplicates %}
+                <div style="background: var(--neutral-100); padding: var(--space-4); border-radius: var(--radius-md); margin-bottom: var(--space-4);">
+                    <h4>Possible Duplicate Group</h4>
+                    <table style="width: 100%; margin-top: var(--space-2);">
+                        {% for student in group %}
+                        <tr>
+                            <td style="padding: var(--space-2);">
+                                <a href="{{ url_for('main.student_profile', student_id=student.id) }}">
+                                    {{ student.full_name }}
+                                </a>
+                            </td>
+                            <td style="padding: var(--space-2);">{{ student.email }}</td>
+                            <td style="padding: var(--space-2);">
+                                <span class="badge badge-primary">{{ student.student_id or 'No ID' }}</span>
+                            </td>
+                            <td style="padding: var(--space-2);">
+                                <a href="{{ url_for('main.merge_students', id1=group[0].id, id2=student.id) }}" class="btn btn-sm btn-outline" onclick="return confirm('Merge these students?')">
+                                    Merge
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                    <div style="display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-2);">
+                        <button class="btn btn-sm btn-outline" onclick="keepBoth({{ group[0].id }}, {{ group[1].id }})">
+                            Not Duplicates
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="text-align: center; color: var(--success-500); padding: var(--space-8);">
+                <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: var(--space-4);"></i><br>
+                No duplicate records found!
+            </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Missing Data Report -->
+<div class="card" style="margin-top: var(--space-6);">
+    <div class="card-header">
+        <h2><i class="fas fa-table"></i> Missing Data Report</h2>
+        <a href="{{ url_for('main.export_quality_report') }}" class="btn btn-sm btn-secondary">
+            <i class="fas fa-download"></i> Export Report
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Completion %</th>
+                        <th>Missing Count</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for field in missing_data %}
+                    <tr>
+                        <td><strong>{{ field.name }}</strong></td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                <div style="width: 100px; height: 8px; background: var(--neutral-200); border-radius: var(--radius-sm);">
+                                    <div style="width: {{ field.percent }}%; height: 100%; background: {% if field.percent >= 90 %}var(--success-500){% elif field.percent >= 70 %}var(--warning-500){% else %}var(--danger-500){% endif %}; border-radius: var(--radius-sm);"></div>
+                                </div>
+                                <span>{{ field.percent }}%</span>
+                            </div>
+                        </td>
+                        <td>{{ field.missing }}</td>
+                        <td>
+                            <span class="badge badge-{{ 'success' if field.percent >= 90 else 'warning' if field.percent >= 70 else 'danger' }}">
+                                {{ 'Good' if field.percent >= 90 else 'Fair' if field.percent >= 70 else 'Poor' }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('main.bulk_update_missing', field=field.name) }}" class="btn btn-sm btn-outline">
+                                Fill Missing
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Validation Rules -->
+<div class="card" style="margin-top: var(--space-6);">
+    <div class="card-header">
+        <h2><i class="fas fa-ruler"></i> Validation Rules</h2>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4);">
+            <div style="padding: var(--space-4); border: var(--border-light); border-radius: var(--radius-md);">
+                <h4><i class="fas fa-user"></i> Personal Information</h4>
+                <ul style="margin-top: var(--space-2);">
+                    <li>First name, last name are required</li>
+                    <li>Email must be valid format</li>
+                    <li>Phone should contain numbers</li>
+                    <li>Age should be between 15-100 years</li>
+                </ul>
+            </div>
+            
+            <div style="padding: var(--space-4); border: var(--border-light); border-radius: var(--radius-md);">
+                <h4><i class="fas fa-graduation-cap"></i> Academic Information</h4>
+                <ul style="margin-top: var(--space-2);">
+                    <li>Attendance must be 0-100%</li>
+                    <li>CGPA must be 0-10</li>
+                    <li>Grade must be A, A-, B+, B, B-, C+, C, D, F</li>
+                    <li>Enrollment year between 2000-2030</li>
+                </ul>
+            </div>
+            
+            <div style="padding: var(--space-4); border: var(--border-light); border-radius: var(--radius-md);">
+                <h4><i class="fas fa-link"></i> Uniqueness Rules</h4>
+                <ul style="margin-top: var(--space-2);">
+                    <li>Email must be unique</li>
+                    <li>Student ID should be unique</li>
+                    <li>Check for duplicate names</li>
+                    <li>Prevent duplicate records</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function keepBoth(id1, id2) {
+    if (confirm('Mark these as not duplicates?')) {
+        window.location.href = `/students/not-duplicate?id1=${id1}&id2=${id2}`;
+    }
+}
+</script>
+{% endblock %}

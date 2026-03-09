@@ -43,6 +43,25 @@
                             </a>
                         </li>
                         <li>
+                            <a href="{{ url_for('main.advanced_search') }}" class="nav-link {% if request.endpoint == 'main.advanced_search' %}active{% endif %}">
+                                <i class="fas fa-search-plus"></i>
+                                <span>Advanced Search</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('main.bulk_operations') }}" class="nav-link {% if request.endpoint == 'main.bulk_operations' %}active{% endif %}">
+                                <i class="fas fa-tasks"></i>
+                                <span>Bulk Ops</span>
+
+                            </a>
+                         <li>
+                            <a href="{{ url_for('main.data_quality') }}" class="nav-link {% if request.endpoint == 'main.data_quality' %}active{% endif %}">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Data Quality</span>
+                            </a>
+                        </li>
+                        </li>
+                        <li>
                             <a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}">
                                 <i class="fas fa-info-circle"></i>
                                 <span>About</span>

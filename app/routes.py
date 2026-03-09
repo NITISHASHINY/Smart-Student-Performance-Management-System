@@ -1,5 +1,6 @@
 import csv
 import json
+from collections import defaultdict
 from flask import make_response
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from app import db
@@ -917,3 +918,222 @@ def export_enhanced():
     else:
         flash('Export format not supported', 'error')
         return redirect(url_for('main.bulk_operations'))
+# Data Quality Dashboard
+@main.route('/data-quality')
+def data_quality():
+    students = Student.query.all()
+    total_students = len(students)
+    
+    # Collect all issues
+    all_issues = []
+    complete_count = 0
+    total_issues_count = 0
+    
+    for student in students:
+        issues = student.validate()
+        if not issues:
+            complete_count += 1
+        else:
+            total_issues_count += len(issues)
+            for issue in issues:
+                all_issues.append({
+                    'student': student,
+                    'field': issue['field'],
+                    'issue': issue['issue'],
+                    'severity': issue['severity']
+                })
+    
+    # Find potential duplicates
+    duplicate_groups = []
+    email_seen = {}
+    name_groups = defaultdict(list)
+    
+    for student in students:
+        # Group by email similarity
+        if student.email:
+            email_key = student.email.lower()
+            if email_key in email_seen:
+                # Found duplicate by email
+                duplicate_groups.append([email_seen[email_key], student])
+            else:
+                email_seen[email_key] = student
+        
+        # Group by name similarity
+        if student.first_name and student.last_name:
+            name_key = f"{student.first_name.lower()}_{student.last_name.lower()}"
+            name_groups[name_key].append(student)
+    
+    # Add name-based duplicate groups
+    for group in name_groups.values():
+        if len(group) > 1:
+            duplicate_groups.append(group)
+    
+    # Calculate completeness per field
+    fields_to_check = [
+        'first_name', 'last_name', 'email', 'phone', 'grade', 
+        'department', 'enrollment_year', 'date_of_birth', 'gender',
+        'blood_group', 'nationality', 'current_address', 'city',
+        'state', 'pincode', 'father_name', 'mother_name',
+        'emergency_contact', 'previous_school', 'cgpa'
+    ]
+    
+    missing_data = []
+    for field in fields_to_check:
+        missing = sum(1 for s in students if not getattr(s, field, None))
+        percent = round(((total_students - missing) / total_students * 100), 1) if total_students > 0 else 0
+        missing_data.append({
+            'name': field.replace('_', ' ').title(),
+            'missing': missing,
+            'percent': percent
+        })
+    
+    # Calculate overall quality score
+    completeness_avg = sum(item['percent'] for item in missing_data) / len(missing_data) if missing_data else 0
+    uniqueness_score = max(0, 100 - (len(duplicate_groups) * 5))
+    validity_score = max(0, 100 - (total_issues_count * 2))
+    
+    quality_score = round((completeness_avg * 0.4) + (uniqueness_score * 0.3) + (validity_score * 0.3), 1)
+    
+    return render_template('data_quality.html',
+                         total_students=total_students,
+                         complete_records=complete_count,
+                         complete_percent=round((complete_count/total_students*100),1) if total_students>0 else 0,
+                         total_issues=total_issues_count,
+                         duplicate_count=len(duplicate_groups),
+                         issues=all_issues[:50],  # Limit to 50 issues
+                         duplicates=duplicate_groups[:10],  # Limit to 10 groups
+                         missing_data=missing_data,
+                         quality_score=quality_score)
+
+# Export Quality Report
+@main.route('/data-quality/export')
+def export_quality_report():
+    students = Student.query.all()
+    
+    import csv
+    from flask import make_response
+    import io
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Write header
+    writer.writerow(['Student ID', 'Name', 'Email', 'Issues', 'Completeness %', 'Status'])
+    
+    for student in students:
+        issues = student.validate()
+        completeness = student.completeness_score()
+        
+        writer.writerow([
+            student.student_id or student.id,
+            student.full_name,
+            student.email,
+            len(issues),
+            completeness,
+            'Active' if student.is_active else 'Inactive'
+        ])
+    
+    response = make_response(output.getvalue())
+    response.headers['Content-Disposition'] = 'attachment; filename=data_quality_report.csv'
+    response.headers['Content-type'] = 'text/csv'
+    
+    return response
+
+# Mark as Not Duplicate
+@main.route('/students/not-duplicate')
+def not_duplicate():
+    id1 = request.args.get('id1')
+    id2 = request.args.get('id2')
+    
+    # In a real app, you might store this in a separate table
+    flash(f'Marked students {id1} and {id2} as not duplicates', 'success')
+    return redirect(url_for('main.data_quality'))
+
+# Merge Students
+@main.route('/students/merge')
+def merge_students():
+    id1 = request.args.get('id1')
+    id2 = request.args.get('id2')
+    
+    student1 = Student.query.get_or_404(id1)
+    student2 = Student.query.get_or_404(id2)
+    
+    # Simple merge logic - keep student1, transfer data from student2 if missing
+    if not student1.email and student2.email:
+        student1.email = student2.email
+    if not student1.phone and student2.phone:
+        student1.phone = student2.phone
+    
+    # Delete student2
+    try:
+        db.session.delete(student2)
+        db.session.commit()
+        flash(f'Merged {student2.full_name} into {student1.full_name}', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error merging students: {str(e)}', 'error')
+    
+    return redirect(url_for('main.student_profile', student_id=student1.id))
+# Bulk Update Field
+@main.route('/students/bulk-update-field/<field>', methods=['POST'])
+def bulk_update_field(field):
+    value = request.form.get('value')
+    
+    if not value:
+        flash('Please provide a value', 'error')
+        return redirect(url_for('main.data_quality'))
+    
+    students = Student.query.filter(getattr(Student, field).is_(None)).all()
+    count = len(students)
+    
+    try:
+        for student in students:
+            setattr(student, field, value)
+        db.session.commit()
+        flash(f'Updated {count} students with {field} = {value}', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error updating students: {str(e)}', 'error')
+    
+    return redirect(url_for('main.data_quality'))
+# Bulk Update Missing Field Page
+@main.route('/students/bulk-update-missing/<field>')
+def bulk_update_missing(field):
+    # Convert display name to actual field name
+    field_map = {
+        'Previous School': 'previous_school',
+        'First Name': 'first_name',
+        'Last Name': 'last_name',
+        'Date Of Birth': 'date_of_birth',
+        'Blood Group': 'blood_group',
+        'Emergency Contact': 'emergency_contact',
+        'Father Name': 'father_name',
+        'Mother Name': 'mother_name',
+        'Enrollment Year': 'enrollment_year',
+        'Current Address': 'current_address',
+        'Permanent Address': 'permanent_address'
+    }
+    
+    # Use mapped field if available, otherwise convert
+    if field in field_map:
+        actual_field = field_map[field]
+    else:
+        actual_field = field.lower().replace(' ', '_')
+    
+    try:
+        students = Student.query.filter(getattr(Student, actual_field).is_(None)).all()
+    except AttributeError:
+        # Fallback to original field name
+        students = Student.query.filter(getattr(Student, field, None).is_(None)).all()
+    
+    count = len(students)
+    
+    if count == 0:
+        flash(f'No students missing {field}', 'info')
+        return redirect(url_for('main.data_quality'))
+    
+    return render_template('bulk_update_missing.html',
+                         field=actual_field,
+                         display_field=field,
+                         students=students,
+                         count=count)

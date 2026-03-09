@@ -49,11 +49,11 @@ class Student(db.Model):
     
     # Document Tracking
     has_documents = db.Column(db.Boolean, default=False)
-    documents_submitted = db.Column(db.Text)  # JSON field for document list
+    documents_submitted = db.Column(db.Text)
     
     # Status Fields
     is_active = db.Column(db.Boolean, default=True)
-    status = db.Column(db.String(20), default='active')  # active, graduated, dropped, etc.
+    status = db.Column(db.String(20), default='active')
     
     # Timestamps
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -61,14 +61,12 @@ class Student(db.Model):
 
     @property
     def full_name(self):
-        """Returns the full name of the student"""
         if self.middle_name:
             return f"{self.first_name} {self.middle_name} {self.last_name}"
         return f"{self.first_name} {self.last_name}"
 
     @property
     def age(self):
-        """Calculates age from date of birth"""
         if self.date_of_birth:
             today = datetime.today()
             return today.year - self.date_of_birth.year - (
@@ -78,7 +76,6 @@ class Student(db.Model):
 
     @property
     def attendance_status(self):
-        """Returns attendance status category"""
         if self.attendance >= 90:
             return 'excellent'
         elif self.attendance >= 75:
@@ -90,15 +87,106 @@ class Student(db.Model):
 
     @property
     def risk_level(self):
-        """Determines if student is at risk"""
         if self.attendance < 75 or (self.cgpa and self.cgpa < 2.0):
             return 'high'
         elif self.attendance < 85 or (self.cgpa and self.cgpa < 2.5):
             return 'medium'
         return 'low'
 
+    def validate(self):
+        issues = []
+        
+        if not self.first_name:
+            issues.append({"field": "first_name", "issue": "First name is required", "severity": "error"})
+        if not self.last_name:
+            issues.append({"field": "last_name", "issue": "Last name is required", "severity": "error"})
+        if not self.email:
+            issues.append({"field": "email", "issue": "Email is required", "severity": "error"})
+        
+        if self.email and '@' not in self.email:
+            issues.append({"field": "email", "issue": "Invalid email format", "severity": "error"})
+        
+        if self.attendance is not None:
+            if self.attendance < 0 or self.attendance > 100:
+                issues.append({"field": "attendance", "issue": "Attendance must be between 0-100", "severity": "error"})
+            elif self.attendance < 75:
+                issues.append({"field": "attendance", "issue": "Low attendance", "severity": "warning"})
+        
+        if self.cgpa is not None:
+            if self.cgpa < 0 or self.cgpa > 10:
+                issues.append({"field": "cgpa", "issue": "CGPA must be between 0-10", "severity": "error"})
+            elif self.cgpa < 5:
+                issues.append({"field": "cgpa", "issue": "Low CGPA", "severity": "warning"})
+        
+        valid_grades = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F']
+        if self.grade and self.grade not in valid_grades:
+            issues.append({"field": "grade", "issue": f"Invalid grade. Must be one of: {', '.join(valid_grades)}", "severity": "error"})
+        
+        if self.phone and not any(c.isdigit() for c in self.phone):
+            issues.append({"field": "phone", "issue": "Phone should contain numbers", "severity": "warning"})
+        
+        if self.date_of_birth and self.date_of_birth > datetime.now().date():
+            issues.append({"field": "date_of_birth", "issue": "Date of birth cannot be in future", "severity": "error"})
+        
+        if self.date_of_birth:
+            age = self.age
+            if age and age < 15:
+                issues.append({"field": "date_of_birth", "issue": f"Unusual age: {age} years", "severity": "warning"})
+            elif age and age > 100:
+                issues.append({"field": "date_of_birth", "issue": f"Unusual age: {age} years", "severity": "warning"})
+        
+        return issues
+    
+    def is_duplicate(self):
+        from sqlalchemy import or_
+        
+        if self.email:
+            email_dup = Student.query.filter(
+                Student.email == self.email,
+                Student.id != self.id
+            ).first()
+            if email_dup:
+                return {"field": "email", "matches": [email_dup]}
+        
+        if self.first_name and self.last_name:
+            name_matches = Student.query.filter(
+                Student.first_name.ilike(f'%{self.first_name}%'),
+                Student.last_name.ilike(f'%{self.last_name}%'),
+                Student.id != self.id
+            ).limit(5).all()
+            if name_matches:
+                return {"field": "name", "matches": name_matches}
+        
+        return None
+    
+    def completeness_score(self):
+        total_fields = 20
+        filled_fields = 0
+        
+        if self.first_name: filled_fields += 1
+        if self.last_name: filled_fields += 1
+        if self.email: filled_fields += 1
+        if self.phone: filled_fields += 1
+        if self.grade: filled_fields += 1
+        if self.department: filled_fields += 1
+        if self.enrollment_year: filled_fields += 1
+        if self.date_of_birth: filled_fields += 1
+        if self.gender: filled_fields += 1
+        if self.blood_group: filled_fields += 1
+        if self.nationality: filled_fields += 1
+        if self.current_address: filled_fields += 1
+        if self.permanent_address: filled_fields += 1
+        if self.city: filled_fields += 1
+        if self.state: filled_fields += 1
+        if self.pincode: filled_fields += 1
+        if self.father_name: filled_fields += 1
+        if self.mother_name: filled_fields += 1
+        if self.emergency_contact: filled_fields += 1
+        if self.previous_school: filled_fields += 1
+        
+        return round((filled_fields / total_fields) * 100, 1)
+
     def to_dict(self):
-        """Converts student object to dictionary"""
         return {
             'id': self.id,
             'student_id': self.student_id,
@@ -137,18 +225,20 @@ class Student(db.Model):
     def __repr__(self):
         return f'<Student {self.full_name} ({self.student_id})>'
 
+
 class SearchHistory(db.Model):
     __tablename__ = 'search_history'
     
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, default=1)  # For future multi-user support
+    user_id = db.Column(db.Integer, default=1)
     search_query = db.Column(db.String(200))
-    filters = db.Column(db.Text)  # JSON string of filters
+    filters = db.Column(db.Text)
     result_count = db.Column(db.Integer)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     def __repr__(self):
         return f'<Search {self.search_query} ({self.result_count} results)>'
+
 
 class SavedSearch(db.Model):
     __tablename__ = 'saved_searches'
@@ -157,7 +247,7 @@ class SavedSearch(db.Model):
     name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.String(200))
     search_query = db.Column(db.String(200))
-    filters = db.Column(db.Text)  # JSON string of filters
+    filters = db.Column(db.Text)
     user_id = db.Column(db.Integer, default=1)
     is_public = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Update Missing {{ display_field if display_field else field|title }} - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-edit"></i>
+        <h1>Update Missing {{ display_field if display_field else field|title }}</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.data_quality') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Data Quality
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-exclamation-circle"></i> {{ count }} Students Missing {{ display_field if display_field else field|title }}</h2>
+    </div>
+    <!-- Rest of the template remains the same -->
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-exclamation-circle"></i> {{ count }} Students Missing {{ field|title }}</h2>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('main.bulk_update_field', field=field) }}">
+            <div class="form-group">
+                <label class="form-label">Set {{ field|title }} to:</label>
+                {% if field in ['gender', 'blood_group', 'grade', 'department', 'status'] %}
+                <select name="value" class="form-control" required>
+                    <option value="">Select value</option>
+                    {% if field == 'gender' %}
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    {% elif field == 'blood_group' %}
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    {% elif field == 'grade' %}
+                    <option value="A">A</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B">B</option>
+                    <option value="B-">B-</option>
+                    <option value="C+">C+</option>
+                    <option value="C">C</option>
+                    {% elif field == 'status' %}
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    {% else %}
+                    <option value="{{ field }}">{{ field|title }}</option>
+                    {% endif %}
+                </select>
+                {% else %}
+                <input type="text" name="value" class="form-control" placeholder="Enter value" required>
+                {% endif %}
+            </div>
+            
+            <h3 style="margin: var(--space-6) 0 var(--space-4);">Students to Update:</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Current Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.student_id or student.id }}</td>
+                            <td><a href="{{ url_for('main.student_profile', student_id=student.id) }}">{{ student.full_name }}</a></td>
+                            <td>{{ student.email }}</td>
+                            <td><span class="badge badge-warning">Missing</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-2); justify-content: flex-end; margin-top: var(--space-6);">
+                <a href="{{ url_for('main.data_quality') }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update {{ count }} Students</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
