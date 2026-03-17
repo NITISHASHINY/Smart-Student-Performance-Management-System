@@ -43,6 +43,7 @@
         <div class="tabs">
             <div class="tab active" onclick="switchTab('overview', this)">Overview</div>
             <div class="tab" onclick="switchTab('academic', this)">Academic</div>
+            <div class="tab" onclick="switchTab('ml', this)">ML Prediction</div>
             <div class="tab" onclick="switchTab('contact', this)">Contact</div>
             <div class="tab" onclick="switchTab('history', this)">History</div>
         </div>
@@ -116,6 +117,79 @@
             </div>
         </div>
         
+        <!-- ML Prediction Tab -->
+        <div id="ml" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+                    <h3><i class="fas fa-robot" style="color: var(--accent-400);"></i> AI Performance Prediction</h3>
+                    <button id="predictBtn" class="btn btn-primary" onclick="getPrediction({{ student.id }})">
+                        <i class="fas fa-sync-alt"></i> Get Prediction
+                    </button>
+                </div>
+                
+                <!-- Loading Spinner -->
+                <div id="predictionLoading" style="display: none; text-align: center; padding: var(--space-8);">
+                    <div class="spinner"></div>
+                    <p style="margin-top: var(--space-4); color: var(--text-secondary);">Analyzing student data...</p>
+                </div>
+                
+                <!-- Prediction Results -->
+                <div id="predictionResult" style="display: none;">
+                    <div class="grid-2">
+                        <!-- Left Column -->
+                        <div>
+                            <div class="stat-card" style="text-align: center;">
+                                <div class="stat-card-label">Predicted Score</div>
+                                <div class="stat-card-value" id="predictedScore">-</div>
+                                <div class="progress-bar">
+                                    <div id="scoreProgress" style="height: 100%; background: linear-gradient(90deg, var(--danger-500), var(--warning-500), var(--success-500)); width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card" style="text-align: center; margin-top: var(--space-4);">
+                                <div class="stat-card-label">Pass Probability</div>
+                                <div class="stat-card-value" id="passProbability">-</div>
+                                <div class="progress-bar">
+                                    <div id="probabilityProgress" style="height: 100%; background: var(--success-500); width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Column -->
+                        <div>
+                            <div class="stat-card" style="text-align: center;">
+                                <div class="stat-card-label">Risk Level</div>
+                                <div style="margin-top: var(--space-2);">
+                                    <span id="riskBadge" class="badge" style="font-size: 1.2rem; padding: var(--space-2) var(--space-4);">-</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card" style="text-align: center; margin-top: var(--space-4);">
+                                <div class="stat-card-label">Predicted Grade</div>
+                                <div style="margin-top: var(--space-2);">
+                                    <span id="predictedGrade" class="badge" style="font-size: 2rem; padding: var(--space-3) var(--space-6);">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Feature Info -->
+                    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--border);">
+                        <p style="color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: var(--space-2);">
+                            <i class="fas fa-info-circle"></i> 
+                            Prediction based on: attendance, study hours, previous marks, sleep hours, department, and background.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Error Message -->
+                <div id="predictionError" style="display: none; text-align: center; padding: var(--space-4); background: rgba(220, 53, 69, 0.1); border-radius: var(--radius-md); color: var(--danger-500);">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <span id="errorMessage">Failed to get prediction. Please try again.</span>
+                </div>
+            </div>
+        </div>
+        
         <!-- Contact Tab -->
         <div id="contact" class="tab-content">
             <div style="padding: var(--space-4);">
@@ -152,6 +226,146 @@
     </div>
 </div>
 
+<style>
+/* Tab styling */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--neutral-200);
+    margin-bottom: var(--space-6);
+    gap: var(--space-1);
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: var(--space-3) var(--space-5);
+    cursor: pointer;
+    color: var(--neutral-500);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab:hover {
+    color: var(--primary-800);
+}
+
+.tab.active {
+    color: var(--primary-900);
+    border-bottom-color: var(--primary-900);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Card styling */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Stat card for predictions */
+.stat-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+}
+
+.stat-card-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--space-2);
+}
+
+.stat-card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--neutral-900);
+    line-height: 1.2;
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--neutral-200);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: var(--space-2);
+}
+
+.progress-bar div {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+/* Badge styling */
+.badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: rgba(46, 125, 94, 0.2);
+    color: var(--success-500);
+    border: 1px solid var(--success-500);
+}
+
+.badge-warning {
+    background: rgba(183, 110, 60, 0.2);
+    color: var(--warning-500);
+    border: 1px solid var(--warning-500);
+}
+
+.badge-danger {
+    background: rgba(180, 67, 60, 0.2);
+    color: var(--danger-500);
+    border: 1px solid var(--danger-500);
+}
+
+/* Loading spinner */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--neutral-200);
+    border-top-color: var(--primary-900);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Grid layout */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+}
+
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
 <script>
 function switchTab(tabId, element) {
     document.querySelectorAll('.tab-content').forEach(tab => {
@@ -169,5 +383,79 @@ function confirmDelete(id, name) {
         window.location.href = `/student/${id}/delete`;
     }
 }
+
+function getPrediction(studentId) {
+    // Show loading, hide previous results
+    document.getElementById('predictionLoading').style.display = 'block';
+    document.getElementById('predictionResult').style.display = 'none';
+    document.getElementById('predictionError').style.display = 'none';
+    
+    // Call prediction API
+    fetch(`/api/predict/student/${studentId}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('predictionLoading').style.display = 'none';
+            
+            if (data.success) {
+                // Display results
+                document.getElementById('predictionResult').style.display = 'block';
+                
+                const pred = data.prediction;
+                
+                // Set values
+                document.getElementById('predictedScore').textContent = pred.predicted_score;
+                document.getElementById('passProbability').textContent = pred.pass_probability + '%';
+                
+                // Update progress bars
+                document.getElementById('scoreProgress').style.width = pred.predicted_score + '%';
+                document.getElementById('probabilityProgress').style.width = pred.pass_probability + '%';
+                
+                // Set risk badge with color
+                const riskBadge = document.getElementById('riskBadge');
+                riskBadge.textContent = pred.risk_level.toUpperCase();
+                riskBadge.className = 'badge';
+                if (pred.risk_level === 'high') {
+                    riskBadge.classList.add('badge-danger');
+                } else if (pred.risk_level === 'medium') {
+                    riskBadge.classList.add('badge-warning');
+                } else {
+                    riskBadge.classList.add('badge-success');
+                }
+                
+                // Set grade badge
+                const gradeBadge = document.getElementById('predictedGrade');
+                gradeBadge.textContent = pred.grade;
+                gradeBadge.className = 'badge';
+                if (pred.grade === 'A' || pred.grade === 'B') {
+                    gradeBadge.classList.add('badge-success');
+                } else if (pred.grade === 'C') {
+                    gradeBadge.classList.add('badge-warning');
+                } else {
+                    gradeBadge.classList.add('badge-danger');
+                }
+                
+            } else {
+                // Show error
+                document.getElementById('predictionError').style.display = 'block';
+                document.getElementById('errorMessage').textContent = data.error || 'Failed to get prediction';
+            }
+        })
+        .catch(error => {
+            document.getElementById('predictionLoading').style.display = 'none';
+            document.getElementById('predictionError').style.display = 'block';
+            document.getElementById('errorMessage').textContent = 'Network error: ' + error.message;
+        });
+}
+
+// Automatically get prediction when tab is clicked
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        if (this.textContent.trim() === 'ML Prediction') {
+            // Small delay to ensure tab is visible
+            setTimeout(() => getPrediction({{ student.id }}), 100);
+        }
+    });
+});
 </script>
+
 {% endblock %}

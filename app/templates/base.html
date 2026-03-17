@@ -30,6 +30,12 @@
                 </div>
                 
                 <nav class="main-nav">
+                                            <li>
+                            <a href="{{ url_for('main.api_test_page') }}" class="nav-link {% if request.endpoint == 'main.api_test_page' %}active{% endif %}">
+                                <i class="fas fa-code"></i>
+                                <span>API Test</span>
+                            </a>
+                        </li>
                     <ul class="nav-list">
                         <li>
                             <a href="{{ url_for('main.home') }}" class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}">

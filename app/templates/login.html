@@ -1,254 +1,499 @@
 {% extends "base.html" %}
 
-{% block title %}Login - EduTrack Pro{% endblock %}
+{% block title %}Login - Student Performance Predictor{% endblock %}
 
 {% block extra_css %}
 <style>
-    .auth-container {
+    /* Modern Dark Theme Login Page */
+    :root {
+        --dark-bg: #0F172A;
+        --card-bg: #1E293B;
+        --input-bg: #0B1220;
+        --border-color: #334155;
+        --text-primary: #F1F5F9;
+        --text-secondary: #94A3B8;
+        --accent-primary: #06B6D4;
+        --accent-hover: #0891B2;
+        --error: #EF4444;
+        --success: #10B981;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background: var(--dark-bg);
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 2rem;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--text-primary);
+        line-height: 1.5;
     }
-    
-    .auth-card {
-        background: white;
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
+    .login-wrapper {
         width: 100%;
-        max-width: 450px;
-        overflow: hidden;
-        animation: slideUp 0.5s ease;
+        max-width: 420px;
+        padding: 1.5rem;
+        animation: fadeIn 0.5s ease-out;
     }
-    
-    .auth-header {
-        background: linear-gradient(135deg, #667eea, #764ba2);
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-card {
+        background: var(--card-bg);
+        border-radius: 24px;
         padding: 2.5rem 2rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(51, 65, 85, 0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    /* Logo/Title Section */
+    .brand-section {
         text-align: center;
-        position: relative;
+        margin-bottom: 2rem;
     }
-    
-    .auth-header h2 {
+
+    .brand-icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #06B6D4, #0891B2);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.3);
+    }
+
+    .brand-icon i {
+        font-size: 32px;
         color: white;
-        font-size: 2rem;
+    }
+
+    .brand-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: -0.02em;
         margin-bottom: 0.5rem;
+        font-family: 'Poppins', var(--font-sans);
     }
-    
-    .auth-header p {
-        color: rgba(255,255,255,0.9);
-        font-size: 1rem;
+
+    .brand-subtitle {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        font-weight: 400;
     }
-    
-    .auth-body {
-        padding: 2.5rem 2rem;
-    }
-    
-    .form-group {
+
+    /* Flash Messages */
+    .flash-messages {
         margin-bottom: 1.5rem;
-        position: relative;
     }
-    
-    .form-group i {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #999;
+
+    .alert {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.9rem;
+        animation: slideDown 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .alert-error {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.2);
+        color: #FCA5A5;
+    }
+
+    .alert-success {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.2);
+        color: #6EE7B7;
+    }
+
+    .alert i {
         font-size: 1.1rem;
     }
-    
-    .form-group input {
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Form Styles */
+    .login-form {
+        margin-top: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 1rem;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        transition: color 0.2s ease;
+        z-index: 1;
+    }
+
+    .input-wrapper input {
         width: 100%;
-        padding: 12px 15px 12px 45px;
-        border: 2px solid #e0e0e0;
-        border-radius: 10px;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-    }
-    
-    .form-group input:focus {
-        border-color: #667eea;
+        padding: 0.875rem 1rem 0.875rem 2.75rem;
+        background: var(--input-bg);
+        border: 1.5px solid var(--border-color);
+        border-radius: 14px;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        transition: all 0.2s ease;
         outline: none;
-        box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
     }
-    
+
+    .input-wrapper input::placeholder {
+        color: var(--text-secondary);
+        font-weight: 400;
+        opacity: 0.7;
+    }
+
+    .input-wrapper input:hover {
+        border-color: #475569;
+    }
+
+    .input-wrapper input:focus {
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+
+    .input-wrapper input:focus + .input-icon {
+        color: var(--accent-primary);
+    }
+
+    /* Form Options */
     .form-options {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 1.5rem;
+        margin: 1.5rem 0;
     }
-    
+
     .remember-me {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        color: #666;
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    .remember-me input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent-primary);
+        border-radius: 4px;
         cursor: pointer;
     }
-    
-    .forgot-password {
-        color: #667eea;
+
+    .forgot-link {
+        color: var(--accent-primary);
         text-decoration: none;
+        font-size: 0.9rem;
         font-weight: 500;
+        transition: color 0.2s ease;
     }
-    
-    .forgot-password:hover {
+
+    .forgot-link:hover {
+        color: var(--accent-hover);
         text-decoration: underline;
     }
-    
-    .auth-btn {
+
+    /* Login Button */
+    .login-btn {
         width: 100%;
-        padding: 14px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 1rem;
+        background: var(--accent-primary);
         color: white;
         border: none;
-        border-radius: 10px;
-        font-size: 1.1rem;
+        border-radius: 14px;
+        font-size: 1rem;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.3s ease;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        gap: 0.75rem;
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        letter-spacing: 0.3px;
     }
-    
-    .auth-btn:hover {
+
+    .login-btn i {
+        font-size: 1.1rem;
+        transition: transform 0.2s ease;
+    }
+
+    .login-btn:hover {
+        background: var(--accent-hover);
         transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        box-shadow: 0 10px 20px -8px rgba(6, 182, 212, 0.4);
     }
-    
-    .auth-footer {
-        text-align: center;
+
+    .login-btn:hover i {
+        transform: translateX(4px);
+    }
+
+    .login-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Register Link */
+    .register-section {
         margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 2px solid #f0f0f0;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+        text-align: center;
     }
-    
-    .auth-footer p {
-        color: #666;
-        margin-bottom: 0.5rem;
+
+    .register-section p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
     }
-    
-    .auth-footer a {
-        display: inline-block;
-        padding: 10px 20px;
-        background: #f8f9fa;
-        color: #667eea;
-        text-decoration: none;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    
-    .auth-footer a:hover {
-        background: #667eea;
-        color: white;
-        transform: translateY(-2px);
-    }
-    
-    .alert {
-        padding: 12px 15px;
-        border-radius: 8px;
-        margin-bottom: 1.5rem;
-        display: flex;
+
+    .register-btn {
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
-        animation: slideDown 0.3s ease;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        background: transparent;
+        border: 1.5px solid var(--border-color);
+        border-radius: 12px;
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        width: 100%;
     }
-    
-    .alert-error {
-        background: #fee2e2;
-        color: #dc2626;
-        border-left: 4px solid #dc2626;
+
+    .register-btn i {
+        color: var(--accent-primary);
+        transition: transform 0.2s ease;
     }
-    
-    .alert-success {
-        background: #dcfce7;
-        color: #16a34a;
-        border-left: 4px solid #16a34a;
+
+    .register-btn:hover {
+        border-color: var(--accent-primary);
+        background: rgba(6, 182, 212, 0.05);
     }
-    
-    @keyframes slideUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
+
+    .register-btn:hover i {
+        transform: translateX(4px);
+    }
+
+    /* Features List */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .feature {
+        text-align: center;
+    }
+
+    .feature i {
+        font-size: 1.25rem;
+        color: var(--accent-primary);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .feature span {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+        .login-card {
+            padding: 2rem 1.5rem;
         }
-        to {
-            opacity: 1;
-            transform: translateY(0);
+
+        .brand-title {
+            font-size: 1.5rem;
+        }
+
+        .features {
+            gap: 0.5rem;
+        }
+
+        .feature i {
+            font-size: 1.1rem;
+        }
+
+        .feature span {
+            font-size: 0.7rem;
         }
     }
-    
-    @keyframes slideDown {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+
+    /* Loading State */
+    .login-btn.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .login-btn.loading i {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="auth-container">
-    <div class="auth-card">
-        <div class="auth-header">
-            <h2>Welcome Back!</h2>
-            <p>Sign in to continue to EduTrack Pro</p>
+<div class="login-wrapper">
+    <div class="login-card">
+        <!-- Brand Section -->
+        <div class="brand-section">
+            <div class="brand-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1 class="brand-title">Student Performance Predictor</h1>
+            <p class="brand-subtitle">Data-driven academic analytics platform</p>
         </div>
-        
-        <div class="auth-body">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
                     {% for category, message in messages %}
                         <div class="alert alert-{{ category if category != 'message' else 'success' }}">
                             <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
                             {{ message }}
                         </div>
                     {% endfor %}
-                {% endif %}
-            {% endwith %}
-            
-            <form method="POST" action="{{ url_for('main.login') }}">
-                <div class="form-group">
-                    <i class="fas fa-user"></i>
-                    <input type="text" name="username" placeholder="Username" required autofocus>
                 </div>
-                
-                <div class="form-group">
-                    <i class="fas fa-lock"></i>
-                    <input type="password" name="password" placeholder="Password" required>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Login Form -->
+        <form class="login-form" method="POST" action="{{ url_for('main.login') }}" id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
                 </div>
-                
-                <div class="form-options">
-                    <label class="remember-me">
-                        <input type="checkbox" name="remember">
-                        <span>Remember me</span>
-                    </label>
-                    <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
                 </div>
-                
-                <button type="submit" class="auth-btn">
-                    <i class="fas fa-sign-in-alt"></i>
-                    Login
-                </button>
-            </form>
-            
-            <div class="auth-footer">
-                <p>Don't have an account?</p>
-                <a href="{{ url_for('main.register') }}">
-                    <i class="fas fa-user-plus"></i>
-                    Create New Account
-                </a>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn" id="submitBtn">
+                <span>Login to Dashboard</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <!-- Register Section -->
+        <div class="register-section">
+            <p>New to Student Performance Predictor?</p>
+            <a href="{{ url_for('main.register') }}" class="register-btn">
+                <i class="fas fa-user-plus"></i>
+                Create Account
+            </a>
+        </div>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-robot"></i>
+                <span>AI-Powered</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure</span>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Loading Animation Script -->
+<script>
+document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fas fa-circle-notch"></i> Logging in...';
+});
+</script>
 {% endblock %}
