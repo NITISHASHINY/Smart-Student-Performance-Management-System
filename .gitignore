@@ -201,6 +201,54 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Database
+*.db
+*.db-journal
+instance/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# ML Models (these are tracked, but we can keep them)
+# app/ml/models/*.pkl is already tracked - that's fine
+
+# Uploads
+uploads/
+media/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
