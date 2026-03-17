@@ -1,4 +1,3 @@
-passed
 hours_studied
 attendance
 previous_marks

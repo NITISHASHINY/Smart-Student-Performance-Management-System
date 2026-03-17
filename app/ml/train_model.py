@@ -28,6 +28,10 @@ def load_processed_data():
     y_binary_train = pd.read_csv('data/processed/y_binary_train.csv').values.ravel()
     y_binary_test = pd.read_csv('data/processed/y_binary_test.csv').values.ravel()
     
+    # Convert binary targets to integers (0 or 1)
+    y_binary_train = np.round(y_binary_train).astype(int)
+    y_binary_test = np.round(y_binary_test).astype(int)
+    
     print("="*50)
     print("LOADED PROCESSED DATA")
     print("="*50)
@@ -35,6 +39,9 @@ def load_processed_data():
     print(f"✅ X_test shape: {X_test.shape}")
     print(f"✅ y_train shape: {y_train.shape}")
     print(f"✅ y_test shape: {y_test.shape}")
+    print(f"✅ y_binary_train unique values: {np.unique(y_binary_train)}")
+    print(f"✅ y_binary_test unique values: {np.unique(y_binary_test)}")
+    print(f"✅ X_train columns: {X_train.columns.tolist()}")
     
     return X_train, X_test, y_train, y_test, y_binary_train, y_binary_test
 
@@ -79,8 +86,11 @@ def train_classification_models(X_train, y_binary_train):
     print("TRAINING CLASSIFICATION MODELS")
     print("="*50)
     
+    # Ensure y_binary_train is integer type (0 or 1)
+    y_binary_train = y_binary_train.astype(int)
+    
     models = {
-        'Logistic Regression': LogisticRegression(random_state=42),
+        'Logistic Regression': LogisticRegression(random_state=42, max_iter=1000),
         'Random Forest': RandomForestClassifier(n_estimators=100, random_state=42),
         'SVC': SVC(kernel='rbf', probability=True, random_state=42)
     }
@@ -143,18 +153,22 @@ def evaluate_classification_models(models, X_test, y_binary_test):
     print("CLASSIFICATION MODEL EVALUATION")
     print("="*50)
     
+    # Ensure y_binary_test is integer type
+    y_binary_test = y_binary_test.astype(int)
+    
     results = {}
     
     for name, model in models.items():
         # Predict
         y_pred = model.predict(X_test)
+        y_pred = y_pred.astype(int)  # Ensure predictions are integers
         y_prob = model.predict_proba(X_test)[:, 1] if hasattr(model, 'predict_proba') else None
         
         # Metrics
         accuracy = accuracy_score(y_binary_test, y_pred)
-        precision = precision_score(y_binary_test, y_pred)
-        recall = recall_score(y_binary_test, y_pred)
-        f1 = f1_score(y_binary_test, y_pred)
+        precision = precision_score(y_binary_test, y_pred, zero_division=0)
+        recall = recall_score(y_binary_test, y_pred, zero_division=0)
+        f1 = f1_score(y_binary_test, y_pred, zero_division=0)
         
         results[name] = {
             'Accuracy': accuracy,
@@ -212,7 +226,7 @@ def select_best_model(regression_results, classification_results, regression_mod
         }
     }
 
-def save_models(best_models, regression_results, classification_results):
+def save_models(best_models, regression_results, classification_results, feature_columns):
     """Save the trained models and metadata"""
     print("\n" + "="*50)
     print("SAVING MODELS")
@@ -228,21 +242,31 @@ def save_models(best_models, regression_results, classification_results):
     joblib.dump(best_models['classification']['model'], clf_model_path)
     print(f"✅ Saved classification model to {clf_model_path}")
     
+    # Save feature columns
+    with open('app/ml/models/feature_columns.txt', 'w') as f:
+        for col in feature_columns:
+            f.write(col + '\n')
+    print(f"✅ Saved feature columns to app/ml/models/feature_columns.txt")
+    
     # Save model metadata
     metadata = {
         'regression': {
             'model_type': best_models['regression']['name'],
-            'r2_score': best_models['regression']['score'],
-            'all_results': {k: v for k, v in regression_results.items()}
+            'r2_score': float(best_models['regression']['score']),
+            'all_results': {k: {key: float(val) if isinstance(val, (np.float32, np.float64)) else val 
+                               for key, val in v.items()} 
+                           for k, v in regression_results.items()}
         },
         'classification': {
             'model_type': best_models['classification']['name'],
-            'f1_score': best_models['classification']['score'],
-            'all_results': {k: v for k, v in classification_results.items()}
+            'f1_score': float(best_models['classification']['score']),
+            'all_results': {k: {key: float(val) if isinstance(val, (np.float32, np.float64)) else val 
+                               for key, val in v.items()} 
+                           for k, v in classification_results.items()}
         },
         'features': {
-            'n_features': pd.read_csv('data/processed/X_train.csv').shape[1],
-            'feature_columns': pd.read_csv('data/processed/X_train.csv').columns.tolist()
+            'n_features': len(feature_columns),
+            'feature_columns': feature_columns
         }
     }
     
@@ -251,59 +275,68 @@ def save_models(best_models, regression_results, classification_results):
     
     print(f"✅ Saved model metadata to app/ml/models/model_metadata.json")
 
-def test_prediction(model, sample_data=None):
+def test_prediction(model, feature_columns):
     """Test the model with sample data"""
-    if sample_data is None:
-        # Create a sample student
-        sample_data = pd.DataFrame([{
-            'attendance': 85.0,
-            'hours_studied': 5.5,
-            'previous_marks': 72.0,
-            'sleep_hours': 7.0,
-            'department_encoded': 2,
-            'gender_encoded': 0,
-            'background_encoded': 1,
-            'study_habit_encoded': 2
-        }])
     
-    # Make prediction
-    prediction = model.predict(sample_data)[0]
+    # Create sample data with correct feature names in the EXACT order the model expects
+    sample_data = pd.DataFrame([{
+        'hours_studied': 5.5,
+        'attendance': 85.0,
+        'previous_marks': 72.0,
+        'sleep_hours': 7.0,
+        'department_encoded': 2,
+        'gender_encoded': 0,
+        'background_encoded': 1,
+        'study_habit_encoded': 2
+    }])
+    
+    # Ensure columns are in the EXACT order the model expects
+    sample_data = sample_data[feature_columns]
     
     print("\n" + "="*50)
     print("SAMPLE PREDICTION TEST")
     print("="*50)
-    print(f"📊 Sample student features:")
-    for col in sample_data.columns:
-        print(f"   {col}: {sample_data[col].values[0]}")
+    print(f"📊 Sample student features (in correct order):")
+    for i, col in enumerate(sample_data.columns):
+        print(f"   {i+1}. {col}: {sample_data[col].values[0]}")
+    
+    # Make prediction
+    prediction = model.predict(sample_data)[0]
     print(f"\n🎯 Predicted performance score: {prediction:.2f}")
     
     return prediction
 
 def plot_model_comparison(regression_results, classification_results):
     """Visualize model performance comparison"""
-    fig, axes = plt.subplots(1, 2, figsize=(15, 5))
-    
-    # Regression comparison
-    reg_names = list(regression_results.keys())
-    reg_scores = [regression_results[n]['R2'] for n in reg_names]
-    
-    axes[0].barh(reg_names, reg_scores, color='skyblue')
-    axes[0].set_xlabel('R² Score')
-    axes[0].set_title('Regression Model Comparison')
-    axes[0].axvline(x=0.8, color='red', linestyle='--', alpha=0.5)
-    
-    # Classification comparison
-    clf_names = list(classification_results.keys())
-    clf_scores = [classification_results[n]['F1'] for n in clf_names]
-    
-    axes[1].barh(clf_names, clf_scores, color='lightgreen')
-    axes[1].set_xlabel('F1 Score')
-    axes[1].set_title('Classification Model Comparison')
-    axes[1].axvline(x=0.8, color='red', linestyle='--', alpha=0.5)
-    
-    plt.tight_layout()
-    plt.savefig('ml_figures/models/model_comparison.png', dpi=100)
-    plt.show()
+    try:
+        fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+        
+        # Regression comparison
+        reg_names = list(regression_results.keys())
+        reg_scores = [regression_results[n]['R2'] for n in reg_names]
+        
+        axes[0].barh(reg_names, reg_scores, color='skyblue')
+        axes[0].set_xlabel('R² Score')
+        axes[0].set_title('Regression Model Comparison')
+        axes[0].axvline(x=0.8, color='red', linestyle='--', alpha=0.5)
+        axes[0].set_xlim(0, 1)
+        
+        # Classification comparison
+        clf_names = list(classification_results.keys())
+        clf_scores = [classification_results[n]['F1'] for n in clf_names]
+        
+        axes[1].barh(clf_names, clf_scores, color='lightgreen')
+        axes[1].set_xlabel('F1 Score')
+        axes[1].set_title('Classification Model Comparison')
+        axes[1].axvline(x=0.8, color='red', linestyle='--', alpha=0.5)
+        axes[1].set_xlim(0, 1)
+        
+        plt.tight_layout()
+        plt.savefig('ml_figures/models/model_comparison.png', dpi=100)
+        print("\n✅ Saved model comparison plot to ml_figures/models/model_comparison.png")
+        plt.close()
+    except Exception as e:
+        print(f"\n⚠️ Could not create plot: {e}")
 
 def main():
     """Main model training pipeline"""
@@ -312,26 +345,30 @@ def main():
     # 1. Load processed data
     X_train, X_test, y_train, y_test, y_binary_train, y_binary_test = load_processed_data()
     
-    # 2. Train regression models
+    # 2. Get feature columns
+    feature_columns = X_train.columns.tolist()
+    print(f"\n📊 Feature columns for training: {feature_columns}")
+    
+    # 3. Train regression models
     reg_models, reg_cv_results = train_regression_models(X_train, y_train)
     
-    # 3. Train classification models
+    # 4. Train classification models
     clf_models, clf_cv_results = train_classification_models(X_train, y_binary_train)
     
-    # 4. Evaluate on test set
+    # 5. Evaluate on test set
     reg_results = evaluate_regression_models(reg_models, X_test, y_test)
     clf_results = evaluate_classification_models(clf_models, X_test, y_binary_test)
     
-    # 5. Select best models
+    # 6. Select best models
     best_models = select_best_model(reg_results, clf_results, reg_models, clf_models)
     
-    # 6. Save models
-    save_models(best_models, reg_results, clf_results)
+    # 7. Save models with feature columns
+    save_models(best_models, reg_results, clf_results, feature_columns)
     
-    # 7. Test prediction
-    test_prediction(best_models['regression']['model'])
+    # 8. Test prediction
+    test_prediction(best_models['regression']['model'], feature_columns)
     
-    # 8. Plot comparison
+    # 9. Plot comparison
     plot_model_comparison(reg_results, clf_results)
     
     print("\n" + "="*50)
@@ -340,6 +377,7 @@ def main():
     print("\n📁 Generated files:")
     print("   - app/ml/models/regression_model.pkl")
     print("   - app/ml/models/classification_model.pkl")
+    print("   - app/ml/models/feature_columns.txt")
     print("   - app/ml/models/model_metadata.json")
     print("   - ml_figures/models/model_comparison.png")
 

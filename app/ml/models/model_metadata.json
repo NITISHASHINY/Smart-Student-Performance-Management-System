@@ -1,0 +1,65 @@
+{
+  "regression": {
+    "model_type": "Gradient Boosting",
+    "r2_score": 0.7948021387332134,
+    "all_results": {
+      "Linear Regression": {
+        "MSE": 14.177659583238698,
+        "RMSE": 3.7653233039459835,
+        "R2": 0.7537997565516614
+      },
+      "Random Forest": {
+        "MSE": 15.28452664999999,
+        "RMSE": 3.909543023167796,
+        "R2": 0.7345786051548717
+      },
+      "Gradient Boosting": {
+        "MSE": 11.816501005449247,
+        "RMSE": 3.437513782583169,
+        "R2": 0.7948021387332134
+      },
+      "SVR": {
+        "MSE": 16.421594658858645,
+        "RMSE": 4.05235667961973,
+        "R2": 0.714833003354044
+      }
+    }
+  },
+  "classification": {
+    "model_type": "SVC",
+    "f1_score": 0.903010033444816,
+    "all_results": {
+      "Logistic Regression": {
+        "Accuracy": 0.85,
+        "Precision": 0.869281045751634,
+        "Recall": 0.9300699300699301,
+        "F1": 0.8986486486486487
+      },
+      "Random Forest": {
+        "Accuracy": 0.855,
+        "Precision": 0.875,
+        "Recall": 0.9300699300699301,
+        "F1": 0.9016949152542373
+      },
+      "SVC": {
+        "Accuracy": 0.855,
+        "Precision": 0.8653846153846154,
+        "Recall": 0.9440559440559441,
+        "F1": 0.903010033444816
+      }
+    }
+  },
+  "features": {
+    "n_features": 8,
+    "feature_columns": [
+      "hours_studied",
+      "attendance",
+      "previous_marks",
+      "sleep_hours",
+      "department_encoded",
+      "gender_encoded",
+      "background_encoded",
+      "study_habit_encoded"
+    ]
+  }
+}

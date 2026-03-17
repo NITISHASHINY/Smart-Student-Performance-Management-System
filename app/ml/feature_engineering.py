@@ -61,6 +61,11 @@ def select_features(df, target_corr, threshold=0.1):
     if 'performance_score' in numerical_features:
         numerical_features.remove('performance_score')
     
+    # IMPORTANT: Remove 'passed' from numerical features
+    if 'passed' in numerical_features:
+        numerical_features.remove('passed')
+        print("⚠️ Removed 'passed' from numerical features (it's a target variable)")
+    
     # Always include these categorical features
     categorical_features = ['department', 'gender', 'background', 'study_habit']
     
@@ -111,27 +116,35 @@ def encode_categorical(df, categorical_features, save_encoders=True):
     return df_encoded, encoders
 
 def scale_features(df, numerical_features, save_scaler=True):
-    """Scale numerical features using StandardScaler"""
+    """Scale ONLY numerical features using StandardScaler"""
     df_scaled = df.copy()
-    scaler = StandardScaler()
+    
+    # Get ONLY numerical features that were selected
+    # These are the original numerical columns, not the encoded ones
+    features_to_scale = numerical_features.copy()
     
     print("\n" + "="*50)
     print("SCALING NUMERICAL FEATURES")
     print("="*50)
+    print(f"Features to scale: {features_to_scale}")
     
-    # Fit and transform
-    df_scaled[numerical_features] = scaler.fit_transform(df[numerical_features])
+    # Create scaler
+    scaler = StandardScaler()
     
-    print(f"✅ Scaled {len(numerical_features)} features:")
-    for f in numerical_features:
-        print(f"   - {f}")
-    print(f"\n   Mean after scaling: ~0")
-    print(f"   Std after scaling: ~1")
+    # Fit and transform ONLY on numerical features
+    if features_to_scale:
+        df_scaled[features_to_scale] = scaler.fit_transform(df[features_to_scale])
+        print(f"✅ Scaled {len(features_to_scale)} numerical features:")
+        for f in features_to_scale:
+            print(f"   - {f}")
+    else:
+        print("⚠️ No numerical features to scale")
     
     # Save scaler for later use
-    if save_scaler:
+    if save_scaler and features_to_scale:
         joblib.dump(scaler, 'app/ml/models/feature_scaler.pkl')
         print(f"💾 Saved scaler to app/ml/models/feature_scaler.pkl")
+        print(f"   Scaler expects {len(scaler.mean_)} features")
     
     return df_scaled, scaler
 
@@ -146,6 +159,16 @@ def prepare_feature_matrix(df, numerical_features, categorical_features):
     
     # Combine features
     feature_columns = numerical_features + encoded_cats
+    
+    # SAFETY: Remove 'passed' if it somehow got in
+    if 'passed' in feature_columns:
+        feature_columns.remove('passed')
+        print("⚠️ Safety filter removed 'passed' from feature_columns")
+    
+    print(f"\n🔍 DEBUG: numerical_features = {numerical_features}")
+    print(f"🔍 DEBUG: encoded_cats = {encoded_cats}")
+    print(f"🔍 DEBUG: feature_columns = {feature_columns}")
+    
     X = df[feature_columns]
     y = df['performance_score']
     y_binary = df['passed']
@@ -177,8 +200,7 @@ def split_data(X, y, y_binary, test_size=0.2, random_state=42):
     )
     
     print(f"\n✅ Training set: {X_train.shape[0]} samples ({int((1-test_size)*100)}%)")
-    print(f"✅ Test set: {X_test.shape[0]} samples ({int(test_size*100)}%)")
-    
+    print(f"✅ Test set: {X_test.shape[0]} samples ({int(test_size*100)}%)")   
     return X_train, X_test, y_train, y_test, y_binary_train, y_binary_test
 
 def save_processed_data(X_train, X_test, y_train, y_test, y_binary_train, y_binary_test, feature_columns):
@@ -222,31 +244,15 @@ def main():
     # 3. Select features
     numerical_features, categorical_features = select_features(df, target_corr, threshold=0.1)
     
-    # 4. Encode categorical variables
+    # 4. Encode categorical variables FIRST
     df_encoded, encoders = encode_categorical(df, categorical_features)
     
-    # 5. Scale numerical features
+    # 5. Scale numerical features SECOND (using the encoded dataframe)
     df_scaled, scaler = scale_features(df_encoded, numerical_features)
     
     # 6. Create feature matrix
     X, y, y_binary, feature_columns = prepare_feature_matrix(df_scaled, numerical_features, categorical_features)
     
-    # 7. Split data
-    X_train, X_test, y_train, y_test, y_binary_train, y_binary_test = split_data(X, y, y_binary)
-    
-    # 8. Save processed data
-    save_processed_data(X_train, X_test, y_train, y_test, y_binary_train, y_binary_test, feature_columns)
-    
-    print("\n" + "="*50)
-    print("✅ FEATURE ENGINEERING COMPLETE!")
-    print("="*50)
-    print("\n📁 Generated files:")
-    print("   - app/ml/models/categorical_encoders.pkl")
-    print("   - app/ml/models/feature_scaler.pkl")
-    print("   - app/ml/models/feature_columns.txt")
-    print("   - data/processed/X_train.csv, X_test.csv")
-    print("   - data/processed/y_train.csv, y_test.csv")
-    print("   - data/processed/y_binary_train.csv, y_binary_test.csv")
-
+    # ... rest of the function
 if __name__ == "__main__":
     main()

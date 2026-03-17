@@ -1,4 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify, make_response
+from app.ml.model_loader import get_model_loader
+import json
 from flask_login import login_user, logout_user, login_required, current_user
 from app import db, bcrypt
 from app.models import Student, SearchHistory, SavedSearch, User
@@ -6,11 +8,45 @@ from sqlalchemy import or_, and_, func
 from datetime import datetime, date, timedelta
 import csv
 import io
-import json
 from collections import defaultdict
+
 main = Blueprint('main', __name__)
 
 # ==================== PUBLIC ROUTES ====================
+
+@main.route('/login', methods=['GET', 'POST'])
+def login():
+    # If user is already logged in, send to home
+    if current_user.is_authenticated:
+        return redirect(url_for('main.home'))
+    
+    # Otherwise show login page
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        remember = True if request.form.get('remember') else False
+        
+        user = User.query.filter_by(username=username).first()
+        
+        if not user or not bcrypt.check_password_hash(user.password_hash, password):
+            flash('Invalid username or password', 'error')
+            return redirect(url_for('main.login'))
+        
+        if not user.is_active:
+            flash('Your account has been deactivated. Please contact administrator.', 'error')
+            return redirect(url_for('main.login'))
+        
+        user.last_login = datetime.utcnow()
+        db.session.commit()
+        
+        login_user(user, remember=remember)
+        flash(f'Welcome back, {user.full_name}!', 'success')
+        
+        next_page = request.args.get('next')
+        return redirect(next_page) if next_page else redirect(url_for('main.home'))
+    
+    # This is the important line - it should render login.html for GET requests
+    return render_template('login.html')
 
 # Home Page
 @main.route('/')
@@ -41,38 +77,6 @@ def contact():
         return redirect(url_for('main.contact'))
     
     return render_template('contact.html')
-
-# Login Page
-@main.route('/login', methods=['GET', 'POST'])
-def login():
-    if current_user.is_authenticated:
-        return redirect('/')
-    
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        remember = True if request.form.get('remember') else False
-        
-        user = User.query.filter_by(username=username).first()
-        
-        if not user or not bcrypt.check_password_hash(user.password_hash, password):
-            flash('Invalid username or password', 'error')
-            return redirect(url_for('main.login'))
-        
-        if not user.is_active:
-            flash('Your account has been deactivated. Please contact administrator.', 'error')
-            return redirect(url_for('main.login'))
-        
-        user.last_login = datetime.utcnow()
-        db.session.commit()
-        
-        login_user(user, remember=remember)
-        flash(f'Welcome back, {user.full_name}!', 'success')
-        
-        next_page = request.args.get('next')
-        return redirect(next_page) if next_page else redirect('/')
-    
-    return render_template('login.html')
 
 # Register Page
 @main.route('/register', methods=['GET', 'POST'])
@@ -201,6 +205,84 @@ def update_user_role(user_id):
     
     return redirect(url_for('main.admin_dashboard'))
 
+# Toggle User Status (Admin only)
+@main.route('/admin/user/<int:user_id>/toggle')
+@login_required
+def toggle_user_status(user_id):
+    if current_user.role != 'admin':
+        flash('Permission denied', 'error')
+        return redirect(url_for('main.home'))
+    
+    user = User.query.get_or_404(user_id)
+    user.is_active = not user.is_active
+    db.session.commit()
+    
+    status = 'activated' if user.is_active else 'deactivated'
+    flash(f'User {user.username} {status}', 'success')
+    
+    return redirect(url_for('main.admin_dashboard'))
+
+# ==================== SEARCH ROUTES ====================
+
+# Advanced Search
+@main.route('/search/advanced', methods=['GET'])
+@login_required
+def advanced_search():
+    departments = db.session.query(Student.department).distinct().order_by(Student.department).all()
+    grades = db.session.query(Student.grade).distinct().order_by(Student.grade).all()
+    
+    search_history = SearchHistory.query.order_by(SearchHistory.created_at.desc()).limit(10).all()
+    saved_searches = SavedSearch.query.order_by(SavedSearch.created_at.desc()).all()
+    
+    query = Student.query
+    filters_applied = False
+    
+    q = request.args.get('q', '')
+    department = request.args.get('department', '')
+    grade = request.args.get('grade', '')
+    status = request.args.get('status', '')
+    attendance_min = request.args.get('attendance_min', '')
+    attendance_max = request.args.get('attendance_max', '')
+    
+    if q:
+        query = query.filter(
+            or_(
+                Student.first_name.ilike(f'%{q}%'),
+                Student.last_name.ilike(f'%{q}%'),
+                Student.email.ilike(f'%{q}%')
+            )
+        )
+        filters_applied = True
+    
+    if department:
+        query = query.filter_by(department=department)
+        filters_applied = True
+    
+    if grade:
+        query = query.filter_by(grade=grade)
+        filters_applied = True
+    
+    if status:
+        query = query.filter_by(status=status)
+        filters_applied = True
+    
+    if attendance_min:
+        query = query.filter(Student.attendance >= int(attendance_min))
+        filters_applied = True
+    
+    if attendance_max:
+        query = query.filter(Student.attendance <= int(attendance_max))
+        filters_applied = True
+    
+    results = query.all() if filters_applied else []
+    
+    return render_template('advanced_search.html',
+                         departments=[d[0] for d in departments if d[0]],
+                         grades=[g[0] for g in grades if g[0]],
+                         search_history=search_history,
+                         saved_searches=saved_searches,
+                         results=results if filters_applied else None)
+
 # Save search
 @main.route('/search/save', methods=['POST'])
 @login_required
@@ -248,23 +330,6 @@ def delete_saved_search(search_id):
     db.session.commit()
     flash('Saved search deleted', 'success')
     return redirect(url_for('main.advanced_search'))
-
-# Toggle User Status (Admin only)
-@main.route('/admin/user/<int:user_id>/toggle')
-@login_required
-def toggle_user_status(user_id):
-    if current_user.role != 'admin':
-        flash('Permission denied', 'error')
-        return redirect(url_for('main.home'))
-    
-    user = User.query.get_or_404(user_id)
-    user.is_active = not user.is_active
-    db.session.commit()
-    
-    status = 'activated' if user.is_active else 'deactivated'
-    flash(f'User {user.username} {status}', 'success')
-    
-    return redirect(url_for('main.admin_dashboard'))
 
 # ==================== PROTECTED ROUTES ====================
 
@@ -485,66 +550,9 @@ def toggle_student_status(student_id):
     flash(f'Student status updated to {"active" if student.is_active else "inactive"}', 'success')
     return redirect(url_for('main.student_profile', student_id=student.id))
 
-# Advanced Search
-@main.route('/search/advanced', methods=['GET'])
-@login_required
-def advanced_search():
-    departments = db.session.query(Student.department).distinct().order_by(Student.department).all()
-    grades = db.session.query(Student.grade).distinct().order_by(Student.grade).all()
-    
-    search_history = SearchHistory.query.order_by(SearchHistory.created_at.desc()).limit(10).all()
-    saved_searches = SavedSearch.query.order_by(SavedSearch.created_at.desc()).all()
-    
-    query = Student.query
-    filters_applied = False
-    
-    q = request.args.get('q', '')
-    department = request.args.get('department', '')
-    grade = request.args.get('grade', '')
-    status = request.args.get('status', '')
-    attendance_min = request.args.get('attendance_min', '')
-    attendance_max = request.args.get('attendance_max', '')
-    
-    if q:
-        query = query.filter(
-            or_(
-                Student.first_name.ilike(f'%{q}%'),
-                Student.last_name.ilike(f'%{q}%'),
-                Student.email.ilike(f'%{q}%')
-            )
-        )
-        filters_applied = True
-    
-    if department:
-        query = query.filter_by(department=department)
-        filters_applied = True
-    
-    if grade:
-        query = query.filter_by(grade=grade)
-        filters_applied = True
-    
-    if status:
-        query = query.filter_by(status=status)
-        filters_applied = True
-    
-    if attendance_min:
-        query = query.filter(Student.attendance >= int(attendance_min))
-        filters_applied = True
-    
-    if attendance_max:
-        query = query.filter(Student.attendance <= int(attendance_max))
-        filters_applied = True
-    
-    results = query.all() if filters_applied else []
-    
-    return render_template('advanced_search.html',
-                         departments=[d[0] for d in departments if d[0]],
-                         grades=[g[0] for g in grades if g[0]],
-                         search_history=search_history,
-                         saved_searches=saved_searches,
-                         results=results if filters_applied else None)
+# ==================== BULK OPERATIONS ====================
 
-# Bulk Operations
+# Bulk Operations Page
 @main.route('/students/bulk')
 @login_required
 def bulk_operations():
@@ -555,86 +563,6 @@ def bulk_operations():
                          departments=[d[0] for d in departments if d[0]],
                          grades=[g[0] for g in grades if g[0]])
 
-# Data Quality Dashboard
-@main.route('/data-quality')
-@login_required
-def data_quality():
-    students = Student.query.all()
-    total_students = len(students)
-    
-    all_issues = []
-    complete_count = 0
-    total_issues_count = 0
-    
-    for student in students:
-        issues = student.validate()
-        if not issues:
-            complete_count += 1
-        else:
-            total_issues_count += len(issues)
-            for issue in issues:
-                all_issues.append({
-                    'student': student,
-                    'field': issue['field'],
-                    'issue': issue['issue'],
-                    'severity': issue['severity']
-                })
-    
-    duplicate_groups = []
-    email_seen = {}
-    name_groups = defaultdict(list)
-    
-    for student in students:
-        if student.email:
-            email_key = student.email.lower()
-            if email_key in email_seen:
-                duplicate_groups.append([email_seen[email_key], student])
-            else:
-                email_seen[email_key] = student
-        
-        if student.first_name and student.last_name:
-            name_key = f"{student.first_name.lower()}_{student.last_name.lower()}"
-            name_groups[name_key].append(student)
-    
-    for group in name_groups.values():
-        if len(group) > 1:
-            duplicate_groups.append(group)
-    
-    fields_to_check = [
-        'first_name', 'last_name', 'email', 'phone', 'grade', 
-        'department', 'enrollment_year', 'date_of_birth', 'gender',
-        'blood_group', 'nationality', 'current_address', 'city',
-        'state', 'pincode', 'father_name', 'mother_name',
-        'emergency_contact', 'previous_school', 'cgpa'
-    ]
-    
-    missing_data = []
-    for field in fields_to_check:
-        missing = sum(1 for s in students if not getattr(s, field, None))
-        percent = round(((total_students - missing) / total_students * 100), 1) if total_students > 0 else 0
-        missing_data.append({
-            'name': field.replace('_', ' ').title(),
-            'actual_name': field,
-            'missing': missing,
-            'percent': percent
-        })
-    
-    completeness_avg = sum(item['percent'] for item in missing_data) / len(missing_data) if missing_data else 0
-    uniqueness_score = max(0, 100 - (len(duplicate_groups) * 5))
-    validity_score = max(0, 100 - (total_issues_count * 2))
-    
-    quality_score = round((completeness_avg * 0.4) + (uniqueness_score * 0.3) + (validity_score * 0.3), 1)
-    
-    return render_template('data_quality.html',
-                         total_students=total_students,
-                         complete_records=complete_count,
-                         complete_percent=round((complete_count/total_students*100),1) if total_students>0 else 0,
-                         total_issues=total_issues_count,
-                         duplicate_count=len(duplicate_groups),
-                         issues=all_issues[:50],
-                         duplicates=duplicate_groups[:10],
-                         missing_data=missing_data,
-                         quality_score=quality_score)
 # Bulk Update Missing Field Page
 @main.route('/students/bulk-update-missing/<field>')
 @login_required
@@ -748,6 +676,90 @@ def merge_students():
         flash(f'Error merging students: {str(e)}', 'error')
     
     return redirect(url_for('main.student_profile', student_id=student1.id))
+
+# ==================== DATA QUALITY ====================
+
+# Data Quality Dashboard
+@main.route('/data-quality')
+@login_required
+def data_quality():
+    students = Student.query.all()
+    total_students = len(students)
+    
+    all_issues = []
+    complete_count = 0
+    total_issues_count = 0
+    
+    for student in students:
+        issues = student.validate()
+        if not issues:
+            complete_count += 1
+        else:
+            total_issues_count += len(issues)
+            for issue in issues:
+                all_issues.append({
+                    'student': student,
+                    'field': issue['field'],
+                    'issue': issue['issue'],
+                    'severity': issue['severity']
+                })
+    
+    duplicate_groups = []
+    email_seen = {}
+    name_groups = defaultdict(list)
+    
+    for student in students:
+        if student.email:
+            email_key = student.email.lower()
+            if email_key in email_seen:
+                duplicate_groups.append([email_seen[email_key], student])
+            else:
+                email_seen[email_key] = student
+        
+        if student.first_name and student.last_name:
+            name_key = f"{student.first_name.lower()}_{student.last_name.lower()}"
+            name_groups[name_key].append(student)
+    
+    for group in name_groups.values():
+        if len(group) > 1:
+            duplicate_groups.append(group)
+    
+    fields_to_check = [
+        'first_name', 'last_name', 'email', 'phone', 'grade', 
+        'department', 'enrollment_year', 'date_of_birth', 'gender',
+        'blood_group', 'nationality', 'current_address', 'city',
+        'state', 'pincode', 'father_name', 'mother_name',
+        'emergency_contact', 'previous_school', 'cgpa'
+    ]
+    
+    missing_data = []
+    for field in fields_to_check:
+        missing = sum(1 for s in students if not getattr(s, field, None))
+        percent = round(((total_students - missing) / total_students * 100), 1) if total_students > 0 else 0
+        missing_data.append({
+            'name': field.replace('_', ' ').title(),
+            'actual_name': field,
+            'missing': missing,
+            'percent': percent
+        })
+    
+    completeness_avg = sum(item['percent'] for item in missing_data) / len(missing_data) if missing_data else 0
+    uniqueness_score = max(0, 100 - (len(duplicate_groups) * 5))
+    validity_score = max(0, 100 - (total_issues_count * 2))
+    
+    quality_score = round((completeness_avg * 0.4) + (uniqueness_score * 0.3) + (validity_score * 0.3), 1)
+    
+    return render_template('data_quality.html',
+                         total_students=total_students,
+                         complete_records=complete_count,
+                         complete_percent=round((complete_count/total_students*100),1) if total_students>0 else 0,
+                         total_issues=total_issues_count,
+                         duplicate_count=len(duplicate_groups),
+                         issues=all_issues[:50],
+                         duplicates=duplicate_groups[:10],
+                         missing_data=missing_data,
+                         quality_score=quality_score)
+
 # Export Quality Report
 @main.route('/data-quality/export')
 @login_required
@@ -777,7 +789,9 @@ def export_quality_report():
     response.headers['Content-type'] = 'text/csv'
     
     return response
-# API Endpoints
+
+# ==================== API ENDPOINTS ====================
+
 @main.route('/api/students')
 @login_required
 def api_students():
@@ -807,3 +821,173 @@ def api_stats():
         stats['by_grade'][grade] = count
     
     return jsonify(stats)
+
+# ==================== ML PREDICTION APIs ====================
+
+# Initialize model loader (loads once at startup)
+model_loader = get_model_loader()
+
+@main.route('/api/predict', methods=['POST'])
+@login_required
+def api_predict():
+    """
+    API endpoint for student performance prediction
+    
+    Expected JSON input:
+    {
+        "attendance": 85.0,
+        "hours_studied": 5.5,
+        "previous_marks": 72.0,
+        "sleep_hours": 7.0,
+        "department": "Computer Science",
+        "gender": "Male",
+        "background": "Urban",
+        "study_habit": "Good"
+    }
+    """
+    try:
+        # Get JSON data
+        data = request.get_json()
+        
+        if not data:
+            return jsonify({'error': 'No data provided'}), 400
+        
+        # Validate required fields
+        required_fields = ['attendance', 'hours_studied', 'previous_marks', 
+                          'sleep_hours', 'department', 'gender', 'background', 'study_habit']
+        
+        missing_fields = [field for field in required_fields if field not in data]
+        if missing_fields:
+            return jsonify({
+                'error': f'Missing required fields: {", ".join(missing_fields)}'
+            }), 400
+        
+        # Validate numeric fields
+        numeric_fields = ['attendance', 'hours_studied', 'previous_marks', 'sleep_hours']
+        for field in numeric_fields:
+            try:
+                float(data[field])
+            except (ValueError, TypeError):
+                return jsonify({'error': f'{field} must be a number'}), 400
+        
+        # Make prediction
+        prediction = model_loader.predict_performance(data)
+        
+        # Add timestamp
+        prediction['timestamp'] = datetime.utcnow().isoformat()
+        
+        return jsonify({
+            'success': True,
+            'prediction': prediction
+        }), 200
+        
+    except Exception as e:
+        return jsonify({
+            'error': f'Prediction failed: {str(e)}'
+        }), 500
+
+@main.route('/api/predict/student/<int:student_id>', methods=['GET'])
+@login_required
+def api_predict_student(student_id):
+    """Predict performance for an existing student from database"""
+    try:
+        # Get student from database
+        student = Student.query.get_or_404(student_id)
+        
+        # Prepare student data for prediction
+        student_data = {
+            'attendance': student.attendance,
+            'hours_studied': getattr(student, 'hours_studied', 5.0),
+            'previous_marks': getattr(student, 'previous_marks', 70.0),
+            'sleep_hours': getattr(student, 'sleep_hours', 7.0),
+            'department': student.department or 'Computer Science',
+            'gender': student.gender or 'Male',
+            'background': getattr(student, 'background', 'Urban'),
+            'study_habit': getattr(student, 'study_habit', 'Average')
+        }
+        
+        # DEBUG: Print what we're sending
+        print("\n🔍 DEBUG - Student data from DB:", student_data)
+        
+        # Make prediction
+        from app.ml.model_loader import get_model_loader
+        model_loader = get_model_loader()
+        prediction = model_loader.predict_performance(student_data)
+        
+        return jsonify({
+            'success': True,
+            'prediction': prediction
+        }), 200
+        
+    except Exception as e:
+        print(f"❌ Prediction error: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@main.route('/api/predict/batch', methods=['POST'])
+@login_required
+def api_predict_batch():
+    """
+    Batch prediction for multiple students
+    """
+    try:
+        data = request.get_json()
+        
+        if not data or 'students' not in data:
+            return jsonify({'error': 'No student data provided'}), 400
+        
+        students = data['students']
+        results = []
+        
+        for student_data in students:
+            try:
+                pred = model_loader.predict_performance(student_data)
+                results.append({
+                    'input': student_data,
+                    'prediction': pred,
+                    'status': 'success'
+                })
+            except Exception as e:
+                results.append({
+                    'input': student_data,
+                    'error': str(e),
+                    'status': 'failed'
+                })
+        
+        return jsonify({
+            'success': True,
+            'total': len(students),
+            'successful': sum(1 for r in results if r['status'] == 'success'),
+            'failed': sum(1 for r in results if r['status'] == 'failed'),
+            'results': results
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': f'Batch prediction failed: {str(e)}'}), 500
+
+@main.route('/api/model/info', methods=['GET'])
+@login_required
+def api_model_info():
+    """
+    Get information about the loaded ML models
+    """
+    try:
+        # Load model metadata
+        with open('app/ml/models/model_metadata.json', 'r') as f:
+            metadata = json.load(f)
+        
+        return jsonify({
+            'success': True,
+            'model_info': metadata
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': f'Could not load model info: {str(e)}'}), 500
+
+@main.route('/api-test')
+@login_required
+def api_test_page():
+    """Page for testing ML prediction APIs"""
+    return render_template('api_test.html')
