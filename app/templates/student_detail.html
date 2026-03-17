@@ -118,15 +118,147 @@
         </div>
         
         <!-- ML Prediction Tab -->
-        <div id="ml" class="tab-content">
-            <div class="card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
-                    <h3><i class="fas fa-robot" style="color: var(--accent-400);"></i> AI Performance Prediction</h3>
-                    <button id="predictBtn" class="btn btn-primary" onclick="getPrediction({{ student.id }})">
-                        <i class="fas fa-sync-alt"></i> Get Prediction
-                    </button>
+<div id="ml" class="tab-content">
+    <div class="prediction-container">
+        <!-- Header with animated gradient -->
+        <div class="prediction-header">
+            <div class="header-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="header-text">
+                <h3>AI Performance Prediction</h3>
+                <p>Machine learning analysis based on academic patterns</p>
+            </div>
+            <button id="predictBtn" class="predict-btn" onclick="getPrediction({{ student.id }})">
+                <i class="fas fa-sync-alt"></i>
+                <span>Analyze</span>
+            </button>
+        </div>
+
+        <!-- Loading State with Animation -->
+        <div id="predictionLoading" class="loading-state" style="display: none;">
+            <div class="spinner"></div>
+            <div class="loading-text">
+                <p>Analyzing student data</p>
+                <p class="loading-sub">Crunching the numbers...</p>
+            </div>
+        </div>
+
+        <!-- Prediction Results -->
+        <div id="predictionResult" class="prediction-results" style="display: none;">
+            <!-- Score Gauge -->
+            <div class="score-gauge-container">
+                <div class="gauge-title">Predicted Score</div>
+                <div class="gauge-wrapper">
+                    <div class="gauge">
+                        <div class="gauge-fill" id="scoreGaugeFill"></div>
+                        <div class="gauge-center">
+                            <span class="gauge-value" id="predictedScore">0</span>
+                            <span class="gauge-unit">%</span>
+                        </div>
+                    </div>
                 </div>
-                
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid-modern">
+                <!-- Pass Probability Card -->
+                <div class="stat-card-modern">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Pass Probability</div>
+                        <div class="stat-value-wrapper">
+                            <span class="stat-value" id="passProbability">0</span>
+                            <span class="stat-unit">%</span>
+                        </div>
+                        <div class="progress-bar-modern">
+                            <div class="progress-fill" id="probabilityProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Level Card -->
+                <div class="stat-card-modern">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Risk Level</div>
+                        <div class="risk-badge-container">
+                            <span id="riskBadge" class="risk-badge">-</span>
+                        </div>
+                        <div class="risk-meter">
+                            <div class="risk-segments">
+                                <div class="risk-segment low"></div>
+                                <div class="risk-segment medium"></div>
+                                <div class="risk-segment high"></div>
+                            </div>
+                            <div class="risk-indicator" id="riskIndicator"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predicted Grade Card -->
+                <div class="stat-card-modern grade-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Predicted Grade</div>
+                        <div class="grade-display">
+                            <span id="predictedGrade" class="grade-badge-large">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Impact -->
+            <div class="feature-impact">
+                <h4>Feature Impact Analysis</h4>
+                <div class="feature-bars">
+                    <div class="feature-item">
+                        <span class="feature-name">Attendance</span>
+                        <div class="feature-bar-container">
+                            <div class="feature-bar" style="width: 85%; background: linear-gradient(90deg, #06B6D4, #0891B2);"></div>
+                        </div>
+                        <span class="feature-value" id="attendanceValue">95%</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">Study Hours</span>
+                        <div class="feature-bar-container">
+                            <div class="feature-bar" style="width: 65%; background: linear-gradient(90deg, #8B5CF6, #7C3AED);"></div>
+                        </div>
+                        <span class="feature-value" id="hoursValue">5.5 hrs</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-name">Previous Marks</span>
+                        <div class="feature-bar-container">
+                            <div class="feature-bar" style="width: 72%; background: linear-gradient(90deg, #10B981, #059669);"></div>
+                        </div>
+                        <span class="feature-value" id="marksValue">72%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Disclaimer -->
+            <div class="prediction-footer">
+                <i class="fas fa-info-circle"></i>
+                <span>Prediction based on historical data patterns. Actual performance may vary.</span>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="predictionError" class="error-state" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMessage">Failed to get prediction. Please try again.</p>
+            <button class="retry-btn" onclick="getPrediction({{ student.id }})">
+                <i class="fas fa-redo"></i> Retry
+            </button>
+        </div>
+    </div>
+</div>                
                 <!-- Loading Spinner -->
                 <div id="predictionLoading" style="display: none; text-align: center; padding: var(--space-8);">
                     <div class="spinner"></div>
@@ -364,6 +496,470 @@
         grid-template-columns: 1fr;
     }
 }
+/* Modern ML Prediction UI */
+.prediction-container {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.prediction-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+
+.header-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #06B6D4, #0891B2);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 10px 20px -5px rgba(6, 182, 212, 0.4);
+}
+
+.header-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, #fff, #94A3B8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-text p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.predict-btn {
+    margin-left: auto;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #06B6D4, #0891B2);
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.predict-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.5);
+}
+
+.predict-btn i {
+    font-size: 1.1rem;
+    transition: transform 0.5s ease;
+}
+
+.predict-btn:hover i {
+    transform: rotate(180deg);
+}
+
+/* Loading State */
+.loading-state {
+    text-align: center;
+    padding: 3rem;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(6, 182, 212, 0.1);
+    border-top-color: #06B6D4;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.loading-sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+/* Score Gauge */
+.score-gauge-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.gauge-title {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.gauge-wrapper {
+    width: 200px;
+    height: 100px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.gauge {
+    width: 200px;
+    height: 100px;
+    background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981);
+    border-radius: 100px 100px 0 0;
+    position: relative;
+    mask: radial-gradient(circle at center 150%, transparent 70%, black 71%);
+    -webkit-mask: radial-gradient(circle at center 150%, transparent 70%, black 71%);
+}
+
+.gauge-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #dc2626, #f59e0b, #10b981);
+    transform-origin: center bottom;
+    transition: transform 1s ease;
+}
+
+.gauge-center {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.gauge-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.gauge-unit {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-left: 2px;
+}
+
+/* Modern Stats Grid */
+.stats-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat-card-modern {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card-modern:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.4);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(6, 182, 212, 0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #06B6D4;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-value-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.stat-unit {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.progress-bar-modern {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #06B6D4, #10B981);
+    transition: width 0.5s ease;
+}
+
+/* Risk Badge & Meter */
+.risk-badge-container {
+    margin-bottom: 0.5rem;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.risk-badge.high {
+    background: rgba(220, 38, 38, 0.2);
+    color: #ef4444;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.risk-badge.medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.risk-badge.low {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.risk-meter {
+    position: relative;
+    height: 6px;
+    margin-top: 0.5rem;
+}
+
+.risk-segments {
+    display: flex;
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.risk-segment {
+    flex: 1;
+}
+
+.risk-segment.low { background: rgba(16, 185, 129, 0.3); }
+.risk-segment.medium { background: rgba(245, 158, 11, 0.3); }
+.risk-segment.high { background: rgba(220, 38, 38, 0.3); }
+
+.risk-indicator {
+    position: absolute;
+    top: -2px;
+    width: 4px;
+    height: 10px;
+    background: white;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: left 0.5s ease;
+    box-shadow: 0 0 10px white;
+}
+
+/* Grade Display */
+.grade-card {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+}
+
+.grade-badge-large {
+    display: inline-block;
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+}
+
+/* Feature Impact */
+.feature-impact {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.feature-impact h4 {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.feature-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feature-name {
+    width: 120px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.feature-bar-container {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.feature-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.feature-value {
+    width: 60px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Prediction Footer */
+.prediction-footer {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.02);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.prediction-footer i {
+    color: #06B6D4;
+}
+
+/* Error State */
+.error-state {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(220, 38, 38, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.error-state i {
+    font-size: 3rem;
+    color: #ef4444;
+    margin-bottom: 1rem;
+}
+
+.error-state p {
+    color: #ef4444;
+    margin-bottom: 1.5rem;
+}
+
+.retry-btn {
+    padding: 0.75rem 2rem;
+    background: rgba(220, 38, 38, 0.2);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 12px;
+    color: #ef4444;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+    background: rgba(220, 38, 38, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stats-grid-modern {
+        grid-template-columns: 1fr;
+    }
+    
+    .prediction-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-icon {
+        margin: 0 auto;
+    }
+    
+    .predict-btn {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+    }
+    
+    .feature-item {
+        flex-wrap: wrap;
+    }
+    
+    .feature-name {
+        width: 100%;
+    }
+}
 </style>
 
 <script>
@@ -402,37 +998,36 @@ function getPrediction(studentId) {
                 
                 const pred = data.prediction;
                 
-                // Set values
+                // Update score gauge
                 document.getElementById('predictedScore').textContent = pred.predicted_score;
-                document.getElementById('passProbability').textContent = pred.pass_probability + '%';
+                const gaugeFill = document.getElementById('scoreGaugeFill');
+                const rotate = (pred.predicted_score / 100) * 180 - 90;
+                gaugeFill.style.transform = `rotate(${rotate}deg)`;
                 
-                // Update progress bars
-                document.getElementById('scoreProgress').style.width = pred.predicted_score + '%';
+                // Update pass probability
+                document.getElementById('passProbability').textContent = pred.pass_probability;
                 document.getElementById('probabilityProgress').style.width = pred.pass_probability + '%';
                 
-                // Set risk badge with color
+                // Update risk badge
                 const riskBadge = document.getElementById('riskBadge');
                 riskBadge.textContent = pred.risk_level.toUpperCase();
-                riskBadge.className = 'badge';
-                if (pred.risk_level === 'high') {
-                    riskBadge.classList.add('badge-danger');
-                } else if (pred.risk_level === 'medium') {
-                    riskBadge.classList.add('badge-warning');
-                } else {
-                    riskBadge.classList.add('badge-success');
-                }
+                riskBadge.className = 'risk-badge ' + pred.risk_level;
                 
-                // Set grade badge
-                const gradeBadge = document.getElementById('predictedGrade');
-                gradeBadge.textContent = pred.grade;
-                gradeBadge.className = 'badge';
-                if (pred.grade === 'A' || pred.grade === 'B') {
-                    gradeBadge.classList.add('badge-success');
-                } else if (pred.grade === 'C') {
-                    gradeBadge.classList.add('badge-warning');
-                } else {
-                    gradeBadge.classList.add('badge-danger');
-                }
+                // Update risk indicator position
+                const riskIndicator = document.getElementById('riskIndicator');
+                let position;
+                if (pred.risk_level === 'low') position = '16.6%';
+                else if (pred.risk_level === 'medium') position = '50%';
+                else position = '83.3%';
+                riskIndicator.style.left = position;
+                
+                // Update grade
+                document.getElementById('predictedGrade').textContent = pred.grade;
+                
+                // Update feature values from student data
+                document.getElementById('attendanceValue').textContent = document.querySelector('[name="attendance"]')?.value + '%' || '95%';
+                document.getElementById('hoursValue').textContent = document.querySelector('[name="hours_studied"]')?.value + ' hrs' || '5.5 hrs';
+                document.getElementById('marksValue').textContent = document.querySelector('[name="previous_marks"]')?.value + '%' || '72%';
                 
             } else {
                 // Show error
@@ -447,12 +1042,11 @@ function getPrediction(studentId) {
         });
 }
 
-// Automatically get prediction when tab is clicked
+// Auto-load prediction when tab is clicked
 document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', function() {
         if (this.textContent.trim() === 'ML Prediction') {
-            // Small delay to ensure tab is visible
-            setTimeout(() => getPrediction({{ student.id }}), 100);
+            setTimeout(() => getPrediction({{ student.id }}), 300);
         }
     });
 });
