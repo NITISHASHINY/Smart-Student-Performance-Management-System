@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}API Documentation - EduTrack Pro{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <i class="fas fa-code"></i>
+        <h1>API Documentation</h1>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('main.home') }}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-info-circle"></i> Overview</h2>
+    </div>
+    <div class="card-body">
+        <p>The EduTrack Pro API provides programmatic access to student data and ML predictions. All endpoints require authentication and return JSON responses.</p>
+        
+        <div class="alert alert-info">
+            <i class="fas fa-key"></i>
+            <strong>Base URL:</strong> <code>http://localhost:5000/api/v1</code>
+        </div>
+        
+        <div class="alert alert-warning">
+            <i class="fas fa-lock"></i>
+            <strong>Authentication:</strong> All endpoints require an active session. Login first via the web interface or include session cookies.
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-users"></i> Student Endpoints</h2>
+    </div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                    <th>Permissions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-success">GET</span></td>
+                    <td><code>/students</code></td>
+                    <td>Get all students (with optional filters)</td>
+                    <td>Any authenticated user</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-success">GET</span></td>
+                    <td><code>/students/&lt;id&gt;</code></td>
+                    <td>Get a single student by ID</td>
+                    <td>Any authenticated user</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-primary">POST</span></td>
+                    <td><code>/students</code></td>
+                    <td>Create a new student</td>
+                    <td>Admin/Teacher</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-warning">PUT</span></td>
+                    <td><code>/students/&lt;id&gt;</code></td>
+                    <td>Update a student (all fields)</td>
+                    <td>Admin/Teacher</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-warning">PATCH</span></td>
+                    <td><code>/students/&lt;id&gt;</code></td>
+                    <td>Partially update a student</td>
+                    <td>Admin/Teacher</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-danger">DELETE</span></td>
+                    <td><code>/students/&lt;id&gt;</code></td>
+                    <td>Delete a student</td>
+                    <td>Admin only</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-primary">POST</span></td>
+                    <td><code>/students/bulk</code></td>
+                    <td>Create multiple students</td>
+                    <td>Admin/Teacher</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-robot"></i> ML Prediction Endpoints</h2>
+    </div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-primary">POST</span></td>
+                    <td><code>/predict</code></td>
+                    <td>Predict performance for new student data</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-success">GET</span></td>
+                    <td><code>/predict/student/&lt;id&gt;</code></td>
+                    <td>Predict for existing student</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-primary">POST</span></td>
+                    <td><code>/predict/batch</code></td>
+                    <td>Batch predictions for multiple students</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-success">GET</span></td>
+                    <td><code>/model/info</code></td>
+                    <td>Get ML model metadata</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-chart-bar"></i> Analytics Endpoints</h2>
+    </div>
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-success">GET</span></td>
+                    <td><code>/stats</code></td>
+                    <td>Get dashboard statistics</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-code"></i> Example Requests</h2>
+    </div>
+    <div class="card-body">
+        <h3>Get all students</h3>
+        <pre><code>curl -X GET http://localhost:5000/api/v1/students?department=Computer%20Science&limit=10</code></pre>
+        
+        <h3>Create a new student</h3>
+        <pre><code>curl -X POST http://localhost:5000/api/v1/students \
+  -H "Content-Type: application/json" \
+  -d '{
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@example.com",
+    "grade": "A",
+    "attendance": 95,
+    "department": "Computer Science"
+  }'</code></pre>
+        
+        <h3>Update a student</h3>
+        <pre><code>curl -X PUT http://localhost:5000/api/v1/students/1 \
+  -H "Content-Type: application/json" \
+  -d '{"grade": "A+"}'</code></pre>
+        
+        <h3>Get prediction</h3>
+        <pre><code>curl -X GET http://localhost:5000/api/predict/student/1</code></pre>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-exchange-alt"></i> Response Formats</h2>
+    </div>
+    <div class="card-body">
+        <h3>Success Response</h3>
+        <pre><code>{
+  "success": true,
+  "data": { ... },
+  "message": "Optional success message"
+}</code></pre>
+
+        <h3>Error Response</h3>
+        <pre><code>{
+  "success": false,
+  "error": "Error description"
+}</code></pre>
+
+        <h3>HTTP Status Codes</h3>
+        <ul>
+            <li><strong>200</strong> - Success</li>
+            <li><strong>201</strong> - Created</li>
+            <li><strong>400</strong> - Bad Request (invalid input)</li>
+            <li><strong>401</strong> - Unauthorized (not logged in)</li>
+            <li><strong>403</strong> - Forbidden (insufficient permissions)</li>
+            <li><strong>404</strong> - Not Found</li>
+            <li><strong>409</strong> - Conflict (duplicate email)</li>
+            <li><strong>500</strong> - Server Error</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

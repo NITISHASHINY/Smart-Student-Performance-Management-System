@@ -16,11 +16,15 @@ main = Blueprint('main', __name__)
 
 @main.route('/login', methods=['GET', 'POST'])
 def login():
-    # If user is already logged in, send to home
     if current_user.is_authenticated:
-        return redirect(url_for('main.home'))
+        # Redirect based on role
+        if current_user.role == 'admin':
+            return redirect(url_for('main.admin_dashboard'))
+        elif current_user.role == 'teacher':
+            return redirect(url_for('main.faculty_dashboard'))
+        else:
+            return redirect(url_for('main.home'))
     
-    # Otherwise show login page
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
@@ -43,11 +47,18 @@ def login():
         flash(f'Welcome back, {user.full_name}!', 'success')
         
         next_page = request.args.get('next')
-        return redirect(next_page) if next_page else redirect(url_for('main.home'))
+        if next_page:
+            return redirect(next_page)
+        
+        # Redirect based on role
+        if user.role == 'admin':
+            return redirect(url_for('main.admin_dashboard'))
+        elif user.role == 'teacher':
+            return redirect(url_for('main.faculty_dashboard'))
+        else:
+            return redirect(url_for('main.home'))
     
-    # This is the important line - it should render login.html for GET requests
     return render_template('login.html')
-
 # Home Page
 @main.route('/')
 def home():
@@ -204,6 +215,41 @@ def update_user_role(user_id):
         flash(f'Updated {user.username}\'s role to {new_role}', 'success')
     
     return redirect(url_for('main.admin_dashboard'))
+
+@main.route('/faculty-dashboard')
+@login_required
+def faculty_dashboard():
+    """Faculty dashboard - only for teachers"""
+    if current_user.role != 'teacher':
+        flash('Access denied. This page is for faculty only.', 'error')
+        return redirect(url_for('main.home'))
+    
+    # Get students in teacher's department (assuming teacher has a department field)
+    # For now, we'll show all students but can filter by teacher's department later
+    dept = getattr(current_user, 'department', None)
+    
+    if dept:
+        students = Student.query.filter_by(department=dept).all()
+        dept_students = len(students)
+        recent_students = Student.query.filter_by(department=dept).order_by(Student.created_at.desc()).limit(5).all()
+        avg_attendance = db.session.query(func.avg(Student.attendance)).filter_by(department=dept).scalar() or 0
+        at_risk_count = Student.query.filter_by(department=dept).filter(Student.attendance < 75).count()
+        top_performers = Student.query.filter_by(department=dept).filter(Student.grade.in_(['A', 'A-'])).count()
+    else:
+        # Fallback to all students
+        students = Student.query.all()
+        dept_students = len(students)
+        recent_students = Student.query.order_by(Student.created_at.desc()).limit(5).all()
+        avg_attendance = db.session.query(func.avg(Student.attendance)).scalar() or 0
+        at_risk_count = Student.query.filter(Student.attendance < 75).count()
+        top_performers = Student.query.filter(Student.grade.in_(['A', 'A-'])).count()
+    
+    return render_template('faculty_dashboard.html',
+                         dept_students=dept_students,
+                         recent_students=recent_students,
+                         avg_attendance=round(avg_attendance, 1),
+                         at_risk_count=at_risk_count,
+                         top_performers=top_performers)
 
 # Toggle User Status (Admin only)
 @main.route('/admin/user/<int:user_id>/toggle')
@@ -991,3 +1037,315 @@ def api_model_info():
 def api_test_page():
     """Page for testing ML prediction APIs"""
     return render_template('api_test.html')
+
+# ==================== COMPREHENSIVE REST APIs ====================
+
+# Get all students (already exists, but enhanced)
+@main.route('/api/v1/students', methods=['GET'])
+@login_required
+def api_v1_students():
+    """Get all students with optional filters"""
+    try:
+        # Get query parameters for filtering
+        department = request.args.get('department')
+        grade = request.args.get('grade')
+        search = request.args.get('search')
+        limit = request.args.get('limit', 100, type=int)
+        offset = request.args.get('offset', 0, type=int)
+        
+        query = Student.query
+        
+        if department:
+            query = query.filter_by(department=department)
+        if grade:
+            query = query.filter_by(grade=grade)
+        if search:
+            query = query.filter(
+                or_(
+                    Student.first_name.ilike(f'%{search}%'),
+                    Student.last_name.ilike(f'%{search}%'),
+                    Student.email.ilike(f'%{search}%')
+                )
+            )
+        
+        total = query.count()
+        students = query.limit(limit).offset(offset).all()
+        
+        return jsonify({
+            'success': True,
+            'total': total,
+            'limit': limit,
+            'offset': offset,
+            'students': [student.to_dict() for student in students]
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Get single student by ID
+@main.route('/api/v1/students/<int:student_id>', methods=['GET'])
+@login_required
+def api_v1_get_student(student_id):
+    """Get a single student by ID"""
+    try:
+        student = Student.query.get(student_id)
+        if not student:
+            return jsonify({'success': False, 'error': 'Student not found'}), 404
+        
+        return jsonify({
+            'success': True,
+            'student': student.to_dict()
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Create new student
+@main.route('/api/v1/students', methods=['POST'])
+@login_required
+def api_v1_create_student():
+    """Create a new student"""
+    try:
+        data = request.get_json()
+        
+        if not data:
+            return jsonify({'success': False, 'error': 'No data provided'}), 400
+        
+        # Validate required fields
+        required_fields = ['first_name', 'last_name', 'email']
+        missing = [field for field in required_fields if field not in data]
+        if missing:
+            return jsonify({
+                'success': False, 
+                'error': f'Missing required fields: {", ".join(missing)}'
+            }), 400
+        
+        # Check if email already exists
+        existing = Student.query.filter_by(email=data['email']).first()
+        if existing:
+            return jsonify({'success': False, 'error': 'Email already exists'}), 409
+        
+        # Create new student
+        student = Student(
+            first_name=data['first_name'],
+            middle_name=data.get('middle_name'),
+            last_name=data['last_name'],
+            email=data['email'],
+            phone=data.get('phone'),
+            grade=data.get('grade'),
+            attendance=data.get('attendance', 100),
+            department=data.get('department'),
+            enrollment_year=data.get('enrollment_year'),
+            gender=data.get('gender'),
+            date_of_birth=datetime.strptime(data['date_of_birth'], '%Y-%m-%d').date() if data.get('date_of_birth') else None,
+            address=data.get('address')
+        )
+        
+        db.session.add(student)
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Student created successfully',
+            'student': student.to_dict()
+        }), 201
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Update student
+@main.route('/api/v1/students/<int:student_id>', methods=['PUT'])
+@login_required
+def api_v1_update_student(student_id):
+    """Update an existing student"""
+    try:
+        student = Student.query.get(student_id)
+        if not student:
+            return jsonify({'success': False, 'error': 'Student not found'}), 404
+        
+        data = request.get_json()
+        if not data:
+            return jsonify({'success': False, 'error': 'No data provided'}), 400
+        
+        # Update fields
+        updatable_fields = [
+            'first_name', 'middle_name', 'last_name', 'email', 'phone',
+            'grade', 'attendance', 'department', 'enrollment_year',
+            'gender', 'address'
+        ]
+        
+        for field in updatable_fields:
+            if field in data:
+                if field == 'date_of_birth' and data[field]:
+                    setattr(student, field, datetime.strptime(data[field], '%Y-%m-%d').date())
+                else:
+                    setattr(student, field, data[field])
+        
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Student updated successfully',
+            'student': student.to_dict()
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Partial update student (PATCH)
+@main.route('/api/v1/students/<int:student_id>', methods=['PATCH'])
+@login_required
+def api_v1_patch_student(student_id):
+    """Partially update a student"""
+    try:
+        student = Student.query.get(student_id)
+        if not student:
+            return jsonify({'success': False, 'error': 'Student not found'}), 404
+        
+        data = request.get_json()
+        if not data:
+            return jsonify({'success': False, 'error': 'No data provided'}), 400
+        
+        # Update only provided fields
+        for field, value in data.items():
+            if hasattr(student, field):
+                if field == 'date_of_birth' and value:
+                    setattr(student, field, datetime.strptime(value, '%Y-%m-%d').date())
+                else:
+                    setattr(student, field, value)
+        
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Student updated successfully',
+            'student': student.to_dict()
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Delete student
+@main.route('/api/v1/students/<int:student_id>', methods=['DELETE'])
+@login_required
+def api_v1_delete_student(student_id):
+    """Delete a student"""
+    try:
+        if not current_user.can_delete():
+            return jsonify({'success': False, 'error': 'Permission denied'}), 403
+        
+        student = Student.query.get(student_id)
+        if not student:
+            return jsonify({'success': False, 'error': 'Student not found'}), 404
+        
+        db.session.delete(student)
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'message': 'Student deleted successfully'
+        }), 200
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Bulk create students
+@main.route('/api/v1/students/bulk', methods=['POST'])
+@login_required
+def api_v1_bulk_create():
+    """Create multiple students at once"""
+    try:
+        if not current_user.can_edit():
+            return jsonify({'success': False, 'error': 'Permission denied'}), 403
+        
+        data = request.get_json()
+        if not data or 'students' not in data:
+            return jsonify({'success': False, 'error': 'No students data provided'}), 400
+        
+        students_data = data['students']
+        created = []
+        errors = []
+        
+        for student_data in students_data:
+            try:
+                # Validate required fields
+                if not all(k in student_data for k in ('first_name', 'last_name', 'email')):
+                    errors.append({'data': student_data, 'error': 'Missing required fields'})
+                    continue
+                
+                # Check duplicate email
+                if Student.query.filter_by(email=student_data['email']).first():
+                    errors.append({'data': student_data, 'error': 'Email already exists'})
+                    continue
+                
+                student = Student(
+                    first_name=student_data['first_name'],
+                    last_name=student_data['last_name'],
+                    email=student_data['email'],
+                    phone=student_data.get('phone'),
+                    grade=student_data.get('grade'),
+                    attendance=student_data.get('attendance', 100),
+                    department=student_data.get('department')
+                )
+                db.session.add(student)
+                created.append(student_data)
+                
+            except Exception as e:
+                errors.append({'data': student_data, 'error': str(e)})
+        
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'created': len(created),
+            'failed': len(errors),
+            'errors': errors
+        }), 201
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+# Get API usage statistics
+@main.route('/api/v1/stats', methods=['GET'])
+@login_required
+def api_v1_stats():
+    """Get API usage statistics"""
+    try:
+        total_students = Student.query.count()
+        active_students = Student.query.filter_by(is_active=True).count()
+        
+        # Department stats
+        dept_stats = db.session.query(
+            Student.department, 
+            func.count(Student.id).label('count')
+        ).group_by(Student.department).all()
+        
+        # Grade stats
+        grade_stats = db.session.query(
+            Student.grade, 
+            func.count(Student.id).label('count')
+        ).group_by(Student.grade).all()
+        
+        return jsonify({
+            'success': True,
+            'stats': {
+                'total_students': total_students,
+                'active_students': active_students,
+                'departments': {dept or 'Not specified': count for dept, count in dept_stats},
+                'grades': {grade or 'Not specified': count for grade, count in grade_stats}
+            }
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+@main.route('/api/docs')
+@login_required
+def api_docs():
+    """API documentation page"""
+    return render_template('api_docs.html')
