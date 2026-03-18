@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}EduTrack Pro - Student Performance System{% endblock %}</title>
+    <title>{% block title %}EduTrack Pro - Smart Student Performance System{% endblock %}</title>
     
     <!-- Professional Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,87 @@
     
     <!-- Professional CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/professional.css') }}">
+    
+    <!-- Better Color Overrides -->
+    <style>
+        /* ===== BETTER COLOR CONTRAST ===== */
+        :root {
+            --primary-900: #0A2647;
+            --primary-800: #1E3A6F;
+            --secondary-500: #2C7873;
+            --accent-400: #E6B800;
+            --text-light: #FFFFFF;
+            --text-dark: #1E293B;
+        }
+        
+        /* Navigation text - make it brighter and more visible */
+        .nav-link {
+            color: #FFFFFF !important;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .nav-link i {
+            color: #FFFFFF !important;
+            opacity: 0.8;
+        }
+        
+        .nav-link:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.15) !important;
+        }
+        
+        .nav-link.active {
+            background: var(--accent-400) !important;
+            color: var(--text-dark) !important;
+        }
+        
+        .nav-link.active i {
+            color: var(--text-dark) !important;
+        }
+        
+        /* User menu text */
+        .user-name {
+            color: #FFFFFF !important;
+            font-weight: 600;
+        }
+        
+        .user-role .badge {
+            color: #FFFFFF !important;
+            font-weight: 500;
+        }
+        
+        /* Logo text */
+        .logo-text {
+            color: #FFFFFF !important;
+        }
+        
+        .logo-text span {
+            color: var(--accent-400) !important;
+        }
+        
+        /* Better badge colors */
+        .badge-primary {
+            background: var(--primary-800) !important;
+            color: white !important;
+        }
+        
+        .badge-secondary {
+            background: var(--secondary-500) !important;
+            color: white !important;
+        }
+        
+        .badge-info {
+            background: #4F46E5 !important;
+            color: white !important;
+        }
+        
+        /* Ensure all text is visible */
+        .app-header {
+            background: var(--primary-900);
+            border-bottom: 2px solid var(--accent-400);
+        }
+    </style>
     
     {% block extra_css %}{% endblock %}
 </head>
@@ -30,49 +111,82 @@
                 </div>
                 
                 <nav class="main-nav">
-                                            <li>
-                            <a href="{{ url_for('main.api_test_page') }}" class="nav-link {% if request.endpoint == 'main.api_test_page' %}active{% endif %}">
-                                <i class="fas fa-code"></i>
-                                <span>API Test</span>
-                            </a>
-                        </li>
                     <ul class="nav-list">
+                        <!-- Dashboard -->
                         <li>
-                            <a href="{{ url_for('main.home') }}" class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}">
+                            <a href="
+                            {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                                {{ url_for('main.admin_dashboard') }}
+                            {% elif current_user.is_authenticated and current_user.role == 'teacher' %}
+                                {{ url_for('main.faculty_dashboard') }}
+                            {% else %}
+                                {{ url_for('main.home') }}
+                            {% endif %}
+                            " class="nav-link {% if request.endpoint in ['main.home', 'main.admin_dashboard', 'main.faculty_dashboard'] %}active{% endif %}">
                                 <i class="fas fa-home"></i>
                                 <span>Dashboard</span>
                             </a>
                         </li>
+                        
+                        <!-- Students - Show for ALL -->
                         <li>
                             <a href="{{ url_for('main.students_list') }}" class="nav-link {% if request.endpoint == 'main.students_list' %}active{% endif %}">
                                 <i class="fas fa-users"></i>
                                 <span>Students</span>
                             </a>
                         </li>
+                        
+                        <!-- Advanced Search - Show for ALL -->
                         <li>
                             <a href="{{ url_for('main.advanced_search') }}" class="nav-link {% if request.endpoint == 'main.advanced_search' %}active{% endif %}">
                                 <i class="fas fa-search-plus"></i>
                                 <span>Advanced Search</span>
                             </a>
                         </li>
+                        
+                        <!-- Bulk Operations - Show for ALL (for testing) -->
                         <li>
                             <a href="{{ url_for('main.bulk_operations') }}" class="nav-link {% if request.endpoint == 'main.bulk_operations' %}active{% endif %}">
                                 <i class="fas fa-tasks"></i>
                                 <span>Bulk Ops</span>
                             </a>
                         </li>
+                        
+                        <!-- Data Quality - Show for ALL (for testing) -->
                         <li>
                             <a href="{{ url_for('main.data_quality') }}" class="nav-link {% if request.endpoint == 'main.data_quality' %}active{% endif %}">
                                 <i class="fas fa-chart-line"></i>
                                 <span>Data Quality</span>
                             </a>
                         </li>
+                        
+                        <!-- API Docs - Show for ALL (for testing) -->
+                        <li>
+                            <a href="{{ url_for('main.api_docs') }}" class="nav-link {% if request.endpoint == 'main.api_docs' %}active{% endif %}">
+                                <i class="fas fa-code"></i>
+                                <span>API Docs</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Admin Dashboard - Only for admin -->
+                        {% if current_user.is_authenticated and current_user.role == 'admin' %}
+                        <li>
+                            <a href="{{ url_for('main.admin_dashboard') }}" class="nav-link {% if request.endpoint == 'main.admin_dashboard' %}active{% endif %}">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Admin</span>
+                            </a>
+                        </li>
+                        {% endif %}
+                        
+                        <!-- About -->
                         <li>
                             <a href="{{ url_for('main.about') }}" class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}">
                                 <i class="fas fa-info-circle"></i>
                                 <span>About</span>
                             </a>
                         </li>
+                        
+                        <!-- Contact -->
                         <li>
                             <a href="{{ url_for('main.contact') }}" class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}">
                                 <i class="fas fa-envelope"></i>
@@ -82,6 +196,13 @@
                     </ul>
                     
                     <div class="user-menu">
+                        <!-- Theme Toggle -->
+                        {% if current_user.is_authenticated %}
+                        <button id="themeToggle" class="btn btn-sm btn-outline" style="margin-right: var(--space-2); color: white; border-color: rgba(255,255,255,0.3);" title="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        {% endif %}
+                        
                         {% if current_user.is_authenticated %}
                         <div class="user-info">
                             <div class="user-name">{{ current_user.full_name }}</div>
@@ -91,17 +212,17 @@
                                 </span>
                             </div>
                         </div>
-                        <div class="user-avatar" onclick="window.location.href='{{ url_for('main.profile') }}'" style="cursor: pointer;">
+                        <div class="user-avatar" onclick="window.location.href='{{ url_for('main.profile') }}'" style="cursor: pointer; background: var(--accent-400); color: var(--text-dark);">
                             {{ current_user.first_name[0] if current_user.first_name else current_user.username[0] | upper }}
                         </div>
-                        <a href="{{ url_for('main.logout') }}" class="btn btn-sm btn-outline" style="margin-left: var(--space-2);">
+                        <a href="{{ url_for('main.logout') }}" class="btn btn-sm btn-outline" style="margin-left: var(--space-2); color: white; border-color: rgba(255,255,255,0.3);">
                             <i class="fas fa-sign-out-alt"></i>
                         </a>
                         {% else %}
-                        <a href="{{ url_for('main.login') }}" class="btn btn-primary btn-sm">
+                        <a href="{{ url_for('main.login') }}" class="btn btn-primary btn-sm" style="background: var(--accent-400); color: var(--text-dark); border: none;">
                             <i class="fas fa-sign-in-alt"></i> Login
                         </a>
-                        <a href="{{ url_for('main.register') }}" class="btn btn-outline btn-sm">
+                        <a href="{{ url_for('main.register') }}" class="btn btn-outline btn-sm" style="color: white; border-color: rgba(255,255,255,0.3);">
                             <i class="fas fa-user-plus"></i> Register
                         </a>
                         {% endif %}
@@ -118,12 +239,22 @@
             <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
-                    {% for category, message in messages %}
-                        <div class="alert alert-{{ category if category != 'message' else 'success' }}">
-                            <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'error' else 'info-circle' }}"></i>
-                            {{ message }}
-                        </div>
-                    {% endfor %}
+                    <div class="toast-container">
+                        {% for category, message in messages %}
+                            <div class="toast {{ category if category != 'message' else 'success' }}">
+                                <div class="toast-icon">
+                                    <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' if category == 'error' else 'info-circle' }}"></i>
+                                </div>
+                                <div class="toast-content">
+                                    <div class="toast-title">{{ category|title if category != 'message' else 'Success' }}</div>
+                                    <div class="toast-message">{{ message }}</div>
+                                </div>
+                                <button class="toast-close" onclick="this.parentElement.remove()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        {% endfor %}
+                    </div>
                 {% endif %}
             {% endwith %}
 
@@ -132,30 +263,66 @@
         </div>
     </main>
 
-    <!-- Footer - Hidden on login/register pages -->
+    <!-- Footer -->
     {% if request.endpoint not in ['main.login', 'main.register'] %}
     <footer class="app-footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-links">
-                    <a href="{{ url_for('main.home') }}">Dashboard</a>
-                    <a href="{{ url_for('main.about') }}">About</a>
-                    <a href="{{ url_for('main.contact') }}">Contact</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Use</a>
+                    <a href="{{ url_for('main.home') }}" style="color: #FFFFFF;">Dashboard</a>
+                    <a href="{{ url_for('main.about') }}" style="color: #FFFFFF;">About</a>
+                    <a href="{{ url_for('main.contact') }}" style="color: #FFFFFF;">Contact</a>
+                    <a href="{{ url_for('main.api_docs') }}" style="color: #FFFFFF;">API Docs</a>
+                    <a href="#" style="color: #FFFFFF;">Privacy Policy</a>
+                    <a href="#" style="color: #FFFFFF;">Terms of Use</a>
                 </div>
-                <div class="footer-copyright">
-                    &copy; 2026 EduTrack Pro. All rights reserved.
-                </div>
-            </div>
-        </div>
-                   <div class="footer-copyright">
+                <div class="footer-copyright" style="color: rgba(255,255,255,0.7);">
                     &copy; 2026 EduTrack Pro. 
                     <span class="badge badge-primary">v1.0.0</span>
                     All rights reserved.
                 </div>
+            </div>
+        </div>
     </footer>
     {% endif %}
+    
+    <!-- Scripts -->
+    <script>
+        // Auto-close toasts
+        setTimeout(function() {
+            document.querySelectorAll('.toast').forEach(function(toast) {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            });
+        }, 5000);
+        
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            const body = document.body;
+            const icon = themeToggle.querySelector('i');
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                body.classList.add('theme-light');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('theme-light');
+                const isLight = body.classList.contains('theme-light');
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+                
+                if (isLight) {
+                    icon.classList.replace('fa-moon', 'fa-sun');
+                } else {
+                    icon.classList.replace('fa-sun', 'fa-moon');
+                }
+            });
+        }
+    </script>
     
     {% block extra_js %}{% endblock %}
 </body>

@@ -93,6 +93,45 @@
 /* -----------------------------------------
    Reset & Base Styles
    ----------------------------------------- */
+
+/* ===== THEME VARIABLES ===== */
+:root {
+    /* Dark theme (default) */
+    --bg-primary: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-card: #1E293B;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-color: #334155;
+    --hover-bg: #2D3A4F;
+}
+
+.theme-light {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --border-color: #E2E8F0;
+    --hover-bg: #F1F5F9;
+}
+
+/* Apply theme variables throughout */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Add smooth transitions for theme toggle */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
 * {
     margin: 0;
     padding: 0;
@@ -1001,4 +1040,334 @@ a:hover {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+/* ===== IMPROVED COLOR CONTRAST - SOFTER DARK THEME ===== */
+:root {
+    /* Softer background colors */
+    --bg-primary: #1a1f2e !important;      /* Slightly lighter than before */
+    --bg-secondary: #242a3a !important;    /* Card background - easier on eyes */
+    --bg-card: #2a3142 !important;         /* Card background */
+    --bg-hover: #323a4d !important;        /* Hover state */
+    
+    /* Better text colors - higher contrast */
+    --text-primary: #ffffff !important;     /* Pure white for primary text */
+    --text-secondary: #e0e0e0 !important;   /* Light gray for secondary text */
+    --text-muted: #b0b0b0 !important;       /* Medium gray for muted text */
+    
+    /* Brighter borders */
+    --border: #3a4357 !important;           /* More visible borders */
+    
+    /* Navigation improvements */
+    --nav-bg: #0f1420 !important;           /* Darker nav for contrast */
+    --nav-text: #ffffff !important;
+    --nav-hover: #3a4357 !important;
+    --nav-active: #E6B800 !important;
+}
+
+/* Navigation bar - make it stand out */
+.app-header {
+    background: #0f1420 !important;
+    border-bottom: 2px solid #E6B800 !important;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    padding: 10px 16px !important;
+}
+
+.nav-link i {
+    color: #E6B800 !important;
+    font-size: 1.1rem !important;
+}
+
+.nav-link:hover {
+    background: #2a3142 !important;
+    color: #ffffff !important;
+}
+
+.nav-link.active {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+    font-weight: 600 !important;
+}
+
+.nav-link.active i {
+    color: #0f1420 !important;
+}
+
+/* Logo */
+.logo-text {
+    color: #ffffff !important;
+    font-size: 1.4rem !important;
+}
+
+.logo-text span {
+    color: #E6B800 !important;
+}
+
+/* User menu */
+.user-name {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.user-avatar {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+    font-weight: 700 !important;
+}
+
+/* Cards - better visibility */
+.card {
+    background: #2a3142 !important;
+    border: 1px solid #3a4357 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.card-header {
+    border-bottom: 1px solid #3a4357 !important;
+}
+
+.card-header h2 {
+    color: #ffffff !important;
+}
+
+.card-header h2 i {
+    color: #E6B800 !important;
+}
+
+/* Tables - better contrast */
+.data-table {
+    background: #2a3142 !important;
+}
+
+.data-table thead {
+    background: #1a1f2e !important;
+}
+
+.data-table th {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.data-table td {
+    color: #e0e0e0 !important;
+    border-bottom: 1px solid #3a4357 !important;
+}
+
+.data-table tbody tr:hover {
+    background: #323a4d !important;
+}
+
+/* Badges - more vibrant */
+.badge-primary {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+    font-weight: 600 !important;
+}
+
+.badge-success {
+    background: #2ecc71 !important;
+    color: #ffffff !important;
+}
+
+.badge-warning {
+    background: #f39c12 !important;
+    color: #0f1420 !important;
+}
+
+.badge-danger {
+    background: #e74c3c !important;
+    color: #ffffff !important;
+}
+
+.badge-info {
+    background: #3498db !important;
+    color: #ffffff !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+    border: none !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+    background: #f5c400 !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn-outline {
+    background: transparent !important;
+    border: 1px solid #E6B800 !important;
+    color: #ffffff !important;
+}
+
+.btn-outline:hover {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+}
+
+/* Search and filter section */
+.filter-bar {
+    background: #2a3142 !important;
+    border: 1px solid #3a4357 !important;
+}
+
+.form-control {
+    background: #1a1f2e !important;
+    border: 1px solid #3a4357 !important;
+    color: #ffffff !important;
+}
+
+.form-control:focus {
+    border-color: #E6B800 !important;
+    box-shadow: 0 0 0 3px rgba(230, 184, 0, 0.2) !important;
+}
+
+.form-label {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+}
+
+/* Page header */
+.page-header-left h1 {
+    color: #ffffff !important;
+}
+
+.page-header-left i {
+    color: #E6B800 !important;
+    background: rgba(230, 184, 0, 0.1) !important;
+}
+
+/* Stats cards */
+.stat-card {
+    background: #2a3142 !important;
+    border: 1px solid #3a4357 !important;
+}
+
+.stat-card-label {
+    color: #b0b0b0 !important;
+}
+
+.stat-card-value {
+    color: #ffffff !important;
+}
+
+.stat-card-icon {
+    background: rgba(230, 184, 0, 0.1) !important;
+}
+
+.stat-card-icon i {
+    color: #E6B800 !important;
+}
+
+/* Attendance bar */
+.attendance-bar {
+    background: #1a1f2e !important;
+}
+
+.attendance-fill.high {
+    background: #2ecc71 !important;
+}
+
+.attendance-fill.medium {
+    background: #f39c12 !important;
+}
+
+.attendance-fill.low {
+    background: #e74c3c !important;
+}
+
+/* Pagination */
+.page-link {
+    background: #2a3142 !important;
+    border: 1px solid #3a4357 !important;
+    color: #ffffff !important;
+}
+
+.page-link:hover {
+    background: #3a4357 !important;
+    border-color: #E6B800 !important;
+}
+
+.page-link.active {
+    background: #E6B800 !important;
+    color: #0f1420 !important;
+    border-color: #E6B800 !important;
+}
+
+/* Footer */
+.app-footer {
+    background: #0f1420 !important;
+    border-top: 2px solid #E6B800 !important;
+}
+
+.footer-links a {
+    color: #ffffff !important;
+}
+
+.footer-links a:hover {
+    color: #E6B800 !important;
+}
+
+/* Toast notifications */
+.toast {
+    background: #2a3142 !important;
+    border-left: 4px solid #E6B800 !important;
+    color: #ffffff !important;
+}
+
+/* Modal */
+.modal {
+    background: #2a3142 !important;
+    border: 1px solid #3a4357 !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid #3a4357 !important;
+}
+
+.modal-footer {
+    border-top: 1px solid #3a4357 !important;
+}
+
+/* Tabs */
+.tabs {
+    border-bottom: 2px solid #3a4357 !important;
+}
+
+.tab {
+    color: #b0b0b0 !important;
+}
+
+.tab:hover {
+    color: #ffffff !important;
+}
+
+.tab.active {
+    color: #E6B800 !important;
+    border-bottom-color: #E6B800 !important;
+}
+
+/* Scrollbar - for better visibility */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1f2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3a4357;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4a5568;
 }
