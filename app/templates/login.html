@@ -430,6 +430,15 @@
         {% endwith %}
 
         <!-- Login Form -->
+        <input type="hidden" name="selected_role" value="{{ selected_role }}">
+
+<!-- Show which role you're logging in as -->
+<div class="selected-role-badge" style="text-align: center; margin-bottom: 1.5rem;">
+    <span class="badge badge-{{ 'primary' if selected_role == 'admin' else 'success' if selected_role == 'teacher' else 'secondary' }}">
+        Logging in as: {{ selected_role|upper }}
+    </span>
+    <a href="{{ url_for('main.role_select') }}" style="margin-left: 0.5rem; color: var(--brand-orange);">Change</a>
+</div>
         <form class="login-form" method="POST" action="{{ url_for('main.login') }}" id="loginForm">
             <div class="form-group">
                 <label for="username">Username</label>

@@ -9,91 +9,65 @@
         <h1>Admin Dashboard</h1>
     </div>
     <div class="page-header-right">
-        <a href="{{ url_for('main.home') }}" class="btn btn-outline">
-            <i class="fas fa-arrow-left"></i> Back to Dashboard
-        </a>
+        <span class="badge badge-primary">Administrator Access</span>
     </div>
 </div>
 
-<!-- Stats Overview -->
 <div class="stats-grid">
     <div class="stat-card">
-        <div class="stat-card-icon">
-            <i class="fas fa-users"></i>
-        </div>
+        <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-card-label">Total Students</div>
+        <div class="stat-card-value">{{ total_students }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-card-icon"><i class="fas fa-user-friends"></i></div>
         <div class="stat-card-label">Total Users</div>
-        <div class="stat-card-value">{{ users|length }}</div>
+        <div class="stat-card-value">{{ total_users }}</div>
     </div>
-    
     <div class="stat-card">
-        <div class="stat-card-icon">
-            <i class="fas fa-user-tie"></i>
-        </div>
-        <div class="stat-card-label">Admins</div>
-        <div class="stat-card-value">{{ users|selectattr('role', 'equalto', 'admin')|list|length }}</div>
-    </div>
-    
-    <div class="stat-card">
-        <div class="stat-card-icon">
-            <i class="fas fa-chalkboard-teacher"></i>
-        </div>
-        <div class="stat-card-label">Teachers</div>
-        <div class="stat-card-value">{{ users|selectattr('role', 'equalto', 'teacher')|list|length }}</div>
-    </div>
-    
-    <div class="stat-card">
-        <div class="stat-card-icon">
-            <i class="fas fa-user"></i>
-        </div>
-        <div class="stat-card-label">Staff</div>
-        <div class="stat-card-value">{{ users|selectattr('role', 'equalto', 'staff')|list|length }}</div>
+        <div class="stat-card-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="stat-card-label">Avg Attendance</div>
+        <div class="stat-card-value">{{ avg_attendance }}%</div>
     </div>
 </div>
 
-<!-- User Management -->
 <div class="card">
     <div class="card-header">
         <h2><i class="fas fa-user-cog"></i> User Management</h2>
+        <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-sm btn-primary">Manage Users</a>
     </div>
     <div class="card-body">
         <div class="table-responsive">
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>ID</th>
                         <th>Username</th>
-                        <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
                         <th>Status</th>
-                        <th>Last Login</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for user in users %}
                     <tr>
-                        <td>{{ user.id }}</td>
                         <td>{{ user.username }}</td>
-                        <td>{{ user.full_name }}</td>
                         <td>{{ user.email }}</td>
-                        <td>
-                            <form method="POST" action="{{ url_for('main.update_user_role', user_id=user.id) }}" style="display: inline;">
-                                <select name="role" class="form-control" style="width: 100px; display: inline;" onchange="this.form.submit()">
-                                    <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
-                                    <option value="teacher" {% if user.role == 'teacher' %}selected{% endif %}>Teacher</option>
-                                    <option value="staff" {% if user.role == 'staff' %}selected{% endif %}>Staff</option>
-                                </select>
-                            </form>
-                        </td>
+                        <td><span class="badge badge-primary">{{ user.role }}</span></td>
                         <td>
                             <span class="badge badge-{{ 'success' if user.is_active else 'danger' }}">
                                 {{ 'Active' if user.is_active else 'Inactive' }}
                             </span>
                         </td>
-                        <td>{{ user.last_login.strftime('%Y-%m-%d') if user.last_login else 'Never' }}</td>
                         <td>
-                            <a href="{{ url_for('main.toggle_user_status', user_id=user.id) }}" class="btn btn-sm btn-outline" onclick="return confirm('Toggle user status?')">
+                            <form method="POST" action="{{ url_for('main.update_user_role', user_id=user.id) }}" style="display: inline;">
+                                <select name="role" onchange="this.form.submit()" class="form-control" style="width: 100px; display: inline;">
+                                    <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                                    <option value="teacher" {% if user.role == 'teacher' %}selected{% endif %}>Teacher</option>
+                                    <option value="staff" {% if user.role == 'staff' %}selected{% endif %}>Staff</option>
+                                </select>
+                            </form>
+                            <a href="{{ url_for('main.toggle_user_status', user_id=user.id) }}" class="btn btn-sm btn-outline">
                                 <i class="fas fa-{{ 'ban' if user.is_active else 'check' }}"></i>
                             </a>
                         </td>

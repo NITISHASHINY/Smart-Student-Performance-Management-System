@@ -17,7 +17,6 @@ main = Blueprint('main', __name__)
 @main.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        # Redirect based on role
         if current_user.role == 'admin':
             return redirect(url_for('main.admin_dashboard'))
         elif current_user.role == 'teacher':
@@ -32,33 +31,22 @@ def login():
         
         user = User.query.filter_by(username=username).first()
         
-        if not user or not bcrypt.check_password_hash(user.password_hash, password):
+        if user and bcrypt.check_password_hash(user.password_hash, password):
+            login_user(user, remember=remember)
+            flash(f'Welcome back, {user.full_name}!', 'success')
+            
+            if user.role == 'admin':
+                return redirect(url_for('main.admin_dashboard'))
+            elif user.role == 'teacher':
+                return redirect(url_for('main.faculty_dashboard'))
+            else:
+                return redirect(url_for('main.home'))
+        else:
             flash('Invalid username or password', 'error')
             return redirect(url_for('main.login'))
-        
-        if not user.is_active:
-            flash('Your account has been deactivated. Please contact administrator.', 'error')
-            return redirect(url_for('main.login'))
-        
-        user.last_login = datetime.utcnow()
-        db.session.commit()
-        
-        login_user(user, remember=remember)
-        flash(f'Welcome back, {user.full_name}!', 'success')
-        
-        next_page = request.args.get('next')
-        if next_page:
-            return redirect(next_page)
-        
-        # Redirect based on role
-        if user.role == 'admin':
-            return redirect(url_for('main.admin_dashboard'))
-        elif user.role == 'teacher':
-            return redirect(url_for('main.faculty_dashboard'))
-        else:
-            return redirect(url_for('main.home'))
     
     return render_template('login.html')
+
 # Home Page
 @main.route('/')
 def home():
@@ -88,6 +76,11 @@ def contact():
         return redirect(url_for('main.contact'))
     
     return render_template('contact.html')
+
+@main.route('/role-select')
+def role_select():
+    """Role selection page before login"""
+    return render_template('role_select.html')
 
 # Register Page
 @main.route('/register', methods=['GET', 'POST'])
@@ -198,59 +191,6 @@ def admin_dashboard():
     users = User.query.all()
     return render_template('admin_dashboard.html', users=users)
 
-# Update User Role (Admin only)
-@main.route('/admin/user/<int:user_id>/role', methods=['POST'])
-@login_required
-def update_user_role(user_id):
-    if current_user.role != 'admin':
-        flash('Permission denied', 'error')
-        return redirect(url_for('main.home'))
-    
-    user = User.query.get_or_404(user_id)
-    new_role = request.form.get('role')
-    
-    if new_role in ['admin', 'teacher', 'staff']:
-        user.role = new_role
-        db.session.commit()
-        flash(f'Updated {user.username}\'s role to {new_role}', 'success')
-    
-    return redirect(url_for('main.admin_dashboard'))
-
-@main.route('/faculty-dashboard')
-@login_required
-def faculty_dashboard():
-    """Faculty dashboard - only for teachers"""
-    if current_user.role != 'teacher':
-        flash('Access denied. This page is for faculty only.', 'error')
-        return redirect(url_for('main.home'))
-    
-    # Get students in teacher's department (assuming teacher has a department field)
-    # For now, we'll show all students but can filter by teacher's department later
-    dept = getattr(current_user, 'department', None)
-    
-    if dept:
-        students = Student.query.filter_by(department=dept).all()
-        dept_students = len(students)
-        recent_students = Student.query.filter_by(department=dept).order_by(Student.created_at.desc()).limit(5).all()
-        avg_attendance = db.session.query(func.avg(Student.attendance)).filter_by(department=dept).scalar() or 0
-        at_risk_count = Student.query.filter_by(department=dept).filter(Student.attendance < 75).count()
-        top_performers = Student.query.filter_by(department=dept).filter(Student.grade.in_(['A', 'A-'])).count()
-    else:
-        # Fallback to all students
-        students = Student.query.all()
-        dept_students = len(students)
-        recent_students = Student.query.order_by(Student.created_at.desc()).limit(5).all()
-        avg_attendance = db.session.query(func.avg(Student.attendance)).scalar() or 0
-        at_risk_count = Student.query.filter(Student.attendance < 75).count()
-        top_performers = Student.query.filter(Student.grade.in_(['A', 'A-'])).count()
-    
-    return render_template('faculty_dashboard.html',
-                         dept_students=dept_students,
-                         recent_students=recent_students,
-                         avg_attendance=round(avg_attendance, 1),
-                         at_risk_count=at_risk_count,
-                         top_performers=top_performers)
-
 # Toggle User Status (Admin only)
 @main.route('/admin/user/<int:user_id>/toggle')
 @login_required
@@ -267,6 +207,38 @@ def toggle_user_status(user_id):
     flash(f'User {user.username} {status}', 'success')
     
     return redirect(url_for('main.admin_dashboard'))
+
+
+# Faculty Dashboard
+@main.route('/faculty-dashboard')
+@login_required
+def faculty_dashboard():
+    """Faculty dashboard - only for teachers"""
+    if current_user.role != 'teacher':
+        flash('Access denied. This page is for faculty only.', 'error')
+        return redirect(url_for('main.home'))
+    
+    total_students = Student.query.count()
+    avg_attendance = db.session.query(func.avg(Student.attendance)).scalar() or 0
+    at_risk_count = Student.query.filter(Student.attendance < 75).count()
+    recent_students = Student.query.order_by(Student.created_at.desc()).limit(5).all()
+    
+    return render_template('faculty_dashboard.html',
+                         total_students=total_students,
+                         avg_attendance=round(avg_attendance, 1),
+                         at_risk_count=at_risk_count,
+                         recent_students=recent_students)
+
+
+# ==================== ML PREDICTIONS PAGE ====================
+
+
+@main.route('/ml-predictions')
+@login_required
+def ml_predictions():
+    """ML Predictions page - All predictions in one place"""
+    students = Student.query.all()
+    return render_template('ml_predictions.html', students=students)
 
 # ==================== SEARCH ROUTES ====================
 
@@ -952,13 +924,12 @@ def api_predict_student(student_id):
             'study_habit': getattr(student, 'study_habit', 'Average')
         }
         
-        # DEBUG: Print what we're sending
-        print("\n🔍 DEBUG - Student data from DB:", student_data)
+        print(f"📊 Predicting for student {student_id}: {student_data}")
         
-        # Make prediction
-        from app.ml.model_loader import get_model_loader
-        model_loader = get_model_loader()
+        # Make prediction using REAL model
         prediction = model_loader.predict_performance(student_data)
+        
+        print(f"✅ Prediction result: {prediction}")
         
         return jsonify({
             'success': True,
@@ -968,8 +939,7 @@ def api_predict_student(student_id):
     except Exception as e:
         print(f"❌ Prediction error: {str(e)}")
         return jsonify({
-            'success': False,
-            'error': str(e)
+            'error': f'Prediction failed: {str(e)}'
         }), 500
 
 @main.route('/api/predict/batch', methods=['POST'])

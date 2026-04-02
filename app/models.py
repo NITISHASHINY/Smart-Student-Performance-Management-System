@@ -1,5 +1,6 @@
 from app import db
 from datetime import datetime
+from flask_login import UserMixin
 
 class Student(db.Model):
     __tablename__ = 'students'
@@ -251,8 +252,10 @@ class SavedSearch(db.Model):
     user_id = db.Column(db.Integer, default=1)
     is_public = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    def __repr__(self):
+        return f'<SavedSearch {self.name}>'
 
-from flask_login import UserMixin
 
 class User(UserMixin, db.Model):
     __tablename__ = 'users'
@@ -284,7 +287,7 @@ class User(UserMixin, db.Model):
     def has_role(self, role):
         """Check if user has specific role"""
         if self.role == 'admin':
-            return True  # Admin has all permissions
+            return True
         return self.role == role
     
     def can_access_student(self, student_id=None):
@@ -292,8 +295,7 @@ class User(UserMixin, db.Model):
         if self.role == 'admin':
             return True
         if self.role == 'teacher':
-            return True  # Teachers can view all students
-        # Staff can only view, not edit
+            return True
         return True
     
     def can_edit(self):
@@ -304,8 +306,9 @@ class User(UserMixin, db.Model):
         """Check if user can delete data"""
         return self.role == 'admin'
     
-    def __repr__(self):
-        return f'<User {self.username} ({self.role})>'
+    def can_view_ml(self):
+        """Check if user can view ML predictions"""
+        return True
     
     def __repr__(self):
-        return f'<SavedSearch {self.name}>'
+        return f'<User {self.username} ({self.role})>'
