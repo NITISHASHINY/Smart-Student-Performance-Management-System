@@ -92,6 +92,8 @@ Built over **30 focused days** as a structured full-stack engineering challenge,
 | Role Selection | Login Page |
 |:--------------:|:----------:|
 | ![Role Selection](screenshots/ss_role_select.png) | ![Login](screenshots/ss_login.png) |
+<img width="1920" height="1080" alt="Screenshot 2026-04-12 175934" src="https://github.com/user-attachments/assets/7b20ac03-4ac9-40b5-83a8-d821ee107a2f" />
+
 
 ---
 
