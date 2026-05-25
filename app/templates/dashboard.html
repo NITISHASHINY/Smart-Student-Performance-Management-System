@@ -1,0 +1,78 @@
+{% extends "base.html" %} 
+ 
+{% block title %}Dashboard - Smart Student System{% endblock %} 
+ 
+{% block content %} 
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;"> 
+    <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1> 
+    <div style="display: flex; gap: 10px;"> 
+        <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button> 
+        <button class="btn btn-success"><i class="fas fa-plus"></i> Add Student</button> 
+    </div> 
+</div> 
+ 
+<div class="stats-grid"> 
+    <div class="stat-card"> 
+        <h3>Total Students</h3> 
+        <div class="value">1,245</div> 
+        <p><i class="fas fa-arrow-up" style="color: rgba(255,255,255,0.8);"></i> 12% from last month</p> 
+    </div> 
+ 
+    <div class="stat-card"> 
+        <h3>Average Grade</h3> 
+        <div class="value">B+</div> 
+        <p>3.4 GPA average</p> 
+    </div> 
+ 
+    <div class="stat-card"> 
+        <h3>Attendance Rate</h3> 
+        <div class="value">94.2%</div> 
+        <p><i class="fas fa-arrow-up" style="color: rgba(255,255,255,0.8);"></i> 2.1% improvement</p> 
+    </div> 
+ 
+    <div class="stat-card"> 
+        <h3>At Risk Students</h3> 
+        <div class="value">24</div> 
+        <p>Requiring intervention</p> 
+    </div> 
+</div> 
+ 
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px; margin-top: 30px;"> 
+    <div class="card"> 
+        <h2><i class="fas fa-chart-bar"></i> Performance Overview</h2> 
+        <div style="height: 300px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #95a5a6; margin-top: 20px;"> 
+            <p>Performance chart would be displayed here</p> 
+        </div> 
+    </div> 
+ 
+    <div class="card"> 
+        <h2><i class="fas fa-exclamation-triangle"></i> Recent Alerts</h2> 
+        <div style="margin-top: 20px;"> 
+            <div style="padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; margin-bottom: 10px; border-radius: 4px;"> 
+                <p style="margin: 0; font-weight: 600;">John Doe - Attendance Drop</p> 
+                <p style="margin: 5px 0 0 0; color: #666; font-size: 0.9rem;">Attendance dropped to 75% this week</p> 
+            </div> 
+ 
+            <div style="padding: 15px; background: #f8d7da; border-left: 4px solid #dc3545; margin-bottom: 10px; border-radius: 4px;"> 
+                <p style="margin: 0; font-weight: 600;">Alice Brown - Grade Alert</p> 
+                <p style="margin: 5px 0 0 0; color: #666; font-size: 0.9rem;">Math grade dropped from B to D+</p> 
+            </div> 
+ 
+            <div style="padding: 15px; background: #d1ecf1; border-left: 4px solid #17a2b8; margin-bottom: 10px; border-radius: 4px;"> 
+                <p style="margin: 0; font-weight: 600;">New Student Added</p> 
+                <p style="margin: 5px 0 0 0; color: #666; font-size: 0.9rem;">Charlie Wilson joined Class 10B</p> 
+            </div> 
+        </div> 
+    </div> 
+</div> 
+ 
+<div class="card" style="margin-top: 25px;"> 
+    <h2><i class="fas fa-bolt"></i> Quick Actions</h2> 
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;"> 
+        <a href="{{ url_for('main.students_list') }}" class="btn" style="text-align: center;"><i class="fas fa-users"></i> Manage Students</a> 
+        <a href="#" class="btn btn-success" style="text-align: center;"><i class="fas fa-file-export"></i> Generate Reports</a> 
+        <a href="#" class="btn btn-warning" style="text-align: center;"><i class="fas fa-bell"></i> View Alerts</a> 
+        <a href="#" class="btn btn-secondary" style="text-align: center;"><i class="fas fa-cog"></i> Settings</a> 
+    </div> 
+</div> 
+{% endblock %} 

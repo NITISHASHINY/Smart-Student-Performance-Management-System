@@ -1,0 +1,20 @@
+{% extends "base.html" %} 
+ 
+{% block title %}Students - Smart Student System{% endblock %} 
+ 
+{% block content %} 
+<div class="card"> 
+    <h2>Student Directory</h2> 
+ 
+    <div class="student-list"> 
+        {% for student in students %} 
+        <div class="student-item card" style="margin-bottom: 10px;"> 
+            <h3><a href="{{ url_for('main.student_profile', student_id=student.id) }}">{{ student.name }}</a></h3> 
+            <p><strong>Grade:</strong> {{ student.grade }}</p> 
+            <p><strong>Email:</strong> {{ student.email }}</p> 
+            <a href="{{ url_for('main.student_profile', student_id=student.id) }}" class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View Profile</a> 
+        </div> 
+        {% endfor %} 
+    </div> 
+</div> 
+{% endblock %} 
